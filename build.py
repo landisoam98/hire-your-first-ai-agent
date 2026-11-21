@@ -4357,6 +4357,9 @@ def _dangers():
     return out
 SAFE = ['Permission for every user', 'A person approves before it is saved', 'Every action logged', 'SQL Account&rsquo;s own rules kept']
 
+QI_CSS = '\n/* question intro (step 0): big centred question, then the answer */\n.qi { position:absolute; inset: 0; z-index: 5; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding: 0 160px; background: var(--paper, #FAFAF7);\n  transition: opacity .7s ease, transform .9s cubic-bezier(.65,0,.15,1); }\n.qi small { font-family: var(--mono); font-size: 26px; font-weight: 700; letter-spacing: .2em; color: var(--green); }\n.qi b { display:block; font-size: 104px; font-weight: 800; letter-spacing: -.035em; line-height: 1.08; margin-top: 26px; color: var(--ink); text-wrap: balance; }\n.qi b em { font-style: normal; color: var(--green); }\n.qi b em.sp { margin: 0 .22em; } html[lang=zh-Hans] .qi b em.sp { margin: 0 .1em; }\n.qi .qm { position:absolute; right: 120px; top: 90px; font-size: 360px; font-weight: 800; line-height: 1; color: transparent; -webkit-text-stroke: 2px rgba(0,165,122,.18); }\nbody:not([data-s="0"]) .qi { opacity: 0; transform: scale(.92); pointer-events: none; }\nhtml.static .qi { display: none; }\n'
+QI_JS = "<script>\n(function () {\n  var STATIC = navigator.webdriver || location.hash === '#static';\n  document.body.dataset.s = STATIC ? '1' : '0';\n  addEventListener('message', function (e) { if (e.data && typeof e.data.deckStep === 'number') document.body.dataset.s = String(Math.min(1, e.data.deckStep)); });\n})();\n</script>"
+
 PLUG_COLS = [('diy', 'Do it yourself', 'Claude wired straight into the database'),
              ('con', 'A connector', 'An SQL Account plug-in + Claude or ChatGPT'),
              ('sudu', 'SuDu AI', 'AI staff on a full ERP')]
@@ -4399,13 +4402,13 @@ slide('13-plug-straight-in', 'Why not plug it straight in?', SEC[2], 'light', 'd
 .pt > .cl.sudu:last-child { border-radius: 0 0 22px 22px; }
 .bt { margin-top: 26px; font-size: 32px; color: var(--ink-2); }
 .bt b { color: var(--ink); } .bt em { font-style: normal; color: var(--green); font-weight: 750; }
-''', '''
+''' + QI_CSS, '<div class="qi"><span class="qm">?</span><small>FAQ 2</small><b>&ldquo;Can I just connect<em class="sp">Claude</em>to SQL Account?&rdquo;</b></div>\n' + '''
 <div class="mk u" style="--d:.05s">FAQ 2</div>
 <h1 class="mt u" style="--d:.15s">&ldquo;Can I just connect Claude to SQL Account?&rdquo; <em>3 ways, compared</em></h1>
 ''' + _plug_table() + '''
 <p class="bt u" style="--d:1.8s"><b>Claude and ChatGPT are great brains.</b> With SuDu you get the brain, the ERP and the AI staff, <em>all in 1 price</em>.</p>
-''',
-"\"Every week someone asks me: can I just connect Claude or ChatGPT to my SQL Account? You can. There are 3 ways, so let's compare them honestly.\n\nWay 1: do it yourself. A programmer wires Claude straight into the database. It only works when you ask it. It writes straight into the tables and skips SQL Account's own checks, there is no approval and no log, and it lives on a programmer's laptop. You pay the programmer and the AI subscription.\n\nWay 2: a connector. A plug-in that lets Claude or ChatGPT talk to SQL Account. This is a proper product: it uses SQL Account's own login, and you approve orders. Apart from a daily briefing, it mostly works when someone asks it something. It covers accounting only, and it runs on 1 office PC that must stay switched on. And the costs add up: the licence, an AI subscription, and often extra SQL Account user licences, because every staff member needs their own SQL Account login.\n\nWay 3: SuDu AI. AI staff that work on their own every day: chasing payments, sending reports, taking orders. It keeps SQL Account's rules, everything waits in an approval queue and is logged. It covers accounting, warehouse and factory. It runs in the cloud, on web, mobile and WhatsApp. And it is 1 price, with the AI included.\n\nClaude and ChatGPT are great brains. With SuDu you get the brain, the ERP and the AI staff, all in 1 price.\"\n\nNote: keep it fair: do not name any connector product. Claude is made by Anthropic, ChatGPT by OpenAI.\nNext: \"Let me go 1 level deeper.\"")
+''' + QI_JS,
+"(The question fills the screen. Let it sit.) \"Every week someone asks me: can I just connect Claude or ChatGPT to my SQL Account?\" (Next: the comparison appears.) \"You can. There are 3 ways, so let's compare them honestly.\n\nWay 1: do it yourself. A programmer wires Claude straight into the database. It only works when you ask it. It writes straight into the tables and skips SQL Account's own checks, there is no approval and no log, and it lives on a programmer's laptop. You pay the programmer and the AI subscription.\n\nWay 2: a connector. A plug-in that lets Claude or ChatGPT talk to SQL Account. This is a proper product: it uses SQL Account's own login, and you approve orders. Apart from a daily briefing, it mostly works when someone asks it something. It covers accounting only, and it runs on 1 office PC that must stay switched on. And the costs add up: the licence, an AI subscription, and often extra SQL Account user licences, because every staff member needs their own SQL Account login.\n\nWay 3: SuDu AI. AI staff that work on their own every day: chasing payments, sending reports, taking orders. It keeps SQL Account's rules, everything waits in an approval queue and is logged. It covers accounting, warehouse and factory. It runs in the cloud, on web, mobile and WhatsApp. And it is 1 price, with the AI included.\n\nClaude and ChatGPT are great brains. With SuDu you get the brain, the ERP and the AI staff, all in 1 price.\"\n\nNote: keep it fair: do not name any connector product. Claude is made by Anthropic, ChatGPT by OpenAI.\nNext: \"Let me go 1 level deeper.\"")
 
 # ---------------- FAQ 2b: under the hood (connector vs SuDu) ----------------
 DEEP_ROWS = [  # icon, topic, connector, sudu, sudu tag
@@ -4478,7 +4481,7 @@ slide('13-faq-data-safe', 'Is our data safe with you?', SEC[2], 'light', 'data-s
 .ms i { flex:none; display:grid; place-items:center; width: 68px; height: 68px; border-radius: 16px; background: var(--mint); color: var(--green); }
 .ms b { display:block; font-size: 36px; font-weight: 800; letter-spacing: -.01em; }
 .ms span { display:block; font-size: 27px; line-height: 1.38; color: var(--ink-2); margin-top: 4px; }
-''', '''
+''' + QI_CSS, '<div class="qi"><span class="qm">?</span><small>FAQ 3</small><b>&ldquo;Is our data<em class="sp">safe</em>with you?&rdquo;</b></div>\n' + '''
 <div class="mk u" style="--d:.05s">FAQ 3</div>
 <h1 class="mt u" style="--d:.15s">&ldquo;Is our data safe with you?&rdquo;</h1>
 <div class="wrap3">
@@ -4488,8 +4491,8 @@ slide('13-faq-data-safe', 'Is our data safe with you?', SEC[2], 'light', 'data-s
     <div class="cert"><span>ISO 27001</span><span>CASA</span><em>certification in progress</em></div></div>
   <div class="ms">''' + ''.join('<div class="u" style="--d:%.2fs"><i>%s</i><div><b>%s</b><span>%s</span></div></div>' % (.6 + k * .12, ic(p, 28, 2.2), t, d_) for k, (p, t, d_) in enumerate(SAFE3)) + '''</div>
 </div>
-''',
-"\"Question 3, and probably the most important one: is our data safe with you?\n\nFirst, where it lives. SuDu runs on AWS, Amazon Web Services. It is the same cloud that banks and governments use, and it gives us the same level of security as SQL Account's own data centre. We are also going through 2 security certifications right now: ISO 27001, and CASA, the security review for apps that connect to Google accounts like Gmail.\n\nThen, how we protect it. Every connection is encrypted. Each company's data is kept in its own separate space. Each user only sees what their role allows: a salesperson does not see your profit. Nothing is saved into SQL Account without a person's OK. Every action is logged, so you can see who did what, and when. And the system is monitored, with alerts when something goes wrong.\n\nSo your data is not on a PC under someone's table. It is in a professional cloud, with locks on every door.\"\n\nBackups: daily and weekly, recovery up to 30 days back. TO CONFIRM with the product team before the seminar: encryption at rest; which AWS region the data is in; whether customer data is ever used to train AI models (the safe answer to give only if confirmed: no).\nNext: \"And the next question is always: what about hackers and viruses?\"")
+''' + QI_JS,
+"(The question fills the screen. Let it sit.) \"Question 3, and probably the most important one: is our data safe with you?\" (Next: the answer appears.) \"\n\nFirst, where it lives. SuDu runs on AWS, Amazon Web Services. It is the same cloud that banks and governments use, and it gives us the same level of security as SQL Account's own data centre. We are also going through 2 security certifications right now: ISO 27001, and CASA, the security review for apps that connect to Google accounts like Gmail.\n\nThen, how we protect it. Every connection is encrypted. Each company's data is kept in its own separate space. Each user only sees what their role allows: a salesperson does not see your profit. Nothing is saved into SQL Account without a person's OK. Every action is logged, so you can see who did what, and when. And the system is monitored, with alerts when something goes wrong.\n\nSo your data is not on a PC under someone's table. It is in a professional cloud, with locks on every door.\"\n\nBackups: daily and weekly, recovery up to 30 days back. TO CONFIRM with the product team before the seminar: encryption at rest; which AWS region the data is in; whether customer data is ever used to train AI models (the safe answer to give only if confirmed: no).\nNext: \"And the next question is always: what about hackers and viruses?\"")
 
 # ---------------- FAQ 3b: hackers, viruses, and what if we get hacked ----------------
 HACK_STOP = [('<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>', 'Firewall', 'A private network on AWS. Nothing reaches the database from outside.'),
@@ -4498,7 +4501,7 @@ HACK_STOP = [('<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>', 'Firewal
              ('<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>', 'Nothing on your PCs', 'A browser app, so a virus on a staff PC can&rsquo;t spread into SuDu.'),
              ('<path d="M3 12h4l3-8 4 16 3-8h4"/>', '24/7 monitoring', 'Unusual activity sends an alert straight away.')]
 HACK_IF = [('Detect', 'Alarms go off and our team is told at once.'),
-           ('Isolate', 'Every part runs in its own Docker container. We cut it off and rebuild it from a clean copy.'),
+           ('Isolate', 'Each part lives in its own sealed box (Docker). If 1 box goes bad, we swap in a fresh one.'),
            ('Restore', 'Daily and weekly backups: we can go back up to 30 days.'),
            ('Tell you', 'We tell you what happened and what we did.')]
 slide('13-faq-hack', 'Hackers and viruses', SEC[2], 'light', 'data-sparks="none"', MIN_CSS + '''
@@ -4531,7 +4534,7 @@ slide('13-faq-hack', 'Hackers and viruses', SEC[2], 'light', 'data-sparks="none"
     <div class="sf u" style="--d:1.6s"><i>''' + ic('<path d="M4 12.5l5 5L20 6.5"/>', 30, 2.6) + '''</i><p><b>Your SQL Account stays safe.</b> SuDu never writes straight into it, and your books stay on your own server.</p></div></div>
 </div>
 ''',
-"\"The next question always comes straight after: what about hackers and viruses? And what happens if you get hacked?\n\nHow we keep them out. 1: a firewall. SuDu sits in a private network on AWS, and nothing can reach the database from outside. 2: strong login. Every user signs in, and each role only sees its own data. 3: always updated: security patches are applied regularly. 4: nothing on your PCs. SuDu is a browser app, so a virus on one of your staff's PCs cannot spread into SuDu. 5: 24/7 monitoring: unusual activity sends an alert straight away.\n\nAnd if we ever get hacked, 4 steps. Detect: the alarms go off and our team is told at once. Isolate: everything runs in separate Docker containers, so we cut off the affected part and rebuild it from a clean copy; it cannot spread. Restore: we keep daily and weekly backups, so we can bring your data back from any point in the last 30 days. Tell you: we tell you exactly what happened and what we did.\n\nAnd most important: your SQL Account stays safe. SuDu never writes straight into it, and your books stay on your own server.\"\n\nTO CONFIRM with the product team before the seminar: firewall / private network setup, login security (2-step sign-in?), patch schedule, how long a restore takes, the incident response plan, and the PDPA breach-notification process.\nNext: \"So AI needs something underneath it.\"")
+"\"The next question always comes straight after: what about hackers and viruses? And what happens if you get hacked?\n\nHow we keep them out. 1: a firewall. SuDu sits in a private network on AWS, and nothing can reach the database from outside. 2: strong login. Every user signs in, and each role only sees its own data. 3: always updated: security patches are applied regularly. 4: nothing on your PCs. SuDu is a browser app, so a virus on one of your staff's PCs cannot spread into SuDu. 5: 24/7 monitoring: unusual activity sends an alert straight away.\n\nAnd if we ever get hacked, 4 steps. Detect: the alarms go off and our team is told at once. Isolate. Think of Docker like lunchboxes. Every part of SuDu sits in its own sealed box, so if one box goes bad, it can't spoil the others. We just throw that box away and put in a brand-new, clean one. Restore: we keep daily and weekly backups, so we can bring your data back from any point in the last 30 days. Tell you: we tell you exactly what happened and what we did.\n\nAnd most important: your SQL Account stays safe. SuDu never writes straight into it, and your books stay on your own server.\"\n\nTO CONFIRM with the product team before the seminar: firewall / private network setup, login security (2-step sign-in?), patch schedule, how long a restore takes, the incident response plan, and the PDPA breach-notification process.\nNext: \"So AI needs something underneath it.\"")
 
 
 
@@ -5839,6 +5842,8 @@ def main():
         if s['file'].endswith('how-much-it-read'):
             item['steps'] = 2
         if s['file'].endswith('what-is-llm'):
+            item['steps'] = 1
+        if s['file'].endswith('plug-straight-in') or s['file'].endswith('faq-data-safe'):
             item['steps'] = 1
         if s['file'].endswith('guess-the-order'):
             item['steps'] = 2
