@@ -27,6 +27,17 @@
 .lv .ln em { font-style: normal; font-weight: 700; }
 .lv .no { color: #8A3417; } .lv .no svg { color: #B4451F; }
 .lv .ck { color: var(--green); } .lv .ck svg { color: var(--emerald); }
+
+/* question intro (step 0): big centred question, then the answer */
+.qi { position:absolute; inset: 0; z-index: 5; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding: 0 160px; background: var(--paper, #FAFAF7);
+  transition: opacity .7s ease, transform .9s cubic-bezier(.65,0,.15,1); }
+.qi small { font-family: var(--mono); font-size: 26px; font-weight: 700; letter-spacing: .2em; color: var(--green); }
+.qi b { display:block; font-size: 104px; font-weight: 800; letter-spacing: -.035em; line-height: 1.08; margin-top: 26px; color: var(--ink); text-wrap: balance; }
+.qi b em { font-style: normal; color: var(--green); }
+.qi b em.sp { margin: 0 .22em; } html[lang=zh-Hans] .qi b em.sp { margin: 0 .1em; }
+.qi .qm { position:absolute; right: 120px; top: 90px; font-size: 360px; font-weight: 800; line-height: 1; color: transparent; -webkit-text-stroke: 2px rgba(0,165,122,.18); }
+body:not([data-s="0"]) .qi { opacity: 0; transform: scale(.92); pointer-events: none; }
+html.static .qi { display: none; }
 </style>
 <style>:root{--sans:"Figtree","PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;--mono:"JetBrains Mono","PingFang SC","Noto Sans SC","Microsoft YaHei",monospace}html[lang=zh-Hans] body{word-break:normal;line-break:strict}</style><style>/* Chinese-only tweaks */
 h1.display { font-size: 126px; }
@@ -34,6 +45,8 @@ h1.display { font-size: 126px; }
 </head>
 <body class="light" data-section="SuDu AI" data-sparks="none" style="--gx:22%;--gy:70%;--mx:22%;--my:60%">
 <main class="slide">
+<div class="qi"><b>AI 就像一栋<em class="sp">房子</em></b></div>
+
 <h1 class="h1 r" style="--d:.05s">AI 就像一栋房子</h1>
 <p class="lead r" style="--d:.2s">大多数人只看屋顶。 <b>数据乱，AI 只会更快出错。</b> 要从地基盖起。</p>
 <div class="wrap">
@@ -52,6 +65,28 @@ h1.display { font-size: 126px; }
   <img class="av pop" style="--d:3.6s" src="../assets/av/agent-salute.svg" alt="屋顶上的 AI Agent"></div>
   <div class="lvs"><div class="lv r" style="--d:3.50s"><div class="h"><i>4</i><small>屋顶</small><b>AI Agent</b></div><p>做日常工作：订单、库存、付款、报表。</p><div class="ln no"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg><span><em>没有它：</em> 员工继续人手打单、人手追。</span></div><div class="ln ck"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 114 2c-1 .6-1.5 1-1.5 2M12 17h.01"/></svg><span><em>检查：</em> 哪份工作每周最花时间？</span></div></div><div class="lv r" style="--d:2.60s"><div class="h"><i>3</i><small>墙</small><b>权限与批准</b></div><p>谁能看什么、做什么、批准什么。每个动作都有记录。</p><div class="ln no"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg><span><em>没有它：</em> AI 什么都能改，也没人知道谁做了什么。</span></div><div class="ln ck"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 114 2c-1 .6-1.5 1-1.5 2M12 17h.01"/></svg><span><em>检查：</em> 谁批准折扣、赊账和采购，有写清楚吗？</span></div></div><div class="lv r" style="--d:2.00s"><div class="h"><i>2</i><small>门</small><b>安全的连接</b></div><p>AI 走一道受控的门，守住你的会计规则。</p><div class="ln no"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg><span><em>没有它：</em> 1 个错误指令就能卡死服务器，或把你的账搞乱。</span></div><div class="ln ck"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 114 2c-1 .6-1.5 1-1.5 2M12 17h.01"/></svg><span><em>检查：</em> 有没有工具直接写进你的 SQL 数据库？</span></div></div><div class="lv r" style="--d:1.20s"><div class="h"><i>1</i><small>地基</small><b>干净的数据</b></div><p>每样货 1 个编号、单位固定、库存和货架对得上（WMS + MES）。</p><div class="ln no"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg><span><em>没有它：</em> 它报错价格，答应给你没有的货。</span></div><div class="ln ck"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 114 2c-1 .6-1.5 1-1.5 2M12 17h.01"/></svg><span><em>检查：</em> 盘点时，系统和货架对得上吗？</span></div></div></div>
 </div>
+<script>
+(function () {
+  var B = document.body, STATIC = navigator.webdriver || location.hash === '#static', cur = STATIC ? 1 : 0;
+  B.dataset.s = String(cur);
+  var SEL = '.r,.f,.pop,.draw,.u,.uf,.ux,.ug,.sig';
+  function hold() { [].slice.call(document.querySelectorAll(SEL)).forEach(function (el) { if (!el.closest('.qi')) el.style.animationPlayState = 'paused'; }); }
+  function play() {
+    var els = [].slice.call(document.querySelectorAll(SEL)).filter(function (el) { return !el.closest('.qi'); });
+    els.forEach(function (el) { el.style.animation = 'none'; });
+    void document.body.offsetWidth;
+    els.forEach(function (el) { el.style.animation = ''; el.style.animationPlayState = ''; });
+  }
+  if (!STATIC) hold();
+  addEventListener('message', function (e) {
+    if (!e.data || typeof e.data.deckStep !== 'number') return;
+    var n = Math.min(1, e.data.deckStep);
+    if (n === 1 && cur === 0) setTimeout(play, 350);
+    if (n === 0 && cur === 1) hold();
+    cur = n; B.dataset.s = String(n);
+  });
+})();
+</script>
 </main>
 <script src="../shared/deck.js"></script>
 </body>

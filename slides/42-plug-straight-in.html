@@ -79,9 +79,24 @@ html.static .qi { display: none; }
 <p class="bt u" style="--d:1.8s"><b>Claude and ChatGPT are great brains.</b> With SuDu you get the brain, the ERP and the AI staff, <em>all in 1 price</em>.</p>
 <script>
 (function () {
-  var STATIC = navigator.webdriver || location.hash === '#static';
-  document.body.dataset.s = STATIC ? '1' : '0';
-  addEventListener('message', function (e) { if (e.data && typeof e.data.deckStep === 'number') document.body.dataset.s = String(Math.min(1, e.data.deckStep)); });
+  var B = document.body, STATIC = navigator.webdriver || location.hash === '#static', cur = STATIC ? 1 : 0;
+  B.dataset.s = String(cur);
+  var SEL = '.r,.f,.pop,.draw,.u,.uf,.ux,.ug,.sig';
+  function hold() { [].slice.call(document.querySelectorAll(SEL)).forEach(function (el) { if (!el.closest('.qi')) el.style.animationPlayState = 'paused'; }); }
+  function play() {
+    var els = [].slice.call(document.querySelectorAll(SEL)).filter(function (el) { return !el.closest('.qi'); });
+    els.forEach(function (el) { el.style.animation = 'none'; });
+    void document.body.offsetWidth;
+    els.forEach(function (el) { el.style.animation = ''; el.style.animationPlayState = ''; });
+  }
+  if (!STATIC) hold();
+  addEventListener('message', function (e) {
+    if (!e.data || typeof e.data.deckStep !== 'number') return;
+    var n = Math.min(1, e.data.deckStep);
+    if (n === 1 && cur === 0) setTimeout(play, 350);
+    if (n === 0 && cur === 1) hold();
+    cur = n; B.dataset.s = String(n);
+  });
 })();
 </script>
 </main>

@@ -27,10 +27,23 @@
 .lv .ln em { font-style: normal; font-weight: 700; }
 .lv .no { color: #8A3417; } .lv .no svg { color: #B4451F; }
 .lv .ck { color: var(--green); } .lv .ck svg { color: var(--emerald); }
+
+/* question intro (step 0): big centred question, then the answer */
+.qi { position:absolute; inset: 0; z-index: 5; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding: 0 160px; background: var(--paper, #FAFAF7);
+  transition: opacity .7s ease, transform .9s cubic-bezier(.65,0,.15,1); }
+.qi small { font-family: var(--mono); font-size: 26px; font-weight: 700; letter-spacing: .2em; color: var(--green); }
+.qi b { display:block; font-size: 104px; font-weight: 800; letter-spacing: -.035em; line-height: 1.08; margin-top: 26px; color: var(--ink); text-wrap: balance; }
+.qi b em { font-style: normal; color: var(--green); }
+.qi b em.sp { margin: 0 .22em; } html[lang=zh-Hans] .qi b em.sp { margin: 0 .1em; }
+.qi .qm { position:absolute; right: 120px; top: 90px; font-size: 360px; font-weight: 800; line-height: 1; color: transparent; -webkit-text-stroke: 2px rgba(0,165,122,.18); }
+body:not([data-s="0"]) .qi { opacity: 0; transform: scale(.92); pointer-events: none; }
+html.static .qi { display: none; }
 </style>
 </head>
 <body class="light" data-section="SuDu AI" data-sparks="none" style="--gx:22%;--gy:70%;--mx:22%;--my:60%">
 <main class="slide">
+<div class="qi"><b>AI is like a<em class="sp">house</em></b></div>
+
 <h1 class="h1 r" style="--d:.05s">AI is like a house</h1>
 <p class="lead r" style="--d:.2s">Most people only look at the roof. <b>AI on messy data only makes mistakes faster.</b> Build from the foundation up.</p>
 <div class="wrap">
@@ -49,6 +62,28 @@
   <img class="av pop" style="--d:3.6s" src="../assets/av/agent-salute.svg" alt="The agent on the roof"></div>
   <div class="lvs"><div class="lv r" style="--d:3.50s"><div class="h"><i>4</i><small>ROOF</small><b>AI Agents</b></div><p>Do the daily work: orders, stock, payments, reports.</p><div class="ln no"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg><span><em>Without it:</em> People keep typing and chasing by hand.</span></div><div class="ln ck"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 114 2c-1 .6-1.5 1-1.5 2M12 17h.01"/></svg><span><em>Check:</em> Which job eats the most hours each week?</span></div></div><div class="lv r" style="--d:2.60s"><div class="h"><i>3</i><small>WALLS</small><b>Permissions and approvals</b></div><p>Who may see what, do what, and say yes. Every action logged.</p><div class="ln no"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg><span><em>Without it:</em> The AI can change anything, and nobody knows who did what.</span></div><div class="ln ck"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 114 2c-1 .6-1.5 1-1.5 2M12 17h.01"/></svg><span><em>Check:</em> Is it written down who approves discounts, credit and purchases?</span></div></div><div class="lv r" style="--d:2.00s"><div class="h"><i>2</i><small>DOOR</small><b>A safe connection</b></div><p>The AI goes through a controlled door that keeps your accounting rules.</p><div class="ln no"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg><span><em>Without it:</em> 1 wrong command can freeze the server or break your accounts.</span></div><div class="ln ck"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 114 2c-1 .6-1.5 1-1.5 2M12 17h.01"/></svg><span><em>Check:</em> Does any tool write straight into your SQL database?</span></div></div><div class="lv r" style="--d:1.20s"><div class="h"><i>1</i><small>FOUNDATION</small><b>Clean data</b></div><p>1 code per item, fixed units, and stock that matches the shelf (WMS + MES).</p><div class="ln no"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg><span><em>Without it:</em> It quotes the wrong price and promises stock you don&rsquo;t have.</span></div><div class="ln ck"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 114 2c-1 .6-1.5 1-1.5 2M12 17h.01"/></svg><span><em>Check:</em> When you count, does the system match the shelf?</span></div></div></div>
 </div>
+<script>
+(function () {
+  var B = document.body, STATIC = navigator.webdriver || location.hash === '#static', cur = STATIC ? 1 : 0;
+  B.dataset.s = String(cur);
+  var SEL = '.r,.f,.pop,.draw,.u,.uf,.ux,.ug,.sig';
+  function hold() { [].slice.call(document.querySelectorAll(SEL)).forEach(function (el) { if (!el.closest('.qi')) el.style.animationPlayState = 'paused'; }); }
+  function play() {
+    var els = [].slice.call(document.querySelectorAll(SEL)).filter(function (el) { return !el.closest('.qi'); });
+    els.forEach(function (el) { el.style.animation = 'none'; });
+    void document.body.offsetWidth;
+    els.forEach(function (el) { el.style.animation = ''; el.style.animationPlayState = ''; });
+  }
+  if (!STATIC) hold();
+  addEventListener('message', function (e) {
+    if (!e.data || typeof e.data.deckStep !== 'number') return;
+    var n = Math.min(1, e.data.deckStep);
+    if (n === 1 && cur === 0) setTimeout(play, 350);
+    if (n === 0 && cur === 1) hold();
+    cur = n; B.dataset.s = String(n);
+  });
+})();
+</script>
 </main>
 <script src="../shared/deck.js"></script>
 </body>
