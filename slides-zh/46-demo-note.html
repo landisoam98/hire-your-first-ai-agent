@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-Hans">
 <head>
 <meta charset="utf-8">
-<title>Demo account note · Hire Your First AI Agent</title>
+<title>Demo 账号说明 · 聘请你的第一个 AI Agent</title>
 <link rel="stylesheet" href="../shared/deck.css">
 <style>
 body.light { background: #FAFAF7; } body.light .bg { display: none; }
@@ -40,9 +40,9 @@ body { background: #FBFAF6; }
 .mt { font-size: 72px; }
 .nt { display:flex; align-items:flex-start; gap: 22px; margin-top: 34px; padding: 26px 32px; border-radius: 24px; background: #FFF6E8; box-shadow: inset 0 0 0 2px rgba(255,181,71,.55); }
 .nt i { flex:none; display:grid; place-items:center; width: 60px; height: 60px; border-radius: 50%; background: #FFB547; color: var(--ink); }
-.nt p { font-size: 34px; line-height: 1.4; color: var(--ink); }
+.nt p { font-size: 38px; line-height: 1.4; color: var(--ink); }
 .nt p b { color: #8A3417; }
-.row { display:grid; grid-template-columns: repeat(6, 1fr); gap: 18px; margin-top: 44px; }
+.row { display:grid; grid-template-columns: repeat(6, 1fr); gap: 18px; margin-top: 30px; }
 .dc { position:relative; padding: 22px 14px 20px; border-radius: 22px; background: #fff; text-align:center; display:flex; flex-direction:column; align-items:center; box-shadow: 0 0 0 1px rgba(2,34,31,.06), 0 20px 36px -30px rgba(2,34,31,.4); }
 .dc .ph { width: 120px; height: 120px; border-radius: 50%; display:grid; place-items:center; box-shadow: 0 0 0 1px rgba(2,34,31,.08); }
 .dc img { width: 112px; height: 112px; }
@@ -53,18 +53,31 @@ body { background: #FBFAF6; }
 .dc.off img { filter: grayscale(1); opacity: .55; }
 .dc.off b, .dc.off span { color: var(--ink-3); }
 .dc.off em { background: #FFF1DC; color: #8A3417; }
-.ft { margin-top: auto; margin-bottom: 56px; font-size: 28px; color: var(--ink-2); }
+.nb { display:grid; grid-template-columns: 1fr; gap: 22px; margin-top: 22px; }
+.nb > div { display:flex; align-items:center; gap: 22px; padding: 26px 32px; border-radius: 18px; background: #fff; box-shadow: 0 0 0 1px var(--line); }
+.nb span { flex:none; display:grid; place-items:center; width: 60px; height: 60px; border-radius: 13px; background: #FFF1DC; color: #B4451F; }
+.nb > div.ops { display:flex; flex-wrap: wrap; align-items:center; gap: 12px; padding: 0 0 4px 32px; margin-top: -6px; background: none; box-shadow: none; border-radius: 0; }
+.nb .ops span { width: auto; height: auto; display:flex; align-items:baseline; gap: 10px; font-size: 25px; color: var(--ink-2); padding: 10px 18px; border-radius: 999px; background: #FFF6E8; box-shadow: inset 0 0 0 1.5px rgba(255,181,71,.55); }
+.nb .ops b { color: #8A3417; font-weight: 750; }
+.nb p { font-size: 36px; line-height: 1.4; color: var(--ink-2); } .nb p b { color: var(--ink); }
+.ft { margin-top: auto; margin-bottom: 70px; font-size: 32px; color: var(--ink-2); }
 .ft b { color: var(--ink); }
+</style>
+<style>:root{--sans:"Figtree","PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;--mono:"JetBrains Mono","PingFang SC","Noto Sans SC","Microsoft YaHei",monospace}html[lang=zh-Hans] body{word-break:normal;line-break:strict}</style><style>/* Chinese-only tweaks */
+h1.display { font-size: 126px; }
 </style>
 </head>
 <body class="light" data-section="SuDu AI" data-sparks="none">
 <main class="slide">
-<div class="mk u" style="--d:.05s">Before the demo</div>
-<h1 class="mt u" style="--d:.15s">A quick note: this is a <em>demo account</em></h1>
+<div class="mk u" style="--d:.05s">演示之前</div>
+<h1 class="mt u" style="--d:.15s">先说明一下：这是 <em>Demo 账号</em></h1>
 <div class="nt u" style="--d:.4s"><i><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9.5 17h-19z"/><path d="M12 10v4M12 17h.01"/></svg></i>
-  <p>In a demo account we can&rsquo;t sync the full data from SQL Account, such as the <b>opening ledger</b>. So <b>Collection AI can&rsquo;t run its tasks live today</b>.</p></div>
-<div class="row"><div class="dc u" style="--d:0.70s"><div class="ph"><img src="../assets/av/team-sasha.svg" alt=""></div><b>Sasha</b><span>Sales AI</span><em>Live demo</em></div><div class="dc u" style="--d:0.80s"><div class="ph"><img src="../assets/av/team-ivan.svg" alt=""></div><b>Ivan</b><span>Inventory AI</span><em>Live demo</em></div><div class="dc u" style="--d:0.90s"><div class="ph"><img src="../assets/av/team-puteri.svg" alt=""></div><b>Puteri</b><span>Purchase AI</span><em>Live demo</em></div><div class="dc off u" style="--d:1.00s"><div class="ph"><img src="../assets/av/team-cody.svg" alt=""></div><b>Cody</b><span>Collection AI</span><em>Slides only today</em></div><div class="dc u" style="--d:1.10s"><div class="ph"><img src="../assets/av/team-uma.svg" alt=""></div><b>Uma</b><span>Up Sales AI</span><em>Live demo</em></div><div class="dc u" style="--d:1.20s"><div class="ph"><img src="../assets/av/team-felix.svg" alt=""></div><b>Felix</b><span>Finance AI</span><em>Live demo</em></div></div>
-<p class="ft u" style="--d:1.5s">For Collection AI, we&rsquo;ll walk you through the slides. <b>On your own account with full data, it runs live.</b></p>
+  <p>Demo 账号无法从 SQL Account 同步完整数据，例如 <b>Opening Ledger（期初账目）</b>。所以 <b>今天 Collection AI 无法现场执行任务</b>。</p></div>
+<div class="nb">
+  <div class="u" style="--d:1.4s"><span><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/></svg></span><p><b>只同步基本主数据。</b> 没有同步完整的历史数据，所以以下高级功能可能无法使用：</p></div>
+  <div class="ops u" style="--d:1.5s"><span><b>Collection AI</b>逾期名单和对账单</span><span><b>Up Sales AI</b>30 天没下单的顾客</span><span><b>Finance AI</b>损益，本月对比上月</span><span><b>Sales AI</b>每位顾客的上次价格</span><span><b>Inventory AI</b>滞销货和补货建议</span></div>
+  <div class="u" style="--d:1.55s"><span><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9.5 17h-19z"/><path d="M12 10v4M12 17h.01"/></svg></span><p><b>部分主数据可能同步失败，</b> 原因是数据不够干净，所以有些操作可能会失败。</p></div>
+</div>
 </main>
 <script src="../shared/deck.js"></script>
 </body>
