@@ -44,7 +44,10 @@ html.static .ug { transform: none; animation: none; }
 .aws small { font-family: var(--mono); font-size: 19px; font-weight: 700; letter-spacing: .16em; color: var(--neon); margin-top: 30px; }
 .aws b { font-size: 120px; font-weight: 800; letter-spacing: -.03em; line-height: 1; margin-top: 8px; }
 .aws span.n { font-size: 32px; color: var(--on-dark-2); margin-top: 6px; }
-.aws p { font-size: 30px; line-height: 1.4; color: var(--on-dark-2); margin-top: auto; padding-top: 26px; border-top: 1px solid rgba(242,251,247,.14); }
+.aws p { font-size: 28px; line-height: 1.4; color: var(--on-dark-2); margin-top: auto; padding-top: 22px; border-top: 1px solid rgba(242,251,247,.14); }
+.aws .cert { display:flex; flex-wrap: wrap; align-items:center; gap: 10px; margin-top: 20px; }
+.aws .cert span { font-family: var(--mono); font-size: 20px; font-weight: 700; letter-spacing: .06em; padding: 8px 14px; border-radius: 10px; background: rgba(0,245,169,.14); color: var(--neon); }
+.aws .cert em { font-style: normal; font-size: 21px; color: var(--on-dark-2); }
 .aws p em { font-style: normal; color: var(--on-dark); font-weight: 650; }
 .ms { display:grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr; gap: 18px; }
 .ms > div { display:flex; gap: 22px; align-items:center; padding: 26px 30px; border-radius: 20px; background: #fff; box-shadow: 0 0 0 1px var(--line), 0 18px 30px -26px rgba(2,34,31,.4); }
@@ -63,7 +66,8 @@ h1.display { font-size: 126px; }
 <div class="wrap3">
   <div class="aws u" style="--d:.35s"><span class="cl"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a5 5 0 01-.6-9.96A6 6 0 0118 9a4.5 4.5 0 01-.5 9z"/></svg></span>
     <small>托管在</small><b>AWS</b><span class="n">Amazon Web Services（亚马逊云）</span>
-    <p>银行和政府都在用的同一个云平台。 <em>AWS 数据中心通过 ISO 27001 和 SOC 2 国际安全认证。</em></p></div>
+    <p>银行和政府都在用的同一个云平台。 <em>安全等级和 SQL Account 的数据中心一样。</em></p>
+    <div class="cert"><span>ISO 27001</span><span>CASA</span><em>认证进行中</em></div></div>
   <div class="ms"><div class="u" style="--d:0.60s"><i><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg></i><div><b>加密传输</b><span>每一次连接都经过加密（HTTPS）。</span></div></div><div class="u" style="--d:0.72s"><i><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="8" height="16" rx="1.5"/><rect x="13" y="4" width="8" height="16" rx="1.5"/></svg></i><div><b>独立空间</b><span>每家公司的数据都分开存放。</span></div></div><div class="u" style="--d:0.84s"><i><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></i><div><b>角色权限</b><span>每个用户只能看到自己角色允许的内容。</span></div></div><div class="u" style="--d:0.96s"><i><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></i><div><b>你来批准</b><span>没有人批准，什么都不会存进 SQL Account。</span></div></div><div class="u" style="--d:1.08s"><i><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18H6z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></i><div><b>每个动作都有记录</b><span>谁在什么时候做了什么，一清二楚。</span></div></div><div class="u" style="--d:1.20s"><i><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></i><div><b>全程监控</b><span>系统随时被监控，一出问题就发出警报。</span></div></div></div>
 </div>
 </main>

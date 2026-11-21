@@ -4468,7 +4468,10 @@ slide('13-faq-data-safe', 'Is our data safe with you?', SEC[2], 'light', 'data-s
 .aws small { font-family: var(--mono); font-size: 19px; font-weight: 700; letter-spacing: .16em; color: var(--neon); margin-top: 30px; }
 .aws b { font-size: 120px; font-weight: 800; letter-spacing: -.03em; line-height: 1; margin-top: 8px; }
 .aws span.n { font-size: 32px; color: var(--on-dark-2); margin-top: 6px; }
-.aws p { font-size: 30px; line-height: 1.4; color: var(--on-dark-2); margin-top: auto; padding-top: 26px; border-top: 1px solid rgba(242,251,247,.14); }
+.aws p { font-size: 28px; line-height: 1.4; color: var(--on-dark-2); margin-top: auto; padding-top: 22px; border-top: 1px solid rgba(242,251,247,.14); }
+.aws .cert { display:flex; flex-wrap: wrap; align-items:center; gap: 10px; margin-top: 20px; }
+.aws .cert span { font-family: var(--mono); font-size: 20px; font-weight: 700; letter-spacing: .06em; padding: 8px 14px; border-radius: 10px; background: rgba(0,245,169,.14); color: var(--neon); }
+.aws .cert em { font-style: normal; font-size: 21px; color: var(--on-dark-2); }
 .aws p em { font-style: normal; color: var(--on-dark); font-weight: 650; }
 .ms { display:grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr; gap: 18px; }
 .ms > div { display:flex; gap: 22px; align-items:center; padding: 26px 30px; border-radius: 20px; background: #fff; box-shadow: 0 0 0 1px var(--line), 0 18px 30px -26px rgba(2,34,31,.4); }
@@ -4481,11 +4484,55 @@ slide('13-faq-data-safe', 'Is our data safe with you?', SEC[2], 'light', 'data-s
 <div class="wrap3">
   <div class="aws u" style="--d:.35s"><span class="cl">''' + ic('<path d="M7 18a5 5 0 01-.6-9.96A6 6 0 0118 9a4.5 4.5 0 01-.5 9z"/>', 56, 1.8) + '''</span>
     <small>HOSTED ON</small><b>AWS</b><span class="n">Amazon Web Services</span>
-    <p>The same cloud trusted by banks and governments. <em>AWS data centres are certified to ISO 27001 and SOC 2.</em></p></div>
+    <p>The same cloud trusted by banks and governments. <em>The same level of security as SQL Account&rsquo;s data centre.</em></p>
+    <div class="cert"><span>ISO 27001</span><span>CASA</span><em>certification in progress</em></div></div>
   <div class="ms">''' + ''.join('<div class="u" style="--d:%.2fs"><i>%s</i><div><b>%s</b><span>%s</span></div></div>' % (.6 + k * .12, ic(p, 28, 2.2), t, d_) for k, (p, t, d_) in enumerate(SAFE3)) + '''</div>
 </div>
 ''',
-"\"Question 3, and probably the most important one: is our data safe with you?\n\nFirst, where it lives. SuDu runs on AWS, Amazon Web Services. It is the same cloud that banks and governments use, and AWS's data centres are certified to international security standards, ISO 27001 and SOC 2.\n\nThen, how we protect it. Every connection is encrypted. Each company's data is kept in its own separate space. Each user only sees what their role allows: a salesperson does not see your profit. Nothing is saved into SQL Account without a person's OK. Every action is logged, so you can see who did what, and when. And the system is monitored, with alerts when something goes wrong.\n\nSo your data is not on a PC under someone's table. It is in a professional cloud, with locks on every door.\"\n\nTO CONFIRM with the product team before the seminar: encryption at rest; backup frequency and how long backups are kept; which AWS region the data is in; whether customer data is ever used to train AI models (the safe answer to give only if confirmed: no).\nNext: \"So AI needs something underneath it.\"")
+"\"Question 3, and probably the most important one: is our data safe with you?\n\nFirst, where it lives. SuDu runs on AWS, Amazon Web Services. It is the same cloud that banks and governments use, and it gives us the same level of security as SQL Account's own data centre. We are also going through 2 security certifications right now: ISO 27001, and CASA, the security review for apps that connect to Google accounts like Gmail.\n\nThen, how we protect it. Every connection is encrypted. Each company's data is kept in its own separate space. Each user only sees what their role allows: a salesperson does not see your profit. Nothing is saved into SQL Account without a person's OK. Every action is logged, so you can see who did what, and when. And the system is monitored, with alerts when something goes wrong.\n\nSo your data is not on a PC under someone's table. It is in a professional cloud, with locks on every door.\"\n\nBackups: daily and weekly, recovery up to 30 days back. TO CONFIRM with the product team before the seminar: encryption at rest; which AWS region the data is in; whether customer data is ever used to train AI models (the safe answer to give only if confirmed: no).\nNext: \"And the next question is always: what about hackers and viruses?\"")
+
+# ---------------- FAQ 3b: hackers, viruses, and what if we get hacked ----------------
+HACK_STOP = [('<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>', 'Firewall', 'A private network on AWS. Nothing reaches the database from outside.'),
+             ('<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/>', 'Strong login', 'Every user signs in; each role sees only its own data.'),
+             ('<path d="M4 12a8 8 0 0114-5.3M20 12a8 8 0 01-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/>', 'Always updated', 'Security patches applied regularly.'),
+             ('<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>', 'Nothing on your PCs', 'A browser app, so a virus on a staff PC can&rsquo;t spread into SuDu.'),
+             ('<path d="M3 12h4l3-8 4 16 3-8h4"/>', '24/7 monitoring', 'Unusual activity sends an alert straight away.')]
+HACK_IF = [('Detect', 'Alarms go off and our team is told at once.'),
+           ('Isolate', 'Every part runs in its own Docker container. We cut it off and rebuild it from a clean copy.'),
+           ('Restore', 'Daily and weekly backups: we can go back up to 30 days.'),
+           ('Tell you', 'We tell you what happened and what we did.')]
+slide('13-faq-hack', 'Hackers and viruses', SEC[2], 'light', 'data-sparks="none"', MIN_CSS + '''
+.slide { padding-top: 80px; }
+.mt { font-size: 64px; }
+.hw { flex:1; display:grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 30px; margin-bottom: 40px; min-height: 0; }
+.hc { display:flex; flex-direction:column; }
+.hc h3 { font-family: var(--mono); font-size: 20px; font-weight: 700; letter-spacing: .14em; color: var(--green); padding-bottom: 12px; border-bottom: 3px solid var(--ink); }
+.st { display:grid; gap: 12px; margin-top: 16px; }
+.st > div { display:flex; align-items:center; gap: 18px; padding: 16px 20px; border-radius: 18px; background: #fff; box-shadow: 0 0 0 1px var(--line), 0 14px 26px -24px rgba(2,34,31,.4); }
+.st i { flex:none; display:grid; place-items:center; width: 54px; height: 54px; border-radius: 15px; background: var(--mint); color: var(--green); }
+.st b { display:block; font-size: 29px; font-weight: 800; }
+.st span { display:block; font-size: 23px; line-height: 1.35; color: var(--ink-2); margin-top: 2px; }
+.if { position:relative; display:grid; gap: 12px; margin-top: 16px; }
+.if > div { display:grid; grid-template-columns: 56px 1fr; gap: 18px; align-items:center; padding: 16px 22px; border-radius: 18px; background: var(--ink); color: var(--on-dark); }
+.if i { font-style: normal; display:grid; place-items:center; width: 56px; height: 56px; border-radius: 50%; background: rgba(0,245,169,.14); color: var(--neon); font-size: 26px; font-weight: 800; }
+.if b { display:block; font-size: 30px; font-weight: 800; color: var(--neon); }
+.if span { display:block; font-size: 23px; line-height: 1.35; color: var(--on-dark-2); margin-top: 2px; }
+.sf { margin-top: 14px; display:flex; align-items:center; gap: 16px; padding: 18px 22px; border-radius: 18px; background: var(--mint); box-shadow: inset 0 0 0 2px rgba(0,165,122,.4); }
+.sf i { flex:none; color: var(--green); display:flex; }
+.sf p { font-size: 25px; line-height: 1.35; color: var(--ink); } .sf p b { color: var(--green); }
+''', '''
+<div class="mk u" style="--d:.05s">FAQ 3 &middot; Hackers and viruses</div>
+<h1 class="mt u" style="--d:.15s">&ldquo;What about hackers and viruses?&rdquo;</h1>
+<div class="hw">
+  <div class="hc"><h3 class="u" style="--d:.3s">HOW WE KEEP THEM OUT</h3>
+    <div class="st">''' + ''.join('<div class="u" style="--d:%.2fs"><i>%s</i><div><b>%s</b><span>%s</span></div></div>' % (.45 + k * .12, ic(p, 28, 2.1), t, d_) for k, (p, t, d_) in enumerate(HACK_STOP)) + '''</div></div>
+  <div class="hc"><h3 class="u" style="--d:.4s">IF WE EVER GET HACKED</h3>
+    <div class="if">''' + ''.join('<div class="u" style="--d:%.2fs"><i>%d</i><div><b>%s</b><span>%s</span></div></div>' % (.9 + k * .15, k + 1, t, d_) for k, (t, d_) in enumerate(HACK_IF)) + '''</div>
+    <div class="sf u" style="--d:1.6s"><i>''' + ic('<path d="M4 12.5l5 5L20 6.5"/>', 30, 2.6) + '''</i><p><b>Your SQL Account stays safe.</b> SuDu never writes straight into it, and your books stay on your own server.</p></div></div>
+</div>
+''',
+"\"The next question always comes straight after: what about hackers and viruses? And what happens if you get hacked?\n\nHow we keep them out. 1: a firewall. SuDu sits in a private network on AWS, and nothing can reach the database from outside. 2: strong login. Every user signs in, and each role only sees its own data. 3: always updated: security patches are applied regularly. 4: nothing on your PCs. SuDu is a browser app, so a virus on one of your staff's PCs cannot spread into SuDu. 5: 24/7 monitoring: unusual activity sends an alert straight away.\n\nAnd if we ever get hacked, 4 steps. Detect: the alarms go off and our team is told at once. Isolate: everything runs in separate Docker containers, so we cut off the affected part and rebuild it from a clean copy; it cannot spread. Restore: we keep daily and weekly backups, so we can bring your data back from any point in the last 30 days. Tell you: we tell you exactly what happened and what we did.\n\nAnd most important: your SQL Account stays safe. SuDu never writes straight into it, and your books stay on your own server.\"\n\nTO CONFIRM with the product team before the seminar: firewall / private network setup, login security (2-step sign-in?), patch schedule, how long a restore takes, the incident response plan, and the PDPA breach-notification process.\nNext: \"So AI needs something underneath it.\"")
+
 
 
 
@@ -5747,7 +5794,7 @@ def main():
         ('The problem', ['section-problem', 'tell-us', 'top-5-issues', 'guess-the-order', 'typed-three-times', 'problem-2', 'problem-3', 'problem-4', 'problem-5', 'count-your-number', 'ai-guru', 'new-way']),
         ('SuDu AI', ['tools-and-memory', 'wms-intro', 'wms-supply', 'wms-stock', 'video-wms']),
         ('Get started', ['courses']),   # upcoming courses, right after the WMS video
-        ('SuDu AI', ['faq', 'why-sudu', 'plug-straight-in', 'plug-deep', 'faq-data-safe', 'the-house', 'meme-pool']),
+        ('SuDu AI', ['faq', 'why-sudu', 'plug-straight-in', 'plug-deep', 'faq-data-safe', 'faq-hack', 'the-house', 'meme-pool']),
         ('Get started', ['live-in-30-days', 'plans', 'plan-details', 'flexi-tokens', 'what-it-gives-back', 'cost-compare', 'hrdf']),   # before the live demo
         ('SuDu AI', ['section-demo', 'demo-note'] + [k for k in demo_k[:demo_k.index('you-stay-the-boss')] if k != 'demo-note']),   # demo note first, then the agents
         ('Get started', ['next-step', 'dont-wait']),
