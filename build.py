@@ -2037,12 +2037,12 @@ body .deck-foot, body .foot { display:none !important; }
 
 
 # ---------------- section page: frequently asked questions (before FAQ 1 and FAQ 2) ----------------
-FQ = [('I already have SQL Account.', 'Why do I still need SuDu AI?'), ('Can I just connect Claude or Codex', 'straight to SQL Account?')]
+FQ = [('I already have SQL Account.', 'Why do I still need SuDu AI?'), ('Can I just connect Claude or Codex', 'straight to SQL Account?'), ('Is our data', 'safe with you?')]
 slide('24-faq', 'Frequently asked questions', SEC[3], 'dark bare', 'data-sparks="none"', _sa['css'] + '''
-.fq { display:grid; grid-template-columns: repeat(2, 640px); gap: 60px; margin-top: 100px; }
+.fq { display:grid; grid-template-columns: repeat(3, 520px); gap: 40px; margin-top: 100px; }
 .fq > div { position:relative; text-align:left; padding: 34px 38px; border-radius: 30px; background: rgba(242,251,247,.05); box-shadow: inset 0 0 0 1px rgba(0,245,169,.3), 0 0 50px rgba(0,245,169,.08); }
 .fq small { font-family: var(--mono); font-size: 20px; font-weight: 700; letter-spacing: .18em; color: var(--neon); }
-.fq b { display:block; font-size: 40px; font-weight: 750; letter-spacing: -.015em; line-height: 1.22; margin-top: 12px; color: var(--on-dark); }
+.fq b { display:block; font-size: 33px; font-weight: 750; letter-spacing: -.015em; line-height: 1.22; margin-top: 12px; color: var(--on-dark); }
 .fq .qm { position:absolute; right: 26px; top: 6px; font-size: 120px; font-weight: 800; line-height: 1; color: transparent; -webkit-text-stroke: 1.5px rgba(0,245,169,.3); }
 ''', '''
 <div class="c">
@@ -2051,7 +2051,7 @@ slide('24-faq', 'Frequently asked questions', SEC[3], 'dark bare', 'data-sparks=
   <div class="fq">''' + ''.join('<div class="u" style="--d:%.2fs"><span class="qm">?</span><small>FAQ %d</small><b>&ldquo;%s<br>%s&rdquo;</b></div>' % (.8 + k * .3, k + 1, a, b) for k, (a, b) in enumerate(FQ)) + '''</div>
 </div>
 ''',
-"\"Before the demo, let me answer the 2 questions I get asked the most, at every seminar.\n\nOne: I already have SQL Account, why do I still need SuDu? Two: can I just connect Claude or Codex straight to SQL Account?\"\n\nNext: \"Question 1.\"")
+"\"Before the demo, let me answer the 3 questions I get asked the most, at every seminar.\n\nOne: I already have SQL Account, why do I still need SuDu? Two: can I just connect Claude or Codex straight to SQL Account? Three: is our data safe with you?\"\n\nNext: \"Question 1.\"")
 # ---------------- 2 · 70 years of AI ----------------
 AA_HIST = [('1950s&ndash;80s', 'Rules', 'People wrote every rule by hand.'),
            ('2000s', 'Machine learning', 'It learns patterns from past examples.'),
@@ -4450,7 +4450,43 @@ slide('13-plug-deep', 'Under the hood: connector vs SuDu', SEC[2], 'light', 'dat
 <div class="fb u" style="--d:1.6s"><i>''' + ic('<path d="M12 3l9.5 17h-19z"/><path d="M12 10v4M12 17h.01"/>', 28, 2.4) + '''</i>
   <p>SQL Account runs on a <b>Firebird</b> database, built for daily bookkeeping, not for an AI scanning years of data. <b>Heavy AI questions on it can clash with your staff&rsquo;s work.</b></p></div>
 ''',
-"\"Let me go 1 level deeper, because this is where the difference really shows. A connector lets you chat with your data. SuDu runs your company. 6 things.\n\nWhatsApp. A connector cannot read WhatsApp groups, and it only knows a customer if their phone number matches the mobile in SQL Account. SuDu reads group and private chats by itself, even from numbers nobody saved, and it matches the nicknames customers use for items.\n\nOrders. With a connector, your staff still key in orders 1 at a time; customer self-service is a paid add-on. In SuDu, a customer's WhatsApp order becomes a Sales Order draft, and you just approve.\n\nFollow-up. A connector's scheduled message fires once and is done: it does not wait for the reply, and it does not stop when the customer pays. SuDu is rolling out tasks that run for days: send, wait, follow up, stop when paid.\n\nMemory. A connector reads SQL Account live for each question. SuDu has a memory layer: every customer's history, habits and past chats, across millions of records.\n\nIf it goes down. A connector lives on 1 Windows PC that must always be on. Everything sits on 1 disk: no backup, and nobody is alerted when it stops. SuDu runs in the cloud, monitored, with alerts. And SuDu is moving big questions onto its own data platform, so your SQL Account server, which runs on Firebird and is built for bookkeeping, stays fast for your staff.\n\nSetup. A connector needs on-site IT, there is no mobile app, the admin page only opens on that PC, and the licence is tied to that PC. SuDu: sign in on web or mobile, and run several companies in 1 account.\"\n\nNote: the data platform and multi-day tasks are rolling out; say \"is moving\" / \"is rolling out\", not \"already\". Keep it fair: no connector product is named.\nNext: \"So AI needs something underneath it.\"")
+"\"Let me go 1 level deeper, because this is where the difference really shows. A connector lets you chat with your data. SuDu runs your company. 6 things.\n\nWhatsApp. A connector cannot read WhatsApp groups, and it only knows a customer if their phone number matches the mobile in SQL Account. SuDu reads group and private chats by itself, even from numbers nobody saved, and it matches the nicknames customers use for items.\n\nOrders. With a connector, your staff still key in orders 1 at a time; customer self-service is a paid add-on. In SuDu, a customer's WhatsApp order becomes a Sales Order draft, and you just approve.\n\nFollow-up. A connector's scheduled message fires once and is done: it does not wait for the reply, and it does not stop when the customer pays. SuDu is rolling out tasks that run for days: send, wait, follow up, stop when paid.\n\nMemory. A connector reads SQL Account live for each question. SuDu has a memory layer: every customer's history, habits and past chats, across millions of records.\n\nIf it goes down. A connector lives on 1 Windows PC that must always be on. Everything sits on 1 disk: no backup, and nobody is alerted when it stops. SuDu runs in the cloud, monitored, with alerts. And SuDu is moving big questions onto its own data platform, so your SQL Account server, which runs on Firebird and is built for bookkeeping, stays fast for your staff.\n\nSetup. A connector needs on-site IT, there is no mobile app, the admin page only opens on that PC, and the licence is tied to that PC. SuDu: sign in on web or mobile, and run several companies in 1 account.\"\n\nNote: the data platform and multi-day tasks are rolling out; say \"is moving\" / \"is rolling out\", not \"already\". Keep it fair: no connector product is named.\nNext: \"Question 3: is our data safe with you?\"")
+
+# ---------------- FAQ 3: is our data safe with you? ----------------
+SAFE3 = [('<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/>', 'Encrypted', 'Every connection is encrypted (HTTPS).'),
+         ('<rect x="3" y="4" width="8" height="16" rx="1.5"/><rect x="13" y="4" width="8" height="16" rx="1.5"/>', 'Your own space', 'Each company&rsquo;s data is kept separate.'),
+         ('<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>', 'Role permissions', 'Each user sees only what their role allows.'),
+         ('<path d="M4 12.5l5 5L20 6.5"/>', 'You approve', 'Nothing is saved into SQL Account without a person&rsquo;s OK.'),
+         ('<path d="M6 3h12v18H6z"/><path d="M9 8h6M9 12h6M9 16h4"/>', 'Every action logged', 'See who did what, and when.'),
+         ('<path d="M3 12h4l3-8 4 16 3-8h4"/>', 'Monitored', 'The system is watched, with alerts when something goes wrong.')]
+slide('13-faq-data-safe', 'Is our data safe with you?', SEC[2], 'light', 'data-sparks="none"', MIN_CSS + '''
+.slide { padding-top: 80px; }
+.mt { font-size: 66px; }
+.wrap3 { flex:1; display:grid; grid-template-columns: 540px 1fr; gap: 44px; margin-top: 34px; margin-bottom: 40px; min-height: 0; }
+.aws { border-radius: 30px; background: var(--ink); color: var(--on-dark); padding: 40px 40px 36px; display:flex; flex-direction:column; box-shadow: 0 40px 80px -40px rgba(2,34,31,.7); }
+.aws .cl { display:grid; place-items:center; width: 104px; height: 104px; border-radius: 28px; background: rgba(0,245,169,.12); color: var(--neon); }
+.aws small { font-family: var(--mono); font-size: 19px; font-weight: 700; letter-spacing: .16em; color: var(--neon); margin-top: 30px; }
+.aws b { font-size: 120px; font-weight: 800; letter-spacing: -.03em; line-height: 1; margin-top: 8px; }
+.aws span.n { font-size: 32px; color: var(--on-dark-2); margin-top: 6px; }
+.aws p { font-size: 30px; line-height: 1.4; color: var(--on-dark-2); margin-top: auto; padding-top: 26px; border-top: 1px solid rgba(242,251,247,.14); }
+.aws p em { font-style: normal; color: var(--on-dark); font-weight: 650; }
+.ms { display:grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr; gap: 18px; }
+.ms > div { display:flex; gap: 22px; align-items:center; padding: 26px 30px; border-radius: 20px; background: #fff; box-shadow: 0 0 0 1px var(--line), 0 18px 30px -26px rgba(2,34,31,.4); }
+.ms i { flex:none; display:grid; place-items:center; width: 68px; height: 68px; border-radius: 16px; background: var(--mint); color: var(--green); }
+.ms b { display:block; font-size: 36px; font-weight: 800; letter-spacing: -.01em; }
+.ms span { display:block; font-size: 27px; line-height: 1.38; color: var(--ink-2); margin-top: 4px; }
+''', '''
+<div class="mk u" style="--d:.05s">FAQ 3</div>
+<h1 class="mt u" style="--d:.15s">&ldquo;Is our data safe with you?&rdquo;</h1>
+<div class="wrap3">
+  <div class="aws u" style="--d:.35s"><span class="cl">''' + ic('<path d="M7 18a5 5 0 01-.6-9.96A6 6 0 0118 9a4.5 4.5 0 01-.5 9z"/>', 56, 1.8) + '''</span>
+    <small>HOSTED ON</small><b>AWS</b><span class="n">Amazon Web Services</span>
+    <p>The same cloud trusted by banks and governments. <em>AWS data centres are certified to ISO 27001 and SOC 2.</em></p></div>
+  <div class="ms">''' + ''.join('<div class="u" style="--d:%.2fs"><i>%s</i><div><b>%s</b><span>%s</span></div></div>' % (.6 + k * .12, ic(p, 28, 2.2), t, d_) for k, (p, t, d_) in enumerate(SAFE3)) + '''</div>
+</div>
+''',
+"\"Question 3, and probably the most important one: is our data safe with you?\n\nFirst, where it lives. SuDu runs on AWS, Amazon Web Services. It is the same cloud that banks and governments use, and AWS's data centres are certified to international security standards, ISO 27001 and SOC 2.\n\nThen, how we protect it. Every connection is encrypted. Each company's data is kept in its own separate space. Each user only sees what their role allows: a salesperson does not see your profit. Nothing is saved into SQL Account without a person's OK. Every action is logged, so you can see who did what, and when. And the system is monitored, with alerts when something goes wrong.\n\nSo your data is not on a PC under someone's table. It is in a professional cloud, with locks on every door.\"\n\nTO CONFIRM with the product team before the seminar: encryption at rest; backup frequency and how long backups are kept; which AWS region the data is in; whether customer data is ever used to train AI models (the safe answer to give only if confirmed: no).\nNext: \"So AI needs something underneath it.\"")
+
 
 
 HOUSE = [  # top to bottom: n, part, title, what, without, check, marker (x, y), delay
@@ -5711,7 +5747,7 @@ def main():
         ('The problem', ['section-problem', 'tell-us', 'top-5-issues', 'guess-the-order', 'typed-three-times', 'problem-2', 'problem-3', 'problem-4', 'problem-5', 'count-your-number', 'ai-guru', 'new-way']),
         ('SuDu AI', ['tools-and-memory', 'wms-intro', 'wms-supply', 'wms-stock', 'video-wms']),
         ('Get started', ['courses']),   # upcoming courses, right after the WMS video
-        ('SuDu AI', ['faq', 'why-sudu', 'plug-straight-in', 'plug-deep', 'the-house', 'meme-pool']),
+        ('SuDu AI', ['faq', 'why-sudu', 'plug-straight-in', 'plug-deep', 'faq-data-safe', 'the-house', 'meme-pool']),
         ('Get started', ['live-in-30-days', 'plans', 'plan-details', 'flexi-tokens', 'what-it-gives-back', 'cost-compare', 'hrdf']),   # before the live demo
         ('SuDu AI', ['section-demo', 'demo-note'] + [k for k in demo_k[:demo_k.index('you-stay-the-boss')] if k != 'demo-note']),   # demo note first, then the agents
         ('Get started', ['next-step', 'dont-wait']),
