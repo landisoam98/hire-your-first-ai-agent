@@ -1867,7 +1867,7 @@ slide('23-section-workshop', 'Section: Workshop', SEC[5], 'dark bare', 'data-spa
   </div>
 </div>
 ''',
-"\"Now it is your turn. This is the workshop part. 3 steps.\n\nOne: find your group, using the number on your name tag. Two: meet your coach; every group has 1 SuDu coach. Three: check your own company: do you need a WMS and an MES?\"\n\nNext: \"First, find your number.\"")
+"\"Now it is your turn. This is the workshop part. 3 steps.\n\nOne: find your group, using the number on your name tag. Two: meet your coach; every group has 1 SuDu coach. Three: check your own company: do you need a WMS and an MES?\"\n\nNext: \"Before you score your company, remember what the AI never does without you.\"")
 
 # ---------------- section page: live demo (7 parts) ----------------
 DM_PARTS = ['Setting up', 'Sales', 'Inventory', 'Purchase', 'Collection', 'Up Sales', 'Finance']
@@ -4853,7 +4853,7 @@ def demo_uc(i):
             "Do: show it live on the real screen (" + ', '.join({'web': 'web or mobile app', 'wa': 'WhatsApp', 'rt': 'routine'}[c] for c in chans) + "), then come back to this slide."
             + ("\nPrep: historical prices to be prepared by Jordan Lee." if agent == 'Setting up' else '')
             + "\nNote: sample company and sample data; the screen on the slide is an illustration of the real one."
-            + (("\nNext: \"" + nxt[0] + ": " + plain(nxt[2]).lower() + ".\"") if nxt and nxt[0] == agent else ("\nNext: the " + nxt[0] + " intro slide.") if nxt else "\nNext: \"So that is the whole team at work. Now, what does it never do without you?\""))
+            + (("\nNext: \"" + nxt[0] + ": " + plain(nxt[2]).lower() + ".\"") if nxt and nxt[0] == agent else ("\nNext: the " + nxt[0] + " intro slide.") if nxt else "\nNext: \"So that is the whole team at work. Now, your next step.\""))
     slide('19-uc-%02d' % (i + 1), 'Demo: ' + agent + ' ' + nof, SEC[3], 'light', 'data-sparks="none" style="--gx:30%;--gy:70%;--mx:30%;--my:70%"', UC_CSS, '''
 <div class="grid2">
   <div class="lf">
@@ -5011,7 +5011,7 @@ li::before { content: counter(n); font-family: var(--mono); font-size: 28px; col
   <div class="shot r" style="--d:.6s"><img src="../assets/shot-approve.png" alt="Approval card: Create sales order, waiting for you"><span class="pill cap pop" style="--d:1.6s">%s Waiting for your approval</span></div>
 </div>
 ''' % ic(LOCK, 26),
-"\"You just saw it do a lot. So let me tell you the 4 things AI never does. It does not save anything you have not approved. It never changes your financial figures. It only reads the WhatsApp groups you allow. And every single thing it did is recorded, so you can check it any time. You are still the boss. Now, would this work in your company? Let's find out.\"\n\nNext: \"Would this work in your company? Let's score it.\"")
+"\"You just saw it do a lot. So let me tell you the 4 things AI never does. It does not save anything you have not approved. It never changes your financial figures. It only reads the WhatsApp groups you allow. And every single thing it did is recorded, so you can check it any time. You are still the boss. Now, would this work in your company? Let's find out.\"\n\nNext: \"Now, let's get into your groups.\"")
 
 # ============================================================ 5 · WORKSHOP
 WG_GROUPS = [  # group number on the name tag, colour
@@ -5124,7 +5124,7 @@ slide('24-need-wms-mes', 'Do you need WMS and MES?', SEC[5], 'light', 'data-spar
   <div class="hi r" style="--d:2.2s"><b>3 to 5</b><span>You need it. Plan it from day 1.</span></div>
 </div>
 ''',
-"\"First question for your company: how big does the house need to be? 2 short lists, 5 questions each. Tick every yes, and count each side on its own.\n\nWMS, the warehouse: more than 1 warehouse or many racks; staff wasting time looking for stock; batch or expiry dates, or stock thrown away because it expired; a stock count that does not match the system; more than 30 orders a day to pick and pack. Every yes is a problem a WMS fixes.\n\nMES, the factory: you make, mix or assemble your own products; you issue raw materials by a recipe or BOM; you cannot tell how far a job has gone; the real cost or waste of each batch is unclear; you plan production on paper or in Excel.\n\nScore: 0, SQL Account plus AI agents is enough for now. 1 or 2, start with the agents and add it later. 3 or more, you need it, so plan it from day 1.\n\nIf you do not make anything, skip the MES side: it is 0.\"\n\nDo: coaches note both scores on the lead sheet next to the readiness score.\nNext: \"So how do you start? Just 3 steps.\"")
+"\"First question for your company: how big does the house need to be? 2 short lists, 5 questions each. Tick every yes, and count each side on its own.\n\nWMS, the warehouse: more than 1 warehouse or many racks; staff wasting time looking for stock; batch or expiry dates, or stock thrown away because it expired; a stock count that does not match the system; more than 30 orders a day to pick and pack. Every yes is a problem a WMS fixes.\n\nMES, the factory: you make, mix or assemble your own products; you issue raw materials by a recipe or BOM; you cannot tell how far a job has gone; the real cost or waste of each batch is unclear; you plan production on paper or in Excel.\n\nScore: 0, SQL Account plus AI agents is enough for now. 1 or 2, start with the agents and add it later. 3 or more, you need it, so plan it from day 1.\n\nIf you do not make anything, skip the MES side: it is 0.\"\n\nDo: coaches note both scores on the lead sheet next to the readiness score.\nNext: \"Thank you. The SuDu team is here to help you with your next step.\"")
 
 
 
@@ -5473,7 +5473,7 @@ slide('31-next-step', 'Your next step', SEC[6], 'light', 'data-sparks="9,1 1,5" 
   <div class="big r" style="--d:.3s"><h3><span>Free, 45 minutes</span><br>Online Demo</h3><p>Online, we run your first AI job on your own data, then recommend 1 plan.</p><img class="av pop" style="--d:1s" src="../assets/av/agent-thumbs.svg" alt=""></div>
   <div class="glass sm r" style="--d:.5s"><h3>Ready to start now?</h3><div class="deal"><small>Sign within 14 days and get</small><b>20%<span>off</span></b></div></div>
 </div>
-''', "\"You already did the hard part today. You have your number, your score and your first AI job. The next step is free: a 45-minute Online Demo, where we run your first AI job on your own data. If you already know you want to start, sign within 14 days and get 20% off.\"\n\nNote: do not go back over the problem here. People who hesitate are afraid of choosing wrong: stress free, short, and a person approves everything.\nNext: \"And if you want to go deeper, 3 courses are coming.\"")
+''', "\"You already did the hard part today. You have your number, your score and your first AI job. The next step is free: a 45-minute Online Demo, where we run your first AI job on your own data. If you already know you want to start, sign within 14 days and get 20% off.\"\n\nNote: do not go back over the problem here. People who hesitate are afraid of choosing wrong: stress free, short, and a person approves everything.\nNext: \"1 last thing before questions.\"")
 
 # ---------------- upcoming courses ----------------
 UC_COURSES = [  # icon, tag, name, tagline, for, 3 things you learn
@@ -5714,12 +5714,11 @@ def main():
         ('SuDu AI', ['faq', 'why-sudu', 'plug-straight-in', 'plug-deep', 'the-house', 'meme-pool']),
         ('Get started', ['live-in-30-days', 'plans', 'plan-details', 'flexi-tokens', 'what-it-gives-back', 'cost-compare', 'hrdf']),   # before the live demo
         ('SuDu AI', ['section-demo', 'demo-note'] + [k for k in demo_k[:demo_k.index('you-stay-the-boss')] if k != 'demo-note']),   # demo note first, then the agents
-        ('Workshop', ['section-workshop']),
-        ('Get started', ['dont-wait']),
+        ('Get started', ['next-step', 'dont-wait']),
         ('Questions', ['questions']),
-        ('SuDu AI', demo_k[demo_k.index('you-stay-the-boss'):]),   # 4 things AI never does, after Questions
+        ('Workshop', ['section-workshop']),
+        ('SuDu AI', demo_k[demo_k.index('you-stay-the-boss'):]),   # 4 things AI never does
         ('Workshop', ['workshop-groups', 'need-wms-mes']),
-        ('Get started', ['next-step']),
     ]
     by = {key(x): x for x in S}
     order = [k for _, ks in SECTIONS for k in ks]
