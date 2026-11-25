@@ -4608,7 +4608,7 @@ slide('13-plug-straight-in', 'Why not plug it straight in?', SEC[2], 'light', 'd
 ''' + _plug_table() + '''
 <p class="bt u" style="--d:1.8s"><b>Claude and ChatGPT are great brains.</b> With SuDu you get the brain, the ERP and the AI staff, <em>all in 1 price</em>.</p>
 ''' + QI_JS,
-"(The question fills the screen. Let it sit.) \"Every week someone asks me: can I just connect Claude or ChatGPT to my SQL Account?\" (Next: the comparison appears.) \"You can. There are 3 ways, so let's compare them honestly.\n\nWay 1: do it yourself. A programmer wires Claude straight into the database. It only works when you ask it. It writes straight into the tables and skips SQL Account's own checks, there is no approval and no log, and it lives on a programmer's laptop. You pay the programmer and the AI subscription.\n\nWay 2: an MCP. MCP stands for Model Context Protocol: a plug-in that lets Claude or ChatGPT talk to SQL Account. This is a proper product: it uses SQL Account's own login, and you approve orders. Apart from a daily briefing, it mostly works when someone asks it something. It covers accounting only, and it runs on 1 office PC that must stay switched on. And the costs add up: the licence, an AI subscription, and often extra SQL Account user licences, because every staff member needs their own SQL Account login.\n\nWay 3: SuDu AI. AI staff that work on their own every day: chasing payments, sending reports, taking orders. It keeps SQL Account's rules, everything waits in an approval queue and is logged. It covers accounting, warehouse and factory. It runs in the cloud, on web, mobile and WhatsApp. And it is 1 price, with the AI included.\n\nClaude and ChatGPT are great brains. With SuDu you get the brain, the ERP and the AI staff, all in 1 price.\"\n\nNote: keep it fair: do not name any MCP product. Claude is made by Anthropic, ChatGPT by OpenAI.\nNext: \"Let me go 1 level deeper.\"")
+"(The question fills the screen. Let it sit.) \"Every week someone asks me: can I just connect Claude or ChatGPT to my SQL Account?\" (Next: the comparison appears.) \"You can. There are 3 ways, so let's compare them honestly.\n\nWay 1: do it yourself. A programmer wires Claude straight into the database. It only works when you ask it. It writes straight into the tables and skips SQL Account's own checks, there is no approval and no log, and it lives on a programmer's laptop. You pay the programmer and the AI subscription.\n\nWay 2: an MCP. MCP stands for Model Context Protocol: a plug-in that lets Claude or ChatGPT talk to SQL Account. This is a proper product: it uses SQL Account's own login, and you approve orders. Apart from a daily briefing, it mostly works when someone asks it something. It covers accounting only, and it runs on 1 office PC that must stay switched on. And the costs add up: the licence, an AI subscription, and often extra SQL Account user licences, because every staff member needs their own SQL Account login.\n\nWay 3: SuDu AI. AI staff that work on their own every day: chasing payments, sending reports, taking orders. It keeps SQL Account's rules, everything waits in an approval queue and is logged. It covers accounting, warehouse and factory. It runs in the cloud, on web, mobile and WhatsApp. And it is 1 price, with the AI included.\n\nClaude and ChatGPT are great brains. With SuDu you get the brain, the ERP and the AI staff, all in 1 price.\"\n\nNote: keep it fair: do not name any MCP product. Claude is made by Anthropic, ChatGPT by OpenAI.\nNext: \"Let me put it in plain words.\"")
 
 # ---------------- FAQ 2b: under the hood (connector vs SuDu) ----------------
 DEEP_ROWS = [  # icon, topic, connector, sudu, sudu tag
@@ -4625,6 +4625,64 @@ DEEP_ROWS = [  # icon, topic, connector, sudu, sudu tag
     ('<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>', 'Setup &amp; access',
      'On-site IT. No mobile app; admin page only on that PC. Licence tied to 1 PC.', 'Sign in on web or mobile. Several companies in 1 account.', ''),
 ]
+# ---------------- FAQ 2, in plain words: buying AI is like buying a property ----------------
+PROP_LAND = [('A builder', 'a programmer to set it all up'), ('The rooms', 'your own ERP, warehouse and factory'),
+             ('The bills', 'AI subscription + extra licences'), ('The repairs', 'when it breaks, it is on you')]
+PROP_HOME = [('Built', '1 ERP with warehouse and factory'), ('Renovated', 'AI staff already trained for the work'),
+             ('Connected', 'SQL Account and WhatsApp'), ('Looked after', 'we fix, update and back it up')]
+slide('13-buy-property', 'Buying AI is like buying a property', SEC[2], 'light', 'data-sparks="none"', MIN_CSS + '''
+.mt { font-size: 66px; }
+.pg { display:grid; grid-template-columns: 1fr 1fr; gap: 34px; margin-top: 44px; }
+.pc { display:flex; flex-direction:column; border-radius: 32px; padding: 30px 36px 32px; }
+.pc.land { background: #fff; box-shadow: 0 0 0 1px var(--line), 0 40px 70px -50px rgba(2,34,31,.45); }
+.pc.home { background: var(--ink); color: var(--on-dark); box-shadow: 0 0 0 3px var(--neon), 0 50px 90px -40px rgba(0,108,72,.6); }
+.pc .tg { align-self:flex-start; font-family: var(--mono); font-size: 18px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; padding: 7px 14px; border-radius: 8px; background: var(--mint); color: var(--green); }
+.pc.home .tg { background: var(--neon); color: var(--ink); }
+.pc .art { width: 100%; height: 220px; margin-top: 6px; }
+.pc h3 { font-size: 50px; font-weight: 800; letter-spacing: -.03em; line-height: 1; margin-top: 6px; }
+.pc.home h3 { color: var(--neon); }
+.pc > p { font-size: 26px; color: var(--ink-2); margin-top: 10px; } .pc.home > p { color: var(--on-dark-2); }
+.pc ul { list-style: none; margin-top: 20px; display:flex; flex-direction:column; gap: 12px; }
+.pc li { display:flex; align-items:baseline; gap: 12px; font-size: 25px; line-height: 1.3; color: var(--ink-2); }
+.pc li b { flex:none; color: var(--ink); } .pc.home li { color: var(--on-dark-2); } .pc.home li b { color: #fff; }
+.pc li i { flex:none; align-self:center; width: 28px; height: 28px; border-radius: 50%; display:grid; place-items:center; font-style: normal; }
+.pc.land li i { background: #FFF1D6; color: #B4451F; } .pc.home li i { background: rgba(0,245,169,.16); color: var(--neon); }
+.pc.land .sm { font-family: var(--mono); font-size: 17px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #B4451F; margin-top: 18px; }
+.pc.home .sm { font-family: var(--mono); font-size: 17px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--neon); margin-top: 18px; }
+.bl { margin-top: 30px; font-size: 32px; font-weight: 700; color: var(--ink); } .bl em { font-style: normal; color: var(--green); }
+.art .dw { stroke-dasharray: 1200; stroke-dashoffset: 1200; animation: pdraw 1.6s ease forwards; animation-delay: var(--t, .9s); }
+.art .pp { opacity: 0; animation: ppop .5s cubic-bezier(.3,1.5,.5,1) forwards; animation-delay: calc(var(--t, 0s) + 1s); transform-box: fill-box; transform-origin: center; }
+.pc.home .art .pp { animation-delay: calc(var(--t, 0s) + .6s); }
+@keyframes pdraw { to { stroke-dashoffset: 0; } }
+@keyframes ppop { from { opacity: 0; transform: scale(.6); } to { opacity: 1; transform: none; } }
+.art .key { animation-name: pkey; } @keyframes pkey { 0% { opacity: 0; transform: rotate(-40deg) scale(.6); } 70% { opacity: 1; transform: rotate(12deg); } 100% { opacity: 1; transform: none; } }
+html.static .art .dw { stroke-dashoffset: 0; animation: none; } html.static .art .pp { opacity: 1; animation: none; }
+''', '''
+<div class="mk u" style="--d:.05s">FAQ 2 &middot; In plain words</div>
+<h1 class="mt u" style="--d:.15s">Buying AI is like <em>buying a property</em></h1>
+<div class="pg">
+<div class="pc land u" style="--d:.4s"><span class="tg">An MCP</span><svg class="art" viewBox="0 0 520 250" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M10 210h500" stroke="#B9C6C0" stroke-width="3"/>
+<path class="dw" d="M70 210V150M170 210V150M270 210V150M370 210V150M450 210V150M60 165h400M60 192h400" stroke="#9AAAA3" stroke-width="3" stroke-dasharray="10 9"/>
+<g class="pp"><path d="M380 120v90" stroke="#4F635C" stroke-width="4"/><rect x="330" y="78" width="120" height="52" rx="8" fill="#fff" stroke="#4F635C" stroke-width="3"/><text x="390" y="111" text-anchor="middle" font-family="var(--mono)" font-size="17" font-weight="700" fill="#4F635C" stroke="none">FOR SALE</text></g>
+<g class="pp" style="--t:.3s" stroke="#7FA596" stroke-width="3"><path d="M120 210l-6-14M126 210l2-16M132 210l7-12"/><path d="M230 210l-6-12M236 210l2-15M242 210l6-11"/><path d="M300 210l-5-11M306 210l2-13"/></g>
+<g class="pp" style="--t:.5s"><rect x="150" y="186" width="34" height="14" rx="2" fill="#E9C9B5" stroke="#B4451F" stroke-width="2"/><rect x="186" y="186" width="34" height="14" rx="2" fill="#E9C9B5" stroke="#B4451F" stroke-width="2"/><rect x="168" y="172" width="34" height="14" rx="2" fill="#E9C9B5" stroke="#B4451F" stroke-width="2"/></g>
+</svg><h3>Empty land</h3><p>You get the plot. You build the house yourself.</p><div class="sm">You still need</div><ul>''' + ''.join('<li><i>+</i><b>%s:</b>%s</li>' % x for x in PROP_LAND) + '''</ul></div>
+<div class="pc home u" style="--d:.9s"><span class="tg">SuDu AI</span><svg class="art" viewBox="0 0 520 250" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M10 210h500" stroke="rgba(0,245,169,.35)" stroke-width="3"/>
+<path class="dw" d="M130 210V110l130-70 130 70v100" stroke="#00F5A9" stroke-width="4"/>
+<path class="dw" d="M110 120L260 38l150 82" stroke="#00F5A9" stroke-width="5"/>
+<g class="pp" style="--t:.9s"><rect x="236" y="148" width="48" height="62" rx="4" fill="rgba(0,245,169,.15)" stroke="#00F5A9" stroke-width="3"/><circle cx="274" cy="182" r="3" fill="#00F5A9"/></g>
+<g class="pp" style="--t:1.1s"><rect x="160" y="128" width="50" height="42" rx="4" fill="#FFD983" stroke="#00F5A9" stroke-width="3"/><path d="M185 128v42M160 149h50" stroke="#00F5A9" stroke-width="2"/></g>
+<g class="pp" style="--t:1.25s"><rect x="310" y="128" width="50" height="42" rx="4" fill="#FFD983" stroke="#00F5A9" stroke-width="3"/><path d="M335 128v42M310 149h50" stroke="#00F5A9" stroke-width="2"/></g>
+<g class="pp" style="--t:1.5s"><path d="M430 210v-34" stroke="#00F5A9" stroke-width="3"/><circle cx="430" cy="166" r="16" fill="rgba(0,245,169,.25)" stroke="#00F5A9" stroke-width="3"/><path d="M60 210c0-20 14-30 30-30s30 10 30 30" fill="rgba(0,245,169,.2)" stroke="#00F5A9" stroke-width="3"/></g>
+<g class="pp key" style="--t:1.8s"><circle cx="456" cy="60" r="20" stroke="#FFD983" stroke-width="5"/><path d="M440 74l-34 34M414 100l10 10M422 92l8 8" stroke="#FFD983" stroke-width="5"/></g>
+</svg><h3>Ready to move in</h3><p>Built, renovated and furnished. Just bring your team.</p><div class="sm">Already done</div><ul>''' + ''.join('<li><i>&#10003;</i><b>%s:</b>%s</li>' % x for x in PROP_HOME) + '''</ul></div>
+</div>
+<p class="bl u" style="--d:1.6s">With an MCP, you buy land. With SuDu, <em>you get the keys.</em></p>
+''',
+"\"Let me put it in plain words. Buying an AI solution is like buying a property.\n\nAn MCP sells you empty land. It is a real plot, and the plug-in works. But you still need a builder: a programmer to set it all up. You still need the rooms: your own ERP, warehouse and factory. You pay the bills: the AI subscription and extra licences. And when something breaks, the repairs are on you.\n\nSuDu gives you a property that is ready to move in, already renovated. The house is built: 1 ERP with the warehouse and factory. It is renovated: the AI staff are already trained for the work. The utilities are connected: SQL Account and WhatsApp. And we look after it: we fix it, update it and back it up.\n\nWith an MCP, you buy land. With SuDu, you get the keys.\"\n\nNext: \"Now let me go 1 level deeper.\"")
+
 slide('13-plug-deep', 'Under the hood: connector vs SuDu', SEC[2], 'light', 'data-sparks="none"', MIN_CSS + '''
 .slide { padding-top: 76px; }
 .mt { font-size: 62px; }
@@ -5687,21 +5745,21 @@ slide('30-live-in-30-days', 'Onboarding', SEC[6], 'light', 'data-sparks="9,0" st
 .slide { padding-top: 96px; }
 .h1 { font-size: 80px; margin-top: 14px; }
 .h1 em { font-style: normal; color: var(--green); }
-.steps { flex:1; display:grid; grid-template-columns: 1fr 64px 1fr 64px 1fr; align-items: stretch; margin-top: 50px; margin-bottom: 6px; }
-.st { position:relative; padding: 40px 40px 38px; border-radius: 34px; display:flex; flex-direction:column; overflow:hidden; }
-.st .big { position:absolute; right: 22px; top: -30px; font-size: 250px; font-weight: 800; letter-spacing: -.06em; line-height: 1; color: rgba(2,34,31,.045); pointer-events:none; }
+.steps { flex:1; display:grid; grid-template-columns: 1fr 44px 1fr 44px 1fr 44px 1fr; align-items: stretch; margin-top: 50px; margin-bottom: 6px; }
+.st { position:relative; padding: 32px 30px 30px; border-radius: 34px; display:flex; flex-direction:column; overflow:hidden; }
+.st .big { position:absolute; right: 16px; top: -24px; font-size: 200px; font-weight: 800; letter-spacing: -.06em; line-height: 1; color: rgba(2,34,31,.045); pointer-events:none; }
 .st .tp { display:flex; align-items:center; gap: 18px; }
-.st .ic { flex:none; width: 92px; height: 92px; border-radius: 26px; display:grid; place-items:center; background: var(--mint); color: var(--green); }
-.st .ic svg { width: 50px; height: 50px; }
+.st .ic { flex:none; width: 76px; height: 76px; border-radius: 26px; display:grid; place-items:center; background: var(--mint); color: var(--green); }
+.st .ic svg { width: 42px; height: 42px; }
 .st .k { font-family: var(--mono); font-size: 22px; font-weight: 700; letter-spacing: .14em; color: var(--green); }
-.st h3 { font-size: 52px; font-weight: 750; letter-spacing: -.03em; line-height: 1.1; margin-top: 26px; }
-.st .en { align-self:flex-start; display:inline-block; margin-top: 12px; font-size: 24px; font-weight: 700; padding: 6px 14px; border-radius: 10px; background: var(--mint); color: var(--green); }
-.st p { font-size: 27px; line-height: 1.45; color: var(--ink-2); margin-top: 20px; }
+.st h3 { font-size: 37px; font-weight: 750; letter-spacing: -.03em; line-height: 1.1; margin-top: 26px; }
+.st .en { align-self:flex-start; display:inline-block; margin-top: 12px; font-size: 21px; font-weight: 700; padding: 6px 14px; border-radius: 10px; background: var(--mint); color: var(--green); }
+.st p { font-size: 24px; line-height: 1.4; color: var(--ink-2); margin-top: 16px; }
 .st ul { list-style:none; margin-top: auto; padding-top: 22px; border-top: 1px solid var(--line); display:grid; gap: 12px; }
-.st li { display:flex; align-items:center; gap: 12px; font-size: 26px; font-weight: 650; color: var(--ink); }
+.st li { display:flex; align-items:center; gap: 10px; font-size: 23px; font-weight: 650; color: var(--ink); }
 .st li svg { flex:none; color: var(--emerald); }
 .ar { display:grid; place-items:center; color: var(--green); }
-.ar svg { width: 46px; height: 46px; }
+.ar svg { width: 36px; height: 36px; }
 /* step 3: the payoff, dark */
 .st.go { background: var(--ink); color: var(--on-dark); box-shadow: 0 40px 80px -40px rgba(2,34,31,.7), 0 0 100px rgba(0,245,169,.18); }
 .st.go .big { color: rgba(0,245,169,.08); }
@@ -5713,30 +5771,37 @@ slide('30-live-in-30-days', 'Onboarding', SEC[6], 'light', 'data-sparks="9,0" st
 .st.go li { color: var(--on-dark); } .st.go li svg { color: var(--neon); }
 ''', '''
 <div class="kicker r" style="--d:.05s">Onboarding</div>
-<h1 class="h1 r" style="--d:.1s"><em>3</em> steps to start using your AI</h1>
+<h1 class="h1 r" style="--d:.1s"><em>4</em> steps to start using your AI</h1>
 <div class="steps">
-  <div class="glass st r" style="--d:.35s"><span class="big">1</span>
-    <div class="tp"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7V3M15 7V3M7 7h10v4a5 5 0 01-10 0z"/><path d="M12 16v5"/></svg></span><span class="k">STEP 1</span></div>
+  <div class="glass st r" style="--d:.25s"><span class="big">1</span>
+    <div class="tp"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3l7 7-9 9H5v-7z"/><path d="M3 21h18M10 8l6 6"/></svg></span><span class="k">STEP 1</span></div>
+    <h3>Data cleaning</h3><span class="en">Master Data</span>
+    <p>Clean data first, so the AI learns the right thing. We help you fix duplicates, item codes, units and prices.</p>
+    <ul><li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Remove duplicates</li><li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Fix item codes and units</li><li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Check prices and credit limits</li></ul>
+  </div>
+  <div class="ar f" style="--d:.75s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+  <div class="glass st r" style="--d:.35s"><span class="big">2</span>
+    <div class="tp"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7V3M15 7V3M7 7h10v4a5 5 0 01-10 0z"/><path d="M12 16v5"/></svg></span><span class="k">STEP 2</span></div>
     <h3>AI setup</h3><span class="en">SQL Integration</span>
     <p>The SuDu sync tool connects SQL Account safely. Customers, items, prices, stock and credit limits sync on their own, and nothing writes straight into your database.</p>
     <ul><li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Connect SQL Account</li><li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Sync customers, items and prices</li><li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Set permissions and approvers</li></ul>
   </div>
   <div class="ar f" style="--d:.9s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
-  <div class="glass st r" style="--d:.6s"><span class="big">2</span>
-    <div class="tp"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 012-2h12v16H6a2 2 0 00-2 2z"/><path d="M4 19V5M8 7h6M8 11h6"/></svg></span><span class="k">STEP 2</span></div>
+  <div class="glass st r" style="--d:.6s"><span class="big">3</span>
+    <div class="tp"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 012-2h12v16H6a2 2 0 00-2 2z"/><path d="M4 19V5M8 7h6M8 11h6"/></svg></span><span class="k">STEP 3</span></div>
     <h3>Train the AI</h3><span class="en">Skill / SOP · Item Code</span>
     <p>Like teaching a new staff member: write your way of working as Skills and SOPs. Then teach it your customers&rsquo; words: which item code in your system is &ldquo;bwg besar&rdquo;.</p>
     <ul><li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Write down Skills and SOPs</li><li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Match item codes</li><li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Test with last month&rsquo;s orders</li></ul>
   </div>
   <div class="ar f" style="--d:1.1s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
-  <div class="st go r" style="--d:.85s"><span class="big">3</span>
-    <div class="tp"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15c-1.5 1.5-2 5-2 5s3.5-.5 5-2"/><path d="M9 15l-3-3c1-4 4-8 9-9 2 0 3 0 3 0s0 1 0 3c-1 5-5 8-9 9z"/><circle cx="14.5" cy="9.5" r="1.5"/></svg></span><span class="k">STEP 3</span></div>
+  <div class="st go r" style="--d:.85s"><span class="big">4</span>
+    <div class="tp"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15c-1.5 1.5-2 5-2 5s3.5-.5 5-2"/><path d="M9 15l-3-3c1-4 4-8 9-9 2 0 3 0 3 0s0 1 0 3c-1 5-5 8-9 9z"/><circle cx="14.5" cy="9.5" r="1.5"/></svg></span><span class="k">STEP 4</span></div>
     <h3>Start using your AI</h3><span class="en">Go Live</span>
     <p>The AI takes orders, chases payments, checks stock and makes reports. At first it only drafts, and nothing is saved until you approve. Once you trust it, add jobs 1 at a time.</p>
     <ul><li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Drafts first, you approve</li><li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Every action is logged</li><li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Add 1 job at a time</li></ul>
   </div>
 </div>
-''', "\"Starting takes just 3 steps.\n\nStep 1, AI setup: we connect your SQL Account safely with the SuDu sync tool. Customers, items, prices, stock and credit limits sync across on their own, and nothing writes straight into your database. We also set permissions: who can approve what.\n\nStep 2, train the AI: just like teaching a new staff member. Write your way of working as Skills and SOPs, for example when to chase a payment, and who to ask when an order is over the credit limit. Then match the item codes: when a customer writes “bwg besar”, the AI has to know which item code that is in your system. We test it first with your orders from last month.\n\nStep 3, start using your AI: it takes orders, chases payments, checks stock and makes reports. At first it only drafts, nothing is saved until you approve, and every action is logged. Once you trust it, add jobs 1 at a time.\n\nWe need 3 things from you: your data, 1 approver and 1 daily user.\"\n\nNext: \"So what does manual work really cost you?\"")
+''', "\"Starting takes just 4 steps.\n\nStep 1, data cleaning: before any AI, we clean your master data together: remove duplicate customers and items, fix item codes and units, and check prices and credit limits. AI on messy data only makes mistakes faster.\n\nStep 2, AI setup: we connect your SQL Account safely with the SuDu sync tool. Customers, items, prices, stock and credit limits sync across on their own, and nothing writes straight into your database. We also set permissions: who can approve what.\n\nStep 3, train the AI: just like teaching a new staff member. Write your way of working as Skills and SOPs, for example when to chase a payment, and who to ask when an order is over the credit limit. Then match the item codes: when a customer writes “bwg besar”, the AI has to know which item code that is in your system. We test it first with your orders from last month.\n\nStep 4, start using your AI: it takes orders, chases payments, checks stock and makes reports. At first it only drafts, nothing is saved until you approve, and every action is logged. Once you trust it, add jobs 1 at a time.\n\nWe need 3 things from you: your data, 1 approver and 1 daily user.\"\n\nNext: \"So what does manual work really cost you?\"")
 
 slide('31-next-step', 'Your next step', SEC[6], 'light', 'data-sparks="9,1 1,5" style="--gx:35%;--gy:55%;--mx:40%;--my:55%"', '''
 .cards { flex:1; display:grid; grid-template-columns: 1.45fr 1fr; gap: 32px; margin-top: 46px; }
@@ -5997,7 +6062,7 @@ def main():
         ('The problem', ['section-problem', 'tell-us', 'top-5-issues', 'guess-the-order', 'typed-three-times', 'problem-2', 'problem-3', 'problem-4', 'problem-5', 'count-your-number', 'ai-guru', 'new-way']),
         ('SuDu AI', ['section-wms-mes', 'warehouse-5', 'wms-intro', 'wms-supply', 'wms-stock', 'video-wms', 'factory-5']),
         ('Get started', ['courses']),   # upcoming courses, right after the WMS video
-        ('SuDu AI', ['faq', 'why-sudu', 'plug-straight-in', 'plug-deep', 'faq-data-safe', 'faq-hack']),
+        ('SuDu AI', ['faq', 'why-sudu', 'plug-straight-in', 'buy-property', 'plug-deep', 'faq-data-safe', 'faq-hack']),
         ('SuDu AI', ['section-demo', 'demo-note'] + [k for k in demo_k[:demo_k.index('you-stay-the-boss')] if k != 'demo-note']),   # demo note first, then the agents
         ("What's the next move", ['section-cta', 'meme-pool', 'the-house', 'live-in-30-days', 'plans', 'plan-details', 'flexi-tokens', 'what-it-gives-back', 'cost-compare', 'hrdf', 'next-step', 'dont-wait']),   # CTA, after the demo
         ('Questions', ['questions']),
