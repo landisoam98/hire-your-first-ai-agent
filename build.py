@@ -4157,10 +4157,10 @@ def _w5_cards():
         rs = ''.join('<div class="rr"><b>%s</b><span>%s</span><i class="%s">%s</i></div>' % (c, n, w, st) for c, n, st, w in rows)
         out += ('<div class="dt" data-k="%d"><div class="fl"><div class="card">'
                 '<div class="stage"><div class="ph"><div class="h2">%s</div>%s<div class="ft">%s</div></div></div>'
-                '<div class="tx"><div class="top"><small>Step %d</small><span class="dots">%s</span></div><h2>%s</h2>'
+                '<div class="tx"><div class="top"><small>Step %d</small><span class="dots">%s</span></div><h2 data-en="%s">%s</h2>'
                 '<div class="rw"><small>The process</small><div class="pr">%s</div></div>'
                 '<div class="like"><small>For the boss</small><p>%s</p></div></div>'
-                '</div></div></div>' % (k + 1, hd, rs, ft, k + 1, dots, t, pr, ben))
+                '</div></div></div>' % (k + 1, hd, rs, ft, k + 1, dots, t, t, pr, ben))
     return out
 slide('24-warehouse-5', 'A warehouse in 5 steps', SEC[3], 'light', 'data-sparks="none"', MIN_CSS + '''
 .mt { font-size: 66px; }
@@ -4177,6 +4177,8 @@ slide('24-warehouse-5', 'A warehouse in 5 steps', SEC[3], 'light', 'data-sparks=
 .bt { margin-top: 48px; padding: 24px 32px; border-radius: 24px; background: var(--ink); color: var(--on-dark); font-size: 30px; font-weight: 700; }
 .bt em { font-style: normal; color: var(--neon); }
 html[lang=zh-Hans] .w5 b { font-size: 76px; }
+html[lang=zh-Hans] .w5 b[data-en]::after, html[lang=zh-Hans] .tx h2[data-en]::after { content: attr(data-en); font-size: 28px; font-weight: 700; letter-spacing: 0; color: var(--green); margin-left: 14px; vertical-align: middle; }
+html[lang=zh-Hans] .tx h2[data-en]::after { font-size: 32px; }
 .w5, .bt { transform-origin: 50% 0; transition: transform 1.1s cubic-bezier(.2,.75,.15,1), opacity .9s ease; }
 body:not([data-s="0"]) .w5 { transform: translateY(-14px) scale(.94); opacity: .22; }
 body:not([data-s="0"]) .bt { visibility: hidden; }
@@ -4204,7 +4206,7 @@ body:not([data-s="0"]) .bt { visibility: hidden; }
 <h1 class="mt u" style="--d:.2s">A warehouse in <em>5 steps</em></h1>
 <p class="ml u" style="--d:.4s">A WMS is the app your warehouse team uses to run these 5 steps. Each step has 1 thing that must match.</p>
 <div class="w5">''' + ''.join(
-    '<div class="wi" style="--d:%.2fs"><span class="n">0%d</span><i>%s</i><b>%s</b><p>%s</p><div class="wm"><small>WMS</small>%s</div></div>' % (.7 + k * .18, k + 1, ic(p, 38, 1.9), t, chk, wms)
+    '<div class="wi" style="--d:%.2fs"><span class="n">0%d</span><i>%s</i><b data-en="%s">%s</b><p>%s</p><div class="wm"><small>WMS</small>%s</div></div>' % (.7 + k * .18, k + 1, ic(p, 38, 1.9), t, t, chk, wms)
     for k, (t, chk, wms, p) in enumerate(W5)) + '''</div>
 <div class="bt u" style="--d:1.8s">SuDu WMS checks all 5 with a scan, so <em>the stock always matches the books.</em></div>
 <div class="stg">''' + _w5_cards() + '''</div>
@@ -4349,10 +4351,10 @@ def _f5_cards():
         rs = ''.join('<div class="rr"><b>%s</b><span>%s</span><i class="%s">%s</i></div>' % (c, n, w, st) for c, n, st, w in rows)
         out += ('<div class="dt" data-k="%d"><div class="fl"><div class="card">'
                 '<div class="stage"><div class="ph"><div class="h2">%s</div>%s<div class="ft">%s</div></div></div>'
-                '<div class="tx"><div class="top"><small>Step %d</small><span class="dots">%s</span></div><h2>%s</h2>'
+                '<div class="tx"><div class="top"><small>Step %d</small><span class="dots">%s</span></div><h2 data-en="%s">%s</h2>'
                 '<div class="rw"><small>The process</small><div class="pr">%s</div></div>'
                 '<div class="like"><small>For the boss</small><p>%s</p></div></div>'
-                '</div></div></div>' % (k + 1, hd, rs, ft, k + 1, dots, t, pr, ben))
+                '</div></div></div>' % (k + 1, hd, rs, ft, k + 1, dots, t, t, pr, ben))
     return out
 slide('24-factory-5', 'A factory in 5 steps', SEC[3], 'light', 'data-sparks="none"', MIN_CSS + '''
 .mt { font-size: 66px; }
@@ -4369,6 +4371,8 @@ slide('24-factory-5', 'A factory in 5 steps', SEC[3], 'light', 'data-sparks="non
 .bt { margin-top: 48px; padding: 24px 32px; border-radius: 24px; background: var(--ink); color: var(--on-dark); font-size: 30px; font-weight: 700; }
 .bt em { font-style: normal; color: var(--neon); }
 html[lang=zh-Hans] .w5 b { font-size: 76px; }
+html[lang=zh-Hans] .w5 b[data-en]::after, html[lang=zh-Hans] .tx h2[data-en]::after { content: attr(data-en); font-size: 28px; font-weight: 700; letter-spacing: 0; color: var(--green); margin-left: 14px; vertical-align: middle; }
+html[lang=zh-Hans] .tx h2[data-en]::after { font-size: 32px; }
 .w5, .bt { transform-origin: 50% 0; transition: transform 1.1s cubic-bezier(.2,.75,.15,1), opacity .9s ease; }
 body:not([data-s="0"]) .w5 { transform: translateY(-14px) scale(.94); opacity: .22; }
 body:not([data-s="0"]) .bt { visibility: hidden; }
@@ -4396,7 +4400,7 @@ body:not([data-s="0"]) .bt { visibility: hidden; }
 <h1 class="mt u" style="--d:.2s">A factory in <em>5 steps</em></h1>
 <p class="ml u" style="--d:.4s">An MES is the app your factory team uses to run these 5 steps. Each step has 1 thing that must match.</p>
 <div class="w5">''' + ''.join(
-    '<div class="wi" style="--d:%.2fs"><span class="n">0%d</span><i>%s</i><b>%s</b><p>%s</p><div class="wm"><small>MES</small>%s</div></div>' % (.7 + k * .18, k + 1, ic(p, 38, 1.9), t, chk, wms)
+    '<div class="wi" style="--d:%.2fs"><span class="n">0%d</span><i>%s</i><b data-en="%s">%s</b><p>%s</p><div class="wm"><small>MES</small>%s</div></div>' % (.7 + k * .18, k + 1, ic(p, 38, 1.9), t, t, chk, wms)
     for k, (t, chk, wms, p) in enumerate(F5)) + '''</div>
 <div class="bt u" style="--d:1.8s">SuDu MES tracks all 5 as they happen, so <em>you see every job, and what it really cost.</em></div>
 <div class="stg">''' + _f5_cards() + '''</div>
