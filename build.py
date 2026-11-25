@@ -4121,6 +4121,47 @@ W5 = [
     ('Count', 'The system matches the shelf.', 'Count on the phone.',
      '<path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 14l2 2 4-4"/>'),
 ]
+# detail cards for the 5 steps: process + benefit to the boss, with a WMS phone screen that fills in
+W5D = [
+    (['Truck arrives', 'Scan the PO', 'Scan each carton', 'Stock in'],
+     'You only pay for what really arrived. Short or wrong deliveries are caught at the door, not at month-end.',
+     'Receiving &middot; PO-0231',
+     [('20/20', 'Milo 1kg', 'OK', ''), ('12/12', 'Cooking Oil 5L', 'OK', ''), ('18/20', 'Sugar 2kg', '2 short', 'w')],
+     'Received. The supplier is told about the 2 short.'),
+    (['QC check', 'Print the label', 'Batch and expiry saved'],
+     'Every carton can be traced. A customer complains? You know the batch and the supplier in seconds.',
+     'Label &middot; Cooking Oil 5L',
+     [('QC', 'Seal and quantity', 'Passed', ''), ('BATCH', '2411', 'Printed', ''), ('EXPIRY', 'Mar 2027', 'Saved', '')],
+     'Every carton now has its own label.'),
+    (['Scan the carton', 'WMS picks the rack', 'Scan the rack'],
+     'Nobody hunts for stock. A new worker can find any item on day 1.',
+     'Put away &middot; 12 CTN',
+     [('SCAN', 'Cooking Oil 5L', 'OK', ''), ('RACK', 'A-03, level 2', 'Suggested', ''), ('SCAN', 'Rack A-03', 'Stored', '')],
+     'The system now shows: rack A-03.'),
+    (['Sales Order', 'Pick list by rack', 'Scan to pick', 'Pack and DO'],
+     'The right goods go out, oldest first. Fewer returns, and less expired stock thrown away.',
+     'Pick list &middot; DO-1187',
+     [('A-03', 'Cooking Oil 5L &middot; 12', 'Picked', ''), ('C-01', 'Milo 1kg &middot; 8', 'Picked', ''), ('B-02', 'Sugar 2kg &middot; 5', 'Oldest first', '')],
+     'Packed. The DO goes to SQL Account.'),
+    (['Count on the phone', 'Differences flagged', 'You approve', 'Posts to SQL Account'],
+     'No more closing the warehouse for a full-day count. Stock you can trust, so sales can promise it.',
+     'Stock count &middot; Rack A-03',
+     [('SYSTEM', 'Cooking Oil 5L', '40 CTN', ''), ('COUNTED', 'On the phone', '38 CTN', ''), ('DIFF', '2 cartons missing', 'Needs approval', 'w')],
+     'Approved. The adjustment posts to SQL Account.'),
+]
+def _w5_cards():
+    out = ''
+    for k, ((t, chk, wms, p), (proc, ben, hd, rows, ft)) in enumerate(zip(W5, W5D)):
+        dots = ''.join('<i class="%s"></i>' % ('on' if j == k else '') for j in range(5))
+        pr = '<i class="ar"></i>'.join('<span>%s</span>' % x for x in proc)
+        rs = ''.join('<div class="rr"><b>%s</b><span>%s</span><i class="%s">%s</i></div>' % (c, n, w, st) for c, n, st, w in rows)
+        out += ('<div class="dt" data-k="%d"><div class="fl"><div class="card">'
+                '<div class="stage"><div class="ph"><div class="h2">%s</div>%s<div class="ft">%s</div></div></div>'
+                '<div class="tx"><div class="top"><small>Step %d</small><span class="dots">%s</span></div><h2>%s</h2>'
+                '<div class="rw"><small>The process</small><div class="pr">%s</div></div>'
+                '<div class="like"><small>For the boss</small><p>%s</p></div></div>'
+                '</div></div></div>' % (k + 1, hd, rs, ft, k + 1, dots, t, pr, ben))
+    return out
 slide('24-warehouse-5', 'A warehouse in 5 steps', SEC[3], 'light', 'data-sparks="none"', MIN_CSS + '''
 .mt { font-size: 66px; }
 .w5 { display:grid; grid-template-columns: repeat(5, 1fr); gap: 26px; margin-top: 70px; }
@@ -4136,6 +4177,28 @@ slide('24-warehouse-5', 'A warehouse in 5 steps', SEC[3], 'light', 'data-sparks=
 .bt { margin-top: 48px; padding: 24px 32px; border-radius: 24px; background: var(--ink); color: var(--on-dark); font-size: 30px; font-weight: 700; }
 .bt em { font-style: normal; color: var(--neon); }
 html[lang=zh-Hans] .w5 b { font-size: 76px; }
+.w5, .bt { transform-origin: 50% 0; transition: transform 1.1s cubic-bezier(.2,.75,.15,1), opacity .9s ease; }
+body:not([data-s="0"]) .w5 { transform: translateY(-14px) scale(.94); opacity: .22; }
+body:not([data-s="0"]) .bt { visibility: hidden; }
+''' + AA_CARD_CSS + '''
+.card { grid-template-columns: 680px 1fr; }
+.ph { width: 600px; border-radius: 26px; overflow: hidden; background: #fff; box-shadow: 0 0 0 1px var(--line), 0 40px 60px -40px rgba(2,34,31,.5); }
+.ph .h2 { padding: 20px 26px; background: var(--ink); color: var(--neon); font-family: var(--mono); font-size: 19px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.ph .rr { display:grid; grid-template-columns: 118px 1fr auto; gap: 14px; align-items:center; padding: 20px 26px; border-top: 1px solid var(--line); font-size: 24px; font-weight: 650; color: var(--ink); }
+.ph .rr b { font-family: var(--mono); font-size: 18px; font-weight: 700; color: var(--green); }
+.ph .rr i { font-style: normal; font-size: 18px; font-weight: 800; padding: 6px 13px; border-radius: 999px; background: var(--mint); color: var(--green); white-space: nowrap; }
+.ph .rr i.w { background: #FFF1D6; color: #B4451F; }
+.ph .ft { padding: 20px 26px; background: var(--mint); font-size: 22px; font-weight: 700; color: var(--ink); }
+.ph .rr, .ph .ft { opacity: 0; transform: translateX(-18px); }
+.dt.go .ph .rr, .dt.go .ph .ft { animation: tin .55s cubic-bezier(.2,.7,.2,1) forwards; }
+.dt.go .ph > :nth-child(2) { animation-delay: .7s; } .dt.go .ph > :nth-child(3) { animation-delay: 1.05s; }
+.dt.go .ph > :nth-child(4) { animation-delay: 1.4s; } .dt.go .ph > :nth-child(5) { animation-delay: 1.9s; }
+.tx .rw { margin-top: 26px; }
+.pr { display:flex; flex-wrap: wrap; align-items:center; gap: 10px; margin-top: 10px; }
+.pr span { font-size: 24px; font-weight: 650; padding: 8px 16px; border-radius: 999px; background: #fff; box-shadow: 0 0 0 1px var(--line); }
+.pr .ar { width: 10px; height: 10px; border-top: 3px solid var(--green); border-right: 3px solid var(--green); transform: rotate(45deg); margin: 0 4px 0 0; }
+.tx .like { margin-top: 26px; padding: 20px 24px; }
+.tx .like p { font-size: 30px; }
 ''', '''
 <div class="mk u" style="--d:.05s">WMS &middot; Warehouse Management System</div>
 <h1 class="mt u" style="--d:.2s">A warehouse in <em>5 steps</em></h1>
@@ -4144,8 +4207,25 @@ html[lang=zh-Hans] .w5 b { font-size: 76px; }
     '<div class="wi" style="--d:%.2fs"><span class="n">0%d</span><i>%s</i><b>%s</b><p>%s</p><div class="wm"><small>WMS</small>%s</div></div>' % (.7 + k * .18, k + 1, ic(p, 38, 1.9), t, chk, wms)
     for k, (t, chk, wms, p) in enumerate(W5)) + '''</div>
 <div class="bt u" style="--d:1.8s">SuDu WMS checks all 5 with a scan, so <em>the stock always matches the books.</em></div>
+<div class="stg">''' + _w5_cards() + '''</div>
+<script>
+(function () {
+  var B = document.body, cards = [].slice.call(document.querySelectorAll('.dt'));
+  function set(n) {
+    B.dataset.s = String(n);
+    cards.forEach(function (c) {
+      var k = +c.dataset.k, was = c.classList.contains('on');
+      c.classList.toggle('past', k < n); c.classList.toggle('on', k === n);
+      if (k === n && !was) { c.classList.remove('go'); void c.offsetWidth; c.classList.add('go'); }
+      if (k !== n) c.classList.remove('go');
+    });
+  }
+  set(0);
+  addEventListener('message', function (e) { if (e.data && typeof e.data.deckStep === 'number') set(e.data.deckStep); });
+})();
+</script>
 ''',
-"\"First, what is a WMS? WMS means Warehouse Management System: the app your warehouse team uses on the floor. And every warehouse, big or small, runs on 5 steps: receive, control, store, ship, count.\n\nReceive: the item, quantity and batch must match the PO. Control: every carton gets a label, a batch and an expiry. Store: it goes to the right shelf, and you know which shelf. Ship: right item, right quantity, and the oldest batch goes first. Count: the system must match the shelf.\n\nEach step has 1 thing that must match. Miss 1 step, and by month-end the stock no longer matches the books. A WMS checks all 5 with a scan on the phone.\"\n\nNext: \"So in the warehouse, that system is SuDu WMS.\"")
+"\"First, what is a WMS? WMS means Warehouse Management System: the app your warehouse team uses on the floor. And every warehouse, big or small, runs on 5 steps: receive, control, store, ship, count.\n\nReceive: the item, quantity and batch must match the PO. Control: every carton gets a label, a batch and an expiry. Store: it goes to the right shelf, and you know which shelf. Ship: right item, right quantity, and the oldest batch goes first. Count: the system must match the shelf.\n\nEach step has 1 thing that must match. Miss 1 step, and by month-end the stock no longer matches the books. A WMS checks all 5 with a scan on the phone. Let me take you through each one.\"\n\n(Next) Receive: \"The truck arrives. Staff scan the PO, then each carton. Here, 2 bags of sugar are short, and the system flags it at the door. For you: you only pay for what really arrived.\"\n\n(Next) Control: \"QC checks the seal and quantity, the label prints, and the batch and expiry are saved. For you: a customer complains, and you know the batch and the supplier in seconds.\"\n\n(Next) Store: \"Scan the carton, the WMS picks the rack, scan the rack. For you: nobody hunts for stock. A new worker finds any item on day 1.\"\n\n(Next) Ship: \"The Sales Order becomes a pick list sorted by rack. Staff scan as they pick, and the oldest batch goes first. For you: fewer returns, and less expired stock thrown away.\"\n\n(Next) Count: \"Staff count on the phone. The system says 40, they count 38, so the 2 missing cartons wait for your approval, then post to SQL Account. For you: no more closing the warehouse for a full-day count, and stock that sales can promise.\"\n\nThis slide has 5 extra Next presses, 1 per step.\nNext: \"So in the warehouse, that system is SuDu WMS.\"")
 
 slide('24-wms-intro', 'SuDu WMS: what it does', SEC[3], 'light', 'data-sparks="none"', MIN_CSS + WMS_CSS + '''
 .mt, .ml { max-width: 1260px; }
@@ -4221,6 +4301,124 @@ slide('24-wms-stock', 'SuDu WMS: inventory', SEC[3], 'light', 'data-sparks="none
 "\"Flow 3, goods in. Receive the goods and put them away. The WMS creates the new batch and adds the item balance by itself.\n\nFlow 4, goods out. From the Delivery Order, staff pick and pack on the mobile app, and the balance goes down as they scan.\"\n\n(Next) \"Flow 5, stock count. The office creates the count task on the web. The floor counts on the mobile app. If a count looks wrong, the office rejects it and it goes back for a recount. Once it is approved, the AI generates the Stock Adjustment and posts it to SQL Account. So your accounts match the shelf.\"\n\nThis slide has 1 extra Next press: stock count.\nNext: \"Enough diagrams. Let me show you what that looks like in a real warehouse.\"")
 
 # ---------------- video: SuDu WMS seminar preview (plays after "No tools, no work") ----------------
+# ---------------- the factory in 5 steps (MES): same build as the warehouse page ----------------
+F5 = [
+    ('Plan', 'Materials and the line are ready before you promise.', 'Schedule from the order.',
+     '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 14h3"/>'),
+    ('Issue', 'Materials leave the store only against the BOM.', 'Scan to issue.',
+     '<path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M12 11v10M3 7l9 4 9-4"/><path d="M16 14l3 3-3 3"/>'),
+    ('Produce', 'Output is recorded as it happens.', 'Live on the phone.',
+     '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"/>'),
+    ('QC', 'Bad goods stop here, before they ship.', 'Pass, reject, scrap.',
+     '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4M8 11l2 2 4-4"/>'),
+    ('Finish', 'Finished goods and the real cost are right.', 'Real cost per job.',
+     '<path d="M3 21V10l9-6 9 6v11"/><path d="M8 21v-6h8v6M10 12h4"/>'),
+]
+F5D = [
+    (['Sales Order', 'Check materials', 'Production order', 'Schedule the line'],
+     'You know you can deliver before you say yes. No more promising dates the factory cannot hit.',
+     'Job JO-0412 &middot; Chilli Sauce',
+     [('ORDER', 'Mega Mart &middot; 2,000 btl', 'Confirmed', ''), ('MATERIAL', 'Chilli, bottles, caps', 'In stock', ''), ('LINE', 'Line 2 &middot; Tue 8am', 'Scheduled', '')],
+     'The job is ready to start.'),
+    (['BOM lists the materials', 'Store picks', 'Scan to issue'],
+     'Materials only leave the store against a job. Waste and missing stock show up straight away.',
+     'Issue &middot; JO-0412',
+     [('BOM', 'Chilli paste &middot; 400 kg', 'Issued', ''), ('BOM', 'Bottles &middot; 2,000', 'Issued', ''), ('EXTRA', 'Caps &middot; 50 more', 'Needs approval', 'w')],
+     'Every kg is tied to job JO-0412.'),
+    (['Start the job', 'Log output on the phone', 'Machine time saved'],
+     'You see every job live, on time or late, without walking the floor.',
+     'Line 2 &middot; JO-0412',
+     [('START', '8:02am', 'Running', ''), ('OUTPUT', '1,200 of 2,000', '60%', ''), ('MACHINE', '3h 40m', 'Logged', '')],
+     'On track to finish by 2pm.'),
+    (['Check a sample', 'Pass or reject', 'Scrap recorded'],
+     'Problems are caught before goods ship, and you know your real scrap rate.',
+     'QC &middot; JO-0412',
+     [('SAMPLE', 'Weight, seal, label', 'Passed', ''), ('REJECT', '12 btl &middot; loose cap', 'Scrapped', 'w'), ('BATCH', '2411-L2', 'Released', '')],
+     'Scrap today: 0.6%.'),
+    (['Finished goods in', 'New batch created', 'Real cost worked out', 'Posts to SQL Account'],
+     'You know what every job really cost, so you can price with confidence.',
+     'Finish &middot; JO-0412',
+     [('IN', '1,988 bottles', 'Received', ''), ('BATCH', '2411-L2 &middot; Nov 2027', 'Created', ''), ('COST', 'RM 0.82 per bottle', 'Worked out', '')],
+     'Stock and cost post to SQL Account.'),
+]
+def _f5_cards():
+    out = ''
+    for k, ((t, chk, wms, p), (proc, ben, hd, rows, ft)) in enumerate(zip(F5, F5D)):
+        dots = ''.join('<i class="%s"></i>' % ('on' if j == k else '') for j in range(5))
+        pr = '<i class="ar"></i>'.join('<span>%s</span>' % x for x in proc)
+        rs = ''.join('<div class="rr"><b>%s</b><span>%s</span><i class="%s">%s</i></div>' % (c, n, w, st) for c, n, st, w in rows)
+        out += ('<div class="dt" data-k="%d"><div class="fl"><div class="card">'
+                '<div class="stage"><div class="ph"><div class="h2">%s</div>%s<div class="ft">%s</div></div></div>'
+                '<div class="tx"><div class="top"><small>Step %d</small><span class="dots">%s</span></div><h2>%s</h2>'
+                '<div class="rw"><small>The process</small><div class="pr">%s</div></div>'
+                '<div class="like"><small>For the boss</small><p>%s</p></div></div>'
+                '</div></div></div>' % (k + 1, hd, rs, ft, k + 1, dots, t, pr, ben))
+    return out
+slide('24-factory-5', 'A factory in 5 steps', SEC[3], 'light', 'data-sparks="none"', MIN_CSS + '''
+.mt { font-size: 66px; }
+.w5 { display:grid; grid-template-columns: repeat(5, 1fr); gap: 26px; margin-top: 70px; }
+.w5 > div { min-height: 470px; }
+.w5 > div { position:relative; display:flex; flex-direction:column; padding: 32px 28px 30px; border-radius: 28px; background: #fff; box-shadow: 0 0 0 1px var(--line), 0 40px 70px -50px rgba(2,34,31,.45); }
+.w5 .n { font-family: var(--mono); font-size: 20px; font-weight: 700; color: var(--ink-3); }
+.w5 i { width: 76px; height: 76px; border-radius: 50%; display:grid; place-items:center; background: var(--mint); color: var(--green); margin-top: 14px; }
+.w5 b { font-size: 54px; font-weight: 800; letter-spacing: -.03em; line-height: 1; margin-top: 22px; color: var(--ink); }
+.w5 p { font-size: 26px; line-height: 1.4; color: var(--ink-2); margin-top: 14px; }
+.w5 .wm { margin-top: auto; padding-top: 22px; display:flex; align-items:center; gap: 10px; font-size: 24px; font-weight: 700; color: var(--green); }
+.w5 .wm small { font-family: var(--mono); font-size: 15px; font-weight: 700; letter-spacing: .1em; padding: 5px 10px; border-radius: 8px; background: var(--ink); color: var(--neon); }
+.w5 > div:not(:last-child)::after { content:''; position:absolute; right: -17px; top: 72px; width: 12px; height: 12px; border-top: 3px solid var(--green); border-right: 3px solid var(--green); transform: rotate(45deg); }
+.bt { margin-top: 48px; padding: 24px 32px; border-radius: 24px; background: var(--ink); color: var(--on-dark); font-size: 30px; font-weight: 700; }
+.bt em { font-style: normal; color: var(--neon); }
+html[lang=zh-Hans] .w5 b { font-size: 76px; }
+.w5, .bt { transform-origin: 50% 0; transition: transform 1.1s cubic-bezier(.2,.75,.15,1), opacity .9s ease; }
+body:not([data-s="0"]) .w5 { transform: translateY(-14px) scale(.94); opacity: .22; }
+body:not([data-s="0"]) .bt { visibility: hidden; }
+''' + AA_CARD_CSS + '''
+.card { grid-template-columns: 680px 1fr; }
+.ph { width: 600px; border-radius: 26px; overflow: hidden; background: #fff; box-shadow: 0 0 0 1px var(--line), 0 40px 60px -40px rgba(2,34,31,.5); }
+.ph .h2 { padding: 20px 26px; background: var(--ink); color: var(--neon); font-family: var(--mono); font-size: 19px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.ph .rr { display:grid; grid-template-columns: 118px 1fr auto; gap: 14px; align-items:center; padding: 20px 26px; border-top: 1px solid var(--line); font-size: 24px; font-weight: 650; color: var(--ink); }
+.ph .rr b { font-family: var(--mono); font-size: 18px; font-weight: 700; color: var(--green); }
+.ph .rr i { font-style: normal; font-size: 18px; font-weight: 800; padding: 6px 13px; border-radius: 999px; background: var(--mint); color: var(--green); white-space: nowrap; }
+.ph .rr i.w { background: #FFF1D6; color: #B4451F; }
+.ph .ft { padding: 20px 26px; background: var(--mint); font-size: 22px; font-weight: 700; color: var(--ink); }
+.ph .rr, .ph .ft { opacity: 0; transform: translateX(-18px); }
+.dt.go .ph .rr, .dt.go .ph .ft { animation: tin .55s cubic-bezier(.2,.7,.2,1) forwards; }
+.dt.go .ph > :nth-child(2) { animation-delay: .7s; } .dt.go .ph > :nth-child(3) { animation-delay: 1.05s; }
+.dt.go .ph > :nth-child(4) { animation-delay: 1.4s; } .dt.go .ph > :nth-child(5) { animation-delay: 1.9s; }
+.tx .rw { margin-top: 26px; }
+.pr { display:flex; flex-wrap: wrap; align-items:center; gap: 10px; margin-top: 10px; }
+.pr span { font-size: 24px; font-weight: 650; padding: 8px 16px; border-radius: 999px; background: #fff; box-shadow: 0 0 0 1px var(--line); }
+.pr .ar { width: 10px; height: 10px; border-top: 3px solid var(--green); border-right: 3px solid var(--green); transform: rotate(45deg); margin: 0 4px 0 0; }
+.tx .like { margin-top: 26px; padding: 20px 24px; }
+.tx .like p { font-size: 30px; }
+''', '''
+<div class="mk u" style="--d:.05s">MES &middot; Manufacturing Execution System</div>
+<h1 class="mt u" style="--d:.2s">A factory in <em>5 steps</em></h1>
+<p class="ml u" style="--d:.4s">An MES is the app your factory team uses to run these 5 steps. Each step has 1 thing that must match.</p>
+<div class="w5">''' + ''.join(
+    '<div class="wi" style="--d:%.2fs"><span class="n">0%d</span><i>%s</i><b>%s</b><p>%s</p><div class="wm"><small>MES</small>%s</div></div>' % (.7 + k * .18, k + 1, ic(p, 38, 1.9), t, chk, wms)
+    for k, (t, chk, wms, p) in enumerate(F5)) + '''</div>
+<div class="bt u" style="--d:1.8s">SuDu MES tracks all 5 as they happen, so <em>you see every job, and what it really cost.</em></div>
+<div class="stg">''' + _f5_cards() + '''</div>
+<script>
+(function () {
+  var B = document.body, cards = [].slice.call(document.querySelectorAll('.dt'));
+  function set(n) {
+    B.dataset.s = String(n);
+    cards.forEach(function (c) {
+      var k = +c.dataset.k, was = c.classList.contains('on');
+      c.classList.toggle('past', k < n); c.classList.toggle('on', k === n);
+      if (k === n && !was) { c.classList.remove('go'); void c.offsetWidth; c.classList.add('go'); }
+      if (k !== n) c.classList.remove('go');
+    });
+  }
+  set(0);
+  addEventListener('message', function (e) { if (e.data && typeof e.data.deckStep === 'number') set(e.data.deckStep); });
+})();
+</script>
+''',
+"\"Now the factory. MES means Manufacturing Execution System: the app your factory team uses on the floor. If you manufacture, every job runs on 5 steps: plan, issue the materials, produce, QC, and finish.\n\nEach step has 1 thing that must match. Let me take you through each one.\"\n\n(Next) Plan: \"Mega Mart orders 2,000 bottles. Before you say yes, the MES checks the materials are in stock and books line 2 for Tuesday. For you: you know you can deliver before you promise.\"\n\n(Next) Issue: \"The BOM lists exactly what this job needs. The store picks and scans it out. Someone asks for 50 extra caps? That waits for approval. For you: waste and missing stock show up straight away.\"\n\n(Next) Produce: \"The job starts at 8:02. Output is logged on the phone, 1,200 of 2,000 so far, and the machine time is saved. For you: you see every job live, without walking the floor.\"\n\n(Next) QC: \"A sample is checked: weight, seal, label. 12 bottles have a loose cap, so they are scrapped and recorded. For you: problems are caught before they ship, and you know your real scrap rate.\"\n\n(Next) Finish: \"1,988 bottles go into stock as a new batch, and the MES works out the real cost: RM 0.82 a bottle. It all posts to SQL Account. For you: you know what every job really cost, so you price with confidence.\"\n\nThis slide has 5 extra Next presses, 1 per step.\nNext: \"Before the demo, the 2 questions I get asked the most.\"")
+
 slide('24-video-wms', 'Video: SuDu WMS', SEC[3], 'dark bare', 'data-sparks="none"', '''
 body { background: #000; }
 .slide { padding: 0 !important; }
@@ -4242,7 +4440,7 @@ body .deck-foot, body .foot { display:none !important; }
 })();
 </script>
 ''',
-"(The video plays: about 3 minutes, the SuDu WMS preview with subtitles. Let it run.)\n\n\"That is what tools look like in a real warehouse: every carton scanned, every bin known, every count matching the system.\"\n\nDo: click the video to pause or play. If it starts with no sound, click it once to turn the sound on.\nNext: \"Before the demo, the 2 questions I get asked the most.\"")
+"(The video plays: about 3 minutes, the SuDu WMS preview with subtitles. Let it run.)\n\n\"That is what tools look like in a real warehouse: every carton scanned, every bin known, every count matching the system.\"\n\nDo: click the video to pause or play. If it starts with no sound, click it once to turn the sound on.\nNext: \"That is the warehouse. Now the factory: MES.\"")
 
 # ---------------- meme image (the user's own picture): the pool, AI Agent vs the admins ----------------
 slide('12-meme-pool', 'Meme: who gets saved', SEC[3], 'light bare', 'data-sparks="none"', '''
@@ -5779,7 +5977,7 @@ def main():
                                   'why-agent', 'agent-intro', 'what-is-agent', 'good-vs-bad-agent', 'brain-to-staff']),
         ('SuDu AI', ['imagine', 'video-figure', 'vision', 'the-map', 'five-stages', 'layers-3d']),
         ('The problem', ['section-problem', 'tell-us', 'top-5-issues', 'guess-the-order', 'typed-three-times', 'problem-2', 'problem-3', 'problem-4', 'problem-5', 'count-your-number', 'ai-guru', 'new-way']),
-        ('SuDu AI', ['section-wms-mes', 'warehouse-5', 'wms-intro', 'wms-supply', 'wms-stock', 'video-wms']),
+        ('SuDu AI', ['section-wms-mes', 'warehouse-5', 'wms-intro', 'wms-supply', 'wms-stock', 'video-wms', 'factory-5']),
         ('Get started', ['courses']),   # upcoming courses, right after the WMS video
         ('SuDu AI', ['faq', 'why-sudu', 'plug-straight-in', 'plug-deep', 'faq-data-safe', 'faq-hack', 'the-house', 'meme-pool']),
         ('Get started', ['live-in-30-days', 'plans', 'plan-details', 'flexi-tokens', 'what-it-gives-back', 'cost-compare', 'hrdf']),   # before the live demo
@@ -5831,6 +6029,10 @@ def main():
             item['steps'] = 1
         if s['file'].endswith('guess-the-order'):
             item['steps'] = 2
+        if s['file'].endswith('warehouse-5'):
+            item['steps'] = 5
+        if s['file'].endswith('factory-5'):
+            item['steps'] = 5
         if s['file'].endswith('why-sudu'):
             item['steps'] = 1
         if os.path.exists(os.path.join(HERE, 'thumbs', s['file'] + '.jpg')):
