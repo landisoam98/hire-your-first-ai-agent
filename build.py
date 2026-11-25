@@ -4435,7 +4435,7 @@ slide('24-section-cta', "Section: What's the next move", SEC[3], 'dark bare', 'd
   <p class="ml u" style="--d:.5s">What you need underneath, how fast you go live, and what it costs.</p>
 </div>
 ''',
-"\"So that is the demo. Now the real question: what is your next move? 3 things. What you need underneath the AI. How fast you can go live. And what it costs, including how HRDF can pay for the training.\"\n\nNext: \"First, AI is like a house.\"")
+"\"So that is the demo. Now the real question: what is your next move? 3 things. What you need underneath the AI. How fast you can go live. And what it costs, including how HRDF can pay for the training.\"\n\nNext: \"But first, be honest with me.\"")
 
 slide('24-video-wms', 'Video: SuDu WMS', SEC[3], 'dark bare', 'data-sparks="none"', '''
 body { background: #000; }
@@ -4471,7 +4471,7 @@ html.static .mi img { opacity: 1; transform: none; animation: none; }
 ''', '''
 <div class="mi"><img src="../assets/img/meme-pool.webp" alt="Meme: the boss saves the AI Agent while the admins sink"></div>
 ''',
-"(This one is for a laugh. Let it land.)\n\n\"Be honest, admins in the room. The boss is busy playing with the new AI Agent. The admin preparing the report is drowning. And the admin keying in orders? Already at the bottom of the pool, since last year.\" (pause for the laugh)\n\n\"That is exactly why we built SuDu: so nobody in your company has to drown in reports and keying in again.\"\n\nNext: \"So how fast can you go live? 30 days.\"")
+"(This one is for a laugh. Let it land.)\n\n\"Be honest, admins in the room. The boss is busy playing with the new AI Agent. The admin preparing the report is drowning. And the admin keying in orders? Already at the bottom of the pool, since last year.\" (pause for the laugh)\n\n\"That is exactly why we built SuDu: so nobody in your company has to drown in reports and keying in again.\"\n\nNext: \"So what does it take? AI is like a house.\"")
 
 slide('12-why-sudu', 'Why SuDu if I have SQL Account', SEC[0], 'light', 'data-sparks="9,0" style="--gx:80%;--gy:30%;--mx:80%;--my:30%"', '''
 .slide { padding-top: 84px; }
@@ -4802,7 +4802,7 @@ slide('14-the-house', 'What AI needs underneath', SEC[2], 'light', 'data-sparks=
   <img class="av pop" style="--d:3.6s" src="../assets/av/agent-salute.svg" alt="The agent on the roof"></div>
   <div class="lvs">''' + _house_rows() + '''</div>
 </div>
-''' + QI_JS, "(The title fills the screen. Let it sit, then Next: the house builds itself.) \"AI is like a house. Most people only look at the roof. The AI is the exciting part. But a roof needs a house under it, and AI on messy data only makes mistakes faster. So build from the foundation up. For each level, 1 risk and 1 question to check yourself.\n\n1, the foundation: clean data. 1 code per item, fixed units, and stock that matches the shelf because every carton is scanned and every job recorded. Without it, the AI quotes the wrong price and promises stock you do not have. Check: when you count, does the system match the shelf?\n\n2, the door: a safe connection. The AI goes through a controlled door that keeps your accounting rules, never straight into the database. Without it, 1 wrong command can freeze the server or break your accounts. Check: does any tool write straight into your SQL database?\n\n3, the walls: permissions and approvals. Who may see what, do what, and say yes, with every action logged. Without them, the AI can change anything, and nobody knows who did what. Check: is it written down who approves discounts, credit and purchases?\n\n4, the roof: the AI Agents doing the daily work. Without them, people keep typing and chasing by hand. Check: which job eats the most hours each week?\n\nFor the next part, I will show you the whole house, working.\"\n\nThe house builds itself from the ground up; the numbered dots match the 4 levels. This is thread 2; it returns later in the deck.\nNext: \"Before the demo, 1 picture every admin in this room will understand.\"")
+''' + QI_JS, "(The title fills the screen. Let it sit, then Next: the house builds itself.) \"AI is like a house. Most people only look at the roof. The AI is the exciting part. But a roof needs a house under it, and AI on messy data only makes mistakes faster. So build from the foundation up. For each level, 1 risk and 1 question to check yourself.\n\n1, the foundation: clean data. 1 code per item, fixed units, and stock that matches the shelf because every carton is scanned and every job recorded. Without it, the AI quotes the wrong price and promises stock you do not have. Check: when you count, does the system match the shelf?\n\n2, the door: a safe connection. The AI goes through a controlled door that keeps your accounting rules, never straight into the database. Without it, 1 wrong command can freeze the server or break your accounts. Check: does any tool write straight into your SQL database?\n\n3, the walls: permissions and approvals. Who may see what, do what, and say yes, with every action logged. Without them, the AI can change anything, and nobody knows who did what. Check: is it written down who approves discounts, credit and purchases?\n\n4, the roof: the AI Agents doing the daily work. Without them, people keep typing and chasing by hand. Check: which job eats the most hours each week?\n\nFor the next part, I will show you the whole house, working.\"\n\nThe house builds itself from the ground up; the numbered dots match the 4 levels. This is thread 2; it returns later in the deck.\nNext: \"So how fast can you go live? 30 days.\"")
 
 # ============================================================ 4 · SUDU AI AND LIVE DEMO
 def col16(h, items, d, mid=False):
@@ -5999,7 +5999,7 @@ def main():
         ('Get started', ['courses']),   # upcoming courses, right after the WMS video
         ('SuDu AI', ['faq', 'why-sudu', 'plug-straight-in', 'plug-deep', 'faq-data-safe', 'faq-hack']),
         ('SuDu AI', ['section-demo', 'demo-note'] + [k for k in demo_k[:demo_k.index('you-stay-the-boss')] if k != 'demo-note']),   # demo note first, then the agents
-        ("What's the next move", ['section-cta', 'the-house', 'meme-pool', 'live-in-30-days', 'plans', 'plan-details', 'flexi-tokens', 'what-it-gives-back', 'cost-compare', 'hrdf', 'next-step', 'dont-wait']),   # CTA, after the demo
+        ("What's the next move", ['section-cta', 'meme-pool', 'the-house', 'live-in-30-days', 'plans', 'plan-details', 'flexi-tokens', 'what-it-gives-back', 'cost-compare', 'hrdf', 'next-step', 'dont-wait']),   # CTA, after the demo
         ('Questions', ['questions']),
         ('Workshop', ['section-workshop']),
         ('SuDu AI', demo_k[demo_k.index('you-stay-the-boss'):]),   # 4 things AI never does
