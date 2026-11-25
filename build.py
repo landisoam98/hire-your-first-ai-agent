@@ -3634,7 +3634,7 @@ html.static .nw .rl > div { opacity: 1; transform: none; animation: none; } html
 </div>
 <div class="bt u" style="--d:2.2s"><div><small>BEFORE</small><span>People do the work. Software keeps the records.</span></div><div class="now"><small>NOW</small><b>AI does the work. People run it.</b></div></div>
 ''',
-"\"So with tools, the way we work changes. The AI Agent does the work: it thinks, it reads the order and plans every step, and it executes: checks the stock, keys in, sends, chases.\n\nAnd you? You run the rules. You set them: credit limits, prices, who approves what. You monitor: every action on 1 screen. And you approve: nothing is posted without you. Rules go to the AI, reports come back to you.\n\nBefore, people did the work and software kept the records. Now, AI does the work, and people run it. That is a new way of working.\"\n\nNext: \"And the part that makes this possible is the tools.\"")
+"\"So with tools, the way we work changes. The AI Agent does the work: it thinks, it reads the order and plans every step, and it executes: checks the stock, keys in, sends, chases.\n\nAnd you? You run the rules. You set them: credit limits, prices, who approves what. You monitor: every action on 1 screen. And you approve: nothing is posted without you. Rules go to the AI, reports come back to you.\n\nBefore, people did the work and software kept the records. Now, AI does the work, and people run it. That is a new way of working.\"\n\nNext: \"So what makes this possible? 2 systems: WMS and MES.\"")
 
 # ---------------- meme: before AI the problems run the boss, after AI the boss runs the AI ----------------
 MM_PROB = [('Staff on leave', 8, 10, -8), ('High costs', 64, 6, 6), ('Wrong stock', 2, 58, 5), ('Slow work', 66, 56, -6), ('Can&rsquo;t hire', 30, 84, 3)]
@@ -3701,75 +3701,6 @@ html.static .mi img { opacity: 1; transform: none; animation: none; }
 ''',
 "(This one is for a laugh. Let it land.)\n\n\"Be honest: before AI, who is really the boss of your company? The problems. Staff on leave, high costs, wrong stock, slow work, can't hire anyone. After AI, the boss is the boss again, and the AI does the hard work.\"\n\nNext: \"So how does AI help? Let's start with the big question: what is AI, really?\"")
 
-slide('24-tools-and-memory', 'No tools, no work', SEC[2], 'light', 'data-sparks="none"', MIN_CSS + '''
-.chain { display:flex; align-items:stretch; justify-content:space-between; margin-top: 70px; }
-.chain .ar { align-self: center; }
-.chain .nd { width: 440px; display:flex; flex-direction:column; align-items:center; text-align:center; padding: 40px 30px 36px; border-radius: 32px; background: #fff; box-shadow: 0 0 0 1px var(--line), 0 40px 70px -50px rgba(2,34,31,.45); }
-.chain .nd.last { background: var(--ink); color: var(--on-dark); box-shadow: 0 0 0 3px var(--green), 0 50px 80px -40px rgba(0,108,72,.6); }
-.chain .pic { width: 170px; height: 170px; border-radius: 50%; display:grid; place-items:center; background: var(--mint); color: var(--green); overflow:hidden; }
-.chain .pic img { width: 100%; height: 100%; }
-.chain .pic i { display:flex; }
-.chain .last .pic { background: rgba(0,245,169,.14); color: var(--neon); }
-.chain b { font-size: 46px; font-weight: 800; letter-spacing: -.025em; margin-top: 26px; }
-.chain .nd span { font-size: 27px; color: var(--ink-2); margin-top: 8px; } .chain .last span { color: var(--on-dark-2); }
-.chain .ar { color: var(--green); display:flex; }
-.erp { margin-top: auto; margin-bottom: 50px; font-size: 30px; color: var(--ink-2); }
-.p0, .p1 { flex:1; display:flex; flex-direction:column; }
-.p1 { display:none; } body[data-s="1"] .p0 { display:none; } body[data-s="1"] .p1 { display:flex; }
-.e2 { display:grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 30px; height: 490px; margin-bottom: 24px; }
-.e2 > div { position:relative; display:flex; flex-direction:column; border-radius: 30px; padding: 30px 34px; overflow:hidden; }
-.e2 .bd { background: #FBF7EF; box-shadow: inset 0 0 0 2px #F1E2C2; }
-.e2 .gd { background: #EAF7F1; box-shadow: inset 0 0 0 3px var(--green); }
-.e2 h3 { font-size: 40px; font-weight: 800; letter-spacing: -.02em; }
-.e2 .gd h3 { font-size: 31px; line-height: 1.2; }
-.e2 .hub .lg { display:flex; align-items:center; justify-content:center; gap: 12px; } .e2 .hub .lg img { height: 38px; } .e2 .hub .lg img.sq { height: 58px; }
-.e2 .hub .lg i { font-style: normal; font-size: 28px; font-weight: 800; color: var(--green); }
-.e2 .bd h3 { color: #8A3417; } .e2 .gd h3 { color: var(--green); }
-.e2 .scene { position:relative; flex:1; min-height: 0; margin-top: 10px; }
-.e2 .av { position:absolute; width: 170px; height: 170px; border-radius: 50%; box-shadow: 0 0 0 1px var(--line), 0 20px 40px -20px rgba(2,34,31,.4); background:#fff; }
-.e2 .bd .av { left: 50%; top: 50%; transform: translate(-50%, -50%); }
-.e2 .qm { position:absolute; left: calc(50% + 60px); top: calc(50% - 120px); font-size: 64px; font-weight: 800; color: #C77800; }
-.e2 .src { position:absolute; display:flex; align-items:center; gap: 12px; padding: 14px 18px; border-radius: 16px; background: #fff; font-size: 24px; font-weight: 650; color: #5B4A33; box-shadow: 0 0 0 1px #F1E2C2, 0 14px 30px -18px rgba(90,60,20,.45); }
-.e2 .src i { color: #C77800; display:flex; }
-.e2 .src.s1 { left: 0; top: 4%; transform: rotate(-4deg); } .e2 .src.s2 { right: 0; top: 8%; transform: rotate(3deg); }
-.e2 .src.s3 { left: 2%; bottom: 8%; transform: rotate(3deg); } .e2 .src.s4 { right: 2%; bottom: 4%; transform: rotate(-3deg); }
-.e2 .hub { position:absolute; left: 50%; top: 50%; margin: -88px 0 0 -205px; width: 410px; padding: 22px 18px; border-radius: 26px; background: #fff; text-align:center; box-shadow: 0 0 0 3px var(--green), 0 26px 50px -24px rgba(0,108,72,.55); }
-.e2 .hub img { height: 42px; } .e2 .hub b { display:block; font-size: 22px; font-weight: 700; color: var(--ink); margin-top: 8px; } .e2 .hub span { display:block; font-family: var(--mono); font-size: 15px; font-weight: 700; letter-spacing: .1em; color: var(--ink-3); margin-top: 4px; }
-.e2 .tl { position:absolute; display:flex; align-items:center; gap: 10px; padding: 12px 18px; border-radius: 999px; background: var(--green); color: #fff; font-size: 23px; font-weight: 700; box-shadow: 0 12px 26px -14px rgba(0,108,72,.7); }
-.e2 .tl.t1 { left: 0; top: 4%; } .e2 .tl.t2 { right: 0; top: 4%; } .e2 .tl.t3 { left: 0; bottom: 4%; } .e2 .tl.t4 { right: 0; bottom: 4%; }
-.e2 svg.wires { position:absolute; inset: 0; width: 100%; height: 100%; }
-.e2 .gd .av { width: 120px; height: 120px; right: 50%; top: -6px; transform: translateX(50%); display:none; }
-.e2 .vd2 { display:flex; align-items:center; gap: 12px; font-size: 28px; font-weight: 750; margin-top: 14px; }
-.e2 .bd .vd2 { color: #8A3417; } .e2 .gd .vd2 { color: var(--green); }
-.bt2 { font-size: 32px; color: var(--ink-2); } .bt2 b { color: var(--ink); }
-
-.erp b { color: var(--ink); }
-''', '''
-<div class="p0">
-<div class="mk u" style="--d:.05s">Tools</div>
-<h1 class="mt u" style="--d:.2s">No tools, no <em>work</em></h1>
-<p class="ml u" style="--d:.4s">A brain alone gives advice. Tools let it do the job.</p>
-<div class="chain"><div class="nd u" style="--d:0.60s"><div class="pic"><img src="../assets/av/agent-hi.svg" alt="The SuDu agent"></div><b>The brain</b><span>Understands and plans</span></div><span class="ar u" style="--d:1.10s"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><div class="nd u" style="--d:0.95s"><div class="pic"><i><svg width="70" height="70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V5.5a1.5 1.5 0 013 0V12M11 11V4a1.5 1.5 0 013 0v7M14 11V5.5a1.5 1.5 0 013 0V14c0 4-3 7-7 7-3 0-4.6-1.6-6-4l-2-4a1.5 1.5 0 012.6-1.5L8 15"/></svg></i></div><b>The tools</b><span>Check stock, create orders, send</span></div><span class="ar u" style="--d:1.45s"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><div class="nd u last" style="--d:1.30s"><div class="pic"><i><svg width="70" height="70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></i></div><b>Your ERP</b><span>Where stock, orders and money live</span></div></div>
-<p class="erp u" style="--d:1.8s">Every tool works inside your <b>ERP</b>, the core of the company: customers, stock, invoices, money.</p>
-</div>
-<div class="p1">
-<div class="mk u" style="--d:.05s">Tools need an ERP</div>
-<h1 class="mt u" style="--d:.15s">No proper ERP, <em>no AI work</em></h1>
-<p class="ml u" style="--d:.3s">Every tool is a button inside your ERP. If your company runs on paper and chats, there is <b>no button to press</b>.</p>
-<div class="e2">
-  <div class="bd u" style="--d:.5s"><h3>Without a proper ERP</h3><div class="scene"><div class="src s1 u" style="--d:0.80s"><i><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2z"/><path d="M4 19V5"/></svg></i>Paper notebook</div><div class="src s2 u" style="--d:0.95s"><i><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg></i>Excel on 3 PCs</div><div class="src s3 u" style="--d:1.10s"><i><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg></i>WhatsApp chats</div><div class="src s4 u" style="--d:1.25s"><i><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></i>In the boss&rsquo;s head</div><img class="av" src="../assets/av/agent-mind.svg" alt="The agent, puzzled"><span class="qm">?</span></div><div class="vd2"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg>Nothing to check, nothing to click. It can only guess.</div></div>
-  <div class="gd u" style="--d:.8s"><h3>With SQL (Accounting) + SuDu AI (WMS &amp; MES)</h3><div class="scene"><svg class="wires" viewBox="0 0 100 100" preserveAspectRatio="none"><g stroke="#00A57A" stroke-width=".5" stroke-dasharray="2 2" fill="none"><path d="M22 12 L50 50"/><path d="M78 12 L50 50"/><path d="M22 88 L50 50"/><path d="M78 88 L50 50"/></g></svg><div class="hub u" style="--d:1.1s"><div class="lg"><img class="sq" src="../assets/logos/sql-account-payroll.png" alt="SQL Account"><i>+</i><img src="../assets/logo-dark.png" alt="SuDu AI"></div><b>1 place for all your data</b><span>SQL ACCOUNT &middot; WMS &middot; MES</span></div><div class="tl t1 u" style="--d:1.30s"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Check stock</div><div class="tl t2 u" style="--d:1.45s"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Create Sales Order</div><div class="tl t3 u" style="--d:1.60s"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Send the DO</div><div class="tl t4 u" style="--d:1.75s"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Record payment</div></div><div class="vd2"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Every tool has a real button. The agent does the job.</div></div>
-</div>
-<p class="bt2 u" style="--d:2s">That is why SuDu comes first: <b>an AI Agent is only as good as the system it works in.</b></p>
-</div>
-<script>
-(function () {
-  document.body.dataset.s = '0';
-  addEventListener('message', function (e) { if (e.data && typeof e.data.deckStep === 'number') document.body.dataset.s = String(e.data.deckStep); });
-})();
-</script>
-''',
-"\"Here is the part people forget. The smartest brain in the world, with no tools, can only talk. The brain understands and plans. The tools are its hands: check stock, create an order, send a message. And every tool works inside 1 place: your ERP, where your customers, stock, orders and money live.\"\n\n(Next) \"And here is the catch. Every tool is a button inside your ERP. Look at the left: many companies run on a paper notebook, Excel on 3 different PCs, WhatsApp chats, and things only the boss remembers. Give an AI Agent that company, and what can it do? Nothing to check, nothing to click. It can only guess, and a guess is dangerous. On the right is SuDu: 1 place for all your data, SQL Account, warehouse and factory, and every job has a real button: check stock, create the Sales Order, send the DO, record the payment. Now the agent can do the work. So remember: an AI Agent is only as good as the system it works in. That is why SuDu comes first.\"\n\nThis slide has 1 extra Next press: why tools need a proper ERP.\nNext: \"So in the warehouse, what does that system look like? SuDu WMS.\"")
 
 
 # ---------------- slide: what is an AI agent ----------------
@@ -4162,6 +4093,108 @@ html.static .wi, html.static .wb { opacity: 1; transform: none; animation: none;
 html.static .wa::before { transform: none; animation: none; } html.static .wa::after { opacity: 1; animation: none; }
 html.static .wa s, html.static .wn.ai::after { display: none; }
 '''
+
+# ---------------- section page: WMS & MES (clean title page, WMS first) ----------------
+slide('24-section-wms-mes', 'Section: WMS and MES', SEC[3], 'dark bare', 'data-sparks="none"', _sa['css'] + '''
+.big { font-size: 230px; }
+.c .ml { font-size: 36px; margin-top: 40px; }
+''', '''
+<div class="c">
+  <div class="mk u" style="--d:.1s">SuDu AI</div>
+  <h1 class="big u" style="--d:.25s"><em>WMS</em> &amp; <em>MES</em></h1>
+  <p class="ml u" style="--d:.5s">The warehouse and the factory: the 2 systems your AI Agent works in.</p>
+</div>
+''',
+"\"So what is the system underneath the AI? 2 systems. WMS runs the warehouse: buying, stock in and out, and the stock count. MES runs the factory: the BOM, production jobs, output and QC. If you only trade, WMS is what you need. If you manufacture, you need both.\n\nWe start with WMS.\"\n\nNext: \"First, what is a WMS?\"")
+
+slide('24-what-is-wms', 'What is a WMS?', SEC[3], 'light', 'data-sparks="none"', MIN_CSS + '''
+.mt { font-size: 66px; }
+.ml { max-width: 1500px; }
+.ml b.w { color: var(--green); }
+.cmp { display:grid; grid-template-columns: 560px 96px 1fr; align-items:stretch; margin-top: 48px; }
+.cmp .ar { display:grid; place-items:center; color: var(--green); }
+.pn { border-radius: 30px; padding: 32px 38px; display:flex; flex-direction:column; }
+.pn > small { font-family: var(--mono); font-size: 18px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+.pn .it { font-size: 26px; font-weight: 700; margin-top: 18px; }
+.sq { background: #fff; box-shadow: 0 0 0 1px var(--line), 0 40px 70px -50px rgba(2,34,31,.45); }
+.sq > small { color: var(--ink-3); }
+.sq .big { font-size: 128px; font-weight: 800; letter-spacing: -.04em; line-height: 1; margin-top: 26px; color: var(--ink); }
+.sq .big span { font-size: 40px; letter-spacing: 0; color: var(--ink-3); margin-left: 10px; }
+.sq .cap { margin-top: auto; font-size: 26px; color: var(--ink-2); padding-top: 24px; }
+.wm { background: var(--ink); color: var(--on-dark); box-shadow: 0 50px 90px -50px rgba(2,34,31,.7); }
+.wm > small { color: var(--neon); }
+.wm .it { color: #fff; }
+.rw { display:grid; grid-template-columns: 150px 120px 1fr auto; align-items:center; gap: 18px; padding: 16px 0; border-top: 1px solid rgba(255,255,255,.12); font-size: 24px; }
+.rw:first-of-type { margin-top: 14px; }
+.rw b { font-family: var(--mono); font-size: 24px; color: var(--neon); }
+.rw .q { font-weight: 800; color: #fff; }
+.rw .bt { color: rgba(255,255,255,.72); }
+.rw .tg { font-size: 18px; font-weight: 800; padding: 6px 14px; border-radius: 999px; background: var(--neon); color: var(--ink); }
+.rw .tg.mu { background: rgba(255,255,255,.12); color: rgba(255,255,255,.8); font-weight: 700; }
+.wm .cap { margin-top: auto; padding-top: 18px; font-size: 26px; color: #fff; font-weight: 650; }
+.dz { display:grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 34px; }
+.dz div { display:flex; align-items:center; gap: 14px; padding: 20px 24px; border-radius: 22px; background: var(--mint); font-size: 24px; font-weight: 700; line-height: 1.25; color: var(--ink); }
+.dz i { flex:none; display:grid; place-items:center; width: 38px; height: 38px; border-radius: 50%; background: var(--green); color: #fff; }
+''', '''
+<div class="mk u" style="--d:.05s">Before we start</div>
+<h1 class="mt u" style="--d:.2s">What is a <em>WMS</em>?</h1>
+<p class="ml u" style="--d:.4s"><b class="w">W</b>arehouse <b class="w">M</b>anagement <b class="w">S</b>ystem: the app your warehouse team uses on the floor.<br><b>SQL Account counts your stock. A WMS knows where it is.</b></p>
+<div class="cmp">
+<div class="pn sq wi" style="--d:.7s"><small>SQL Account</small><div class="it">Cooking Oil 5L</div><div class="big">40<span>CTN</span></div><div class="cap">How many. That is all it knows.</div></div>
+<div class="ar wi" style="--d:1.0s"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+<div class="pn wm wi" style="--d:1.2s"><small>SuDu WMS</small><div class="it">Cooking Oil 5L &middot; 40 CTN</div>
+<div class="rw"><b>Rack A-03</b><span class="q">12 CTN</span><span class="bt">Batch 2409 &middot; expires Jan 2027</span><span class="tg">Ship first</span></div>
+<div class="rw"><b>Rack C-01</b><span class="q">20 CTN</span><span class="bt">Batch 2411 &middot; expires Mar 2027</span><span></span></div>
+<div class="rw"><b>Receiving</b><span class="q">8 CTN</span><span class="bt">Batch 2411 &middot; arrived today</span><span class="tg mu">Putting away</span></div>
+<div class="cap">Where it is, which batch, and which goes out first.</div></div>
+</div>
+<div class="dz">
+<div class="u" style="--d:1.7s"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></i>Every shelf has a code</div>
+<div class="u" style="--d:1.85s"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></i>Scan, don&rsquo;t type</div>
+<div class="u" style="--d:2.0s"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></i>Oldest batch goes out first</div>
+<div class="u" style="--d:2.15s"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></i>Stock updates as you scan</div>
+</div>
+''',
+"\"Quick question before we go further: who here knows what a WMS is?\" (Let a few hands go up.) \"WMS means Warehouse Management System. It is the app your warehouse team uses on the floor.\n\nRemember problem 4? SQL Account says 40 cartons. That is all it knows: how many. A WMS knows where they are. 12 cartons on rack A-03, batch 2409, expiring in January, so those go out first. 20 on rack C-01. 8 just arrived and are being put away. Same 40 cartons, but now you can find them, and you send the oldest first.\n\nHow? Every shelf has a code. Staff scan with the phone instead of typing. The system picks the oldest batch. And the balance moves the moment someone scans, so it always matches the shelf.\n\nSQL Account counts your stock. A WMS knows where it is. And that is exactly what an AI Agent needs to promise stock to a customer.\"\n\nNext: \"So what does a warehouse actually do all day? 5 steps.\"")
+
+# ---------------- the warehouse in 5 steps: receive, control, store, ship, count ----------------
+W5 = [
+    ('Receive', 'Item, quantity and batch match the PO.', 'Scan at the door.',
+     '<path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M12 11v10M3 7l9 4 9-4"/>'),
+    ('Control', 'Every carton has a label, batch and expiry.', 'Label and batch, printed.',
+     '<path d="M20 12l-8 8-9-9V3h8z"/><circle cx="7.5" cy="7.5" r="1.5"/>'),
+    ('Store', 'It goes to the right shelf, and you know which.', 'Tells you the rack.',
+     '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M12 3v18"/>'),
+    ('Ship', 'Right item, right quantity, oldest batch first.', 'Pick list by rack.',
+     '<rect x="2" y="7" width="12" height="10" rx="1"/><path d="M14 10h4l3 3v4h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>'),
+    ('Count', 'The system matches the shelf.', 'Count on the phone.',
+     '<path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 14l2 2 4-4"/>'),
+]
+slide('24-warehouse-5', 'A warehouse in 5 steps', SEC[3], 'light', 'data-sparks="none"', MIN_CSS + '''
+.mt { font-size: 66px; }
+.w5 { display:grid; grid-template-columns: repeat(5, 1fr); gap: 26px; margin-top: 70px; }
+.w5 > div { min-height: 470px; }
+.w5 > div { position:relative; display:flex; flex-direction:column; padding: 32px 28px 30px; border-radius: 28px; background: #fff; box-shadow: 0 0 0 1px var(--line), 0 40px 70px -50px rgba(2,34,31,.45); }
+.w5 .n { font-family: var(--mono); font-size: 20px; font-weight: 700; color: var(--ink-3); }
+.w5 i { width: 76px; height: 76px; border-radius: 50%; display:grid; place-items:center; background: var(--mint); color: var(--green); margin-top: 14px; }
+.w5 b { font-size: 54px; font-weight: 800; letter-spacing: -.03em; line-height: 1; margin-top: 22px; color: var(--ink); }
+.w5 p { font-size: 26px; line-height: 1.4; color: var(--ink-2); margin-top: 14px; }
+.w5 .wm { margin-top: auto; padding-top: 22px; display:flex; align-items:center; gap: 10px; font-size: 24px; font-weight: 700; color: var(--green); }
+.w5 .wm small { font-family: var(--mono); font-size: 15px; font-weight: 700; letter-spacing: .1em; padding: 5px 10px; border-radius: 8px; background: var(--ink); color: var(--neon); }
+.w5 > div:not(:last-child)::after { content:''; position:absolute; right: -17px; top: 72px; width: 12px; height: 12px; border-top: 3px solid var(--green); border-right: 3px solid var(--green); transform: rotate(45deg); }
+.bt { margin-top: 48px; padding: 24px 32px; border-radius: 24px; background: var(--ink); color: var(--on-dark); font-size: 30px; font-weight: 700; }
+.bt em { font-style: normal; color: var(--neon); }
+html[lang=zh-Hans] .w5 b { font-size: 76px; }
+''', '''
+<div class="mk u" style="--d:.05s">How a warehouse works</div>
+<h1 class="mt u" style="--d:.2s">A warehouse in <em>5 steps</em></h1>
+<p class="ml u" style="--d:.4s">Each step has 1 thing that must match. Miss 1, and the stock stops matching the books.</p>
+<div class="w5">''' + ''.join(
+    '<div class="wi" style="--d:%.2fs"><span class="n">0%d</span><i>%s</i><b>%s</b><p>%s</p><div class="wm"><small>WMS</small>%s</div></div>' % (.7 + k * .18, k + 1, ic(p, 38, 1.9), t, chk, wms)
+    for k, (t, chk, wms, p) in enumerate(W5)) + '''</div>
+<div class="bt u" style="--d:1.8s">SuDu WMS checks all 5 with a scan, so <em>the stock always matches the books.</em></div>
+''',
+"\"Every warehouse, big or small, runs on 5 steps: receive, control, store, ship, count.\n\nReceive: the item, quantity and batch must match the PO. Control: every carton gets a label, a batch and an expiry. Store: it goes to the right shelf, and you know which shelf. Ship: right item, right quantity, and the oldest batch goes first. Count: the system must match the shelf.\n\nEach step has 1 thing that must match. Miss 1 step, and by month-end the stock no longer matches the books. A WMS checks all 5 with a scan on the phone.\"\n\nNext: \"So in the warehouse, that system is SuDu WMS.\"")
 
 slide('24-wms-intro', 'SuDu WMS: what it does', SEC[3], 'light', 'data-sparks="none"', MIN_CSS + WMS_CSS + '''
 .mt, .ml { max-width: 1260px; }
@@ -5795,7 +5828,7 @@ def main():
                                   'why-agent', 'agent-intro', 'what-is-agent', 'good-vs-bad-agent', 'brain-to-staff']),
         ('SuDu AI', ['imagine', 'video-figure', 'vision', 'the-map', 'five-stages', 'layers-3d']),
         ('The problem', ['section-problem', 'tell-us', 'top-5-issues', 'guess-the-order', 'typed-three-times', 'problem-2', 'problem-3', 'problem-4', 'problem-5', 'count-your-number', 'ai-guru', 'new-way']),
-        ('SuDu AI', ['tools-and-memory', 'wms-intro', 'wms-supply', 'wms-stock', 'video-wms']),
+        ('SuDu AI', ['section-wms-mes', 'what-is-wms', 'warehouse-5', 'wms-intro', 'wms-supply', 'wms-stock', 'video-wms']),
         ('Get started', ['courses']),   # upcoming courses, right after the WMS video
         ('SuDu AI', ['faq', 'why-sudu', 'plug-straight-in', 'plug-deep', 'faq-data-safe', 'faq-hack', 'the-house', 'meme-pool']),
         ('Get started', ['live-in-30-days', 'plans', 'plan-details', 'flexi-tokens', 'what-it-gives-back', 'cost-compare', 'hrdf']),   # before the live demo
