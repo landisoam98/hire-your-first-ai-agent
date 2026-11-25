@@ -4105,57 +4105,8 @@ slide('24-section-wms-mes', 'Section: WMS and MES', SEC[3], 'dark bare', 'data-s
   <p class="ml u" style="--d:.5s">The warehouse and the factory: the 2 systems your AI Agent works in.</p>
 </div>
 ''',
-"\"So what is the system underneath the AI? 2 systems. WMS runs the warehouse: buying, stock in and out, and the stock count. MES runs the factory: the BOM, production jobs, output and QC. If you only trade, WMS is what you need. If you manufacture, you need both.\n\nWe start with WMS.\"\n\nNext: \"First, what is a WMS?\"")
+"\"So what is the system underneath the AI? 2 systems. WMS runs the warehouse: buying, stock in and out, and the stock count. MES runs the factory: the BOM, production jobs, output and QC. If you only trade, WMS is what you need. If you manufacture, you need both.\n\nWe start with WMS.\"\n\nNext: \"First, what is a WMS? It runs 5 steps.\"")
 
-slide('24-what-is-wms', 'What is a WMS?', SEC[3], 'light', 'data-sparks="none"', MIN_CSS + '''
-.mt { font-size: 66px; }
-.ml { max-width: 1500px; }
-.ml b.w { color: var(--green); }
-.cmp { display:grid; grid-template-columns: 560px 96px 1fr; align-items:stretch; margin-top: 48px; }
-.cmp .ar { display:grid; place-items:center; color: var(--green); }
-.pn { border-radius: 30px; padding: 32px 38px; display:flex; flex-direction:column; }
-.pn > small { font-family: var(--mono); font-size: 18px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
-.pn .it { font-size: 26px; font-weight: 700; margin-top: 18px; }
-.sq { background: #fff; box-shadow: 0 0 0 1px var(--line), 0 40px 70px -50px rgba(2,34,31,.45); }
-.sq > small { color: var(--ink-3); }
-.sq .big { font-size: 128px; font-weight: 800; letter-spacing: -.04em; line-height: 1; margin-top: 26px; color: var(--ink); }
-.sq .big span { font-size: 40px; letter-spacing: 0; color: var(--ink-3); margin-left: 10px; }
-.sq .cap { margin-top: auto; font-size: 26px; color: var(--ink-2); padding-top: 24px; }
-.wm { background: var(--ink); color: var(--on-dark); box-shadow: 0 50px 90px -50px rgba(2,34,31,.7); }
-.wm > small { color: var(--neon); }
-.wm .it { color: #fff; }
-.rw { display:grid; grid-template-columns: 150px 120px 1fr auto; align-items:center; gap: 18px; padding: 16px 0; border-top: 1px solid rgba(255,255,255,.12); font-size: 24px; }
-.rw:first-of-type { margin-top: 14px; }
-.rw b { font-family: var(--mono); font-size: 24px; color: var(--neon); }
-.rw .q { font-weight: 800; color: #fff; }
-.rw .bt { color: rgba(255,255,255,.72); }
-.rw .tg { font-size: 18px; font-weight: 800; padding: 6px 14px; border-radius: 999px; background: var(--neon); color: var(--ink); }
-.rw .tg.mu { background: rgba(255,255,255,.12); color: rgba(255,255,255,.8); font-weight: 700; }
-.wm .cap { margin-top: auto; padding-top: 18px; font-size: 26px; color: #fff; font-weight: 650; }
-.dz { display:grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 34px; }
-.dz div { display:flex; align-items:center; gap: 14px; padding: 20px 24px; border-radius: 22px; background: var(--mint); font-size: 24px; font-weight: 700; line-height: 1.25; color: var(--ink); }
-.dz i { flex:none; display:grid; place-items:center; width: 38px; height: 38px; border-radius: 50%; background: var(--green); color: #fff; }
-''', '''
-<div class="mk u" style="--d:.05s">Before we start</div>
-<h1 class="mt u" style="--d:.2s">What is a <em>WMS</em>?</h1>
-<p class="ml u" style="--d:.4s"><b class="w">W</b>arehouse <b class="w">M</b>anagement <b class="w">S</b>ystem: the app your warehouse team uses on the floor.<br><b>SQL Account counts your stock. A WMS knows where it is.</b></p>
-<div class="cmp">
-<div class="pn sq wi" style="--d:.7s"><small>SQL Account</small><div class="it">Cooking Oil 5L</div><div class="big">40<span>CTN</span></div><div class="cap">How many. That is all it knows.</div></div>
-<div class="ar wi" style="--d:1.0s"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
-<div class="pn wm wi" style="--d:1.2s"><small>SuDu WMS</small><div class="it">Cooking Oil 5L &middot; 40 CTN</div>
-<div class="rw"><b>Rack A-03</b><span class="q">12 CTN</span><span class="bt">Batch 2409 &middot; expires Jan 2027</span><span class="tg">Ship first</span></div>
-<div class="rw"><b>Rack C-01</b><span class="q">20 CTN</span><span class="bt">Batch 2411 &middot; expires Mar 2027</span><span></span></div>
-<div class="rw"><b>Receiving</b><span class="q">8 CTN</span><span class="bt">Batch 2411 &middot; arrived today</span><span class="tg mu">Putting away</span></div>
-<div class="cap">Where it is, which batch, and which goes out first.</div></div>
-</div>
-<div class="dz">
-<div class="u" style="--d:1.7s"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></i>Every shelf has a code</div>
-<div class="u" style="--d:1.85s"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></i>Scan, don&rsquo;t type</div>
-<div class="u" style="--d:2.0s"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></i>Oldest batch goes out first</div>
-<div class="u" style="--d:2.15s"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></i>Stock updates as you scan</div>
-</div>
-''',
-"\"Quick question before we go further: who here knows what a WMS is?\" (Let a few hands go up.) \"WMS means Warehouse Management System. It is the app your warehouse team uses on the floor.\n\nRemember problem 4? SQL Account says 40 cartons. That is all it knows: how many. A WMS knows where they are. 12 cartons on rack A-03, batch 2409, expiring in January, so those go out first. 20 on rack C-01. 8 just arrived and are being put away. Same 40 cartons, but now you can find them, and you send the oldest first.\n\nHow? Every shelf has a code. Staff scan with the phone instead of typing. The system picks the oldest batch. And the balance moves the moment someone scans, so it always matches the shelf.\n\nSQL Account counts your stock. A WMS knows where it is. And that is exactly what an AI Agent needs to promise stock to a customer.\"\n\nNext: \"So what does a warehouse actually do all day? 5 steps.\"")
 
 # ---------------- the warehouse in 5 steps: receive, control, store, ship, count ----------------
 W5 = [
@@ -4186,15 +4137,15 @@ slide('24-warehouse-5', 'A warehouse in 5 steps', SEC[3], 'light', 'data-sparks=
 .bt em { font-style: normal; color: var(--neon); }
 html[lang=zh-Hans] .w5 b { font-size: 76px; }
 ''', '''
-<div class="mk u" style="--d:.05s">How a warehouse works</div>
+<div class="mk u" style="--d:.05s">WMS &middot; Warehouse Management System</div>
 <h1 class="mt u" style="--d:.2s">A warehouse in <em>5 steps</em></h1>
-<p class="ml u" style="--d:.4s">Each step has 1 thing that must match. Miss 1, and the stock stops matching the books.</p>
+<p class="ml u" style="--d:.4s">A WMS is the app your warehouse team uses to run these 5 steps. Each step has 1 thing that must match.</p>
 <div class="w5">''' + ''.join(
     '<div class="wi" style="--d:%.2fs"><span class="n">0%d</span><i>%s</i><b>%s</b><p>%s</p><div class="wm"><small>WMS</small>%s</div></div>' % (.7 + k * .18, k + 1, ic(p, 38, 1.9), t, chk, wms)
     for k, (t, chk, wms, p) in enumerate(W5)) + '''</div>
 <div class="bt u" style="--d:1.8s">SuDu WMS checks all 5 with a scan, so <em>the stock always matches the books.</em></div>
 ''',
-"\"Every warehouse, big or small, runs on 5 steps: receive, control, store, ship, count.\n\nReceive: the item, quantity and batch must match the PO. Control: every carton gets a label, a batch and an expiry. Store: it goes to the right shelf, and you know which shelf. Ship: right item, right quantity, and the oldest batch goes first. Count: the system must match the shelf.\n\nEach step has 1 thing that must match. Miss 1 step, and by month-end the stock no longer matches the books. A WMS checks all 5 with a scan on the phone.\"\n\nNext: \"So in the warehouse, that system is SuDu WMS.\"")
+"\"First, what is a WMS? WMS means Warehouse Management System: the app your warehouse team uses on the floor. And every warehouse, big or small, runs on 5 steps: receive, control, store, ship, count.\n\nReceive: the item, quantity and batch must match the PO. Control: every carton gets a label, a batch and an expiry. Store: it goes to the right shelf, and you know which shelf. Ship: right item, right quantity, and the oldest batch goes first. Count: the system must match the shelf.\n\nEach step has 1 thing that must match. Miss 1 step, and by month-end the stock no longer matches the books. A WMS checks all 5 with a scan on the phone.\"\n\nNext: \"So in the warehouse, that system is SuDu WMS.\"")
 
 slide('24-wms-intro', 'SuDu WMS: what it does', SEC[3], 'light', 'data-sparks="none"', MIN_CSS + WMS_CSS + '''
 .mt, .ml { max-width: 1260px; }
@@ -5828,7 +5779,7 @@ def main():
                                   'why-agent', 'agent-intro', 'what-is-agent', 'good-vs-bad-agent', 'brain-to-staff']),
         ('SuDu AI', ['imagine', 'video-figure', 'vision', 'the-map', 'five-stages', 'layers-3d']),
         ('The problem', ['section-problem', 'tell-us', 'top-5-issues', 'guess-the-order', 'typed-three-times', 'problem-2', 'problem-3', 'problem-4', 'problem-5', 'count-your-number', 'ai-guru', 'new-way']),
-        ('SuDu AI', ['section-wms-mes', 'what-is-wms', 'warehouse-5', 'wms-intro', 'wms-supply', 'wms-stock', 'video-wms']),
+        ('SuDu AI', ['section-wms-mes', 'warehouse-5', 'wms-intro', 'wms-supply', 'wms-stock', 'video-wms']),
         ('Get started', ['courses']),   # upcoming courses, right after the WMS video
         ('SuDu AI', ['faq', 'why-sudu', 'plug-straight-in', 'plug-deep', 'faq-data-safe', 'faq-hack', 'the-house', 'meme-pool']),
         ('Get started', ['live-in-30-days', 'plans', 'plan-details', 'flexi-tokens', 'what-it-gives-back', 'cost-compare', 'hrdf']),   # before the live demo

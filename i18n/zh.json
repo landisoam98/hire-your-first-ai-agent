@@ -3622,5 +3622,7 @@
  "Count on the phone.": "用手机盘点。",
  "SuDu WMS checks all 5 with a scan, so": "SuDu WMS 扫一下就把 5 步都核对好，",
  "the stock always matches the books.": "库存永远和账对得上。",
- "A warehouse in 5 steps": "仓库管理 5 个字"
+ "A warehouse in 5 steps": "仓库管理 5 个字",
+ "WMS · Warehouse Management System": "WMS · Warehouse Management System（仓库管理系统）",
+ "A WMS is the app your warehouse team uses to run these 5 steps. Each step has 1 thing that must match.": "WMS 就是仓库团队用来跑这 5 步的 App。每一步都有 1 件事要对上。"
 }
