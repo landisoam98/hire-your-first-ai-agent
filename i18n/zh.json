@@ -3780,5 +3780,7 @@
  "What’s the": "下一步",
  "next move": "怎么走",
  "What you need underneath, how fast you go live, and what it costs.": "AI 底下需要什么、多快能上线、要花多少钱。",
- "Section: What's the next move": "章节：下一步怎么走"
+ "Section: What's the next move": "章节：下一步怎么走",
+ "An MCP": "用 MCP",
+ "An SQL Account MCP plug-in + Claude or ChatGPT": "SQL Account 的 MCP 插件 + Claude 或 ChatGPT"
 }
