@@ -3819,5 +3819,15 @@
  "Remove duplicates": "删除重复资料",
  "Fix item codes and units": "整理货品编号和单位",
  "Check prices and credit limits": "核对价格和信用额度",
- "STEP 4": "STEP 4"
+ "STEP 4": "STEP 4",
+ "Permissions": "权限",
+ "Full database access, no limits": "整个数据库都能动，没有限制",
+ "Each user’s SQL Account rights, nothing finer": "只跟每个用户的 SQL Account 权限，没有更细",
+ "Roles decide who can see, do and approve": "按角色决定谁能看、能做、能批准",
+ "Security": "安全",
+ "Database password on a laptop": "数据库密码放在笔记本电脑上",
+ "Your data goes through each user’s own AI account": "数据经过每个用户自己的 AI 账号",
+ "AWS cloud, monitored 24/7, every action logged": "AWS 云端，24/7 监控，每个动作都有记录",
+ "Programmer + Claude accounts": "程序员 + Claude 账号",
+ "Licence + 1 Claude account per user + extra SQL Account licences": "软件授权 + 每人 1 个 Claude 账号 + 额外的 SQL Account 授权"
 }

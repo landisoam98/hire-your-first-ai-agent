@@ -4567,9 +4567,11 @@ PLUG_ROWS = [  # label, diy, connector, sudu ; each (ok?, text) ok: 1 good, 0 ne
     ('Who does the work', (-1, 'You, when you ask it'), (0, 'Mostly when you ask, plus a daily briefing'), (1, 'It works on its own, every day')),
     ('Your accounts', (-1, 'Writes straight in, skips the checks'), (1, 'Uses SQL Account&rsquo;s own login'), (1, 'Keeps SQL Account&rsquo;s rules')),
     ('Approval and log', (-1, 'None'), (0, 'You approve each order'), (1, 'Approval queue, every action logged')),
+    ('Permissions', (-1, 'Full database access, no limits'), (0, 'Each user&rsquo;s SQL Account rights, nothing finer'), (1, 'Roles decide who can see, do and approve')),
+    ('Security', (-1, 'Database password on a laptop'), (-1, 'Your data goes through each user&rsquo;s own AI account'), (1, 'AWS cloud, monitored 24/7, every action logged')),
     ('What it covers', (0, 'Accounting'), (0, 'Accounting only'), (1, 'Accounting, warehouse and factory')),
     ('Runs on', (-1, 'A programmer&rsquo;s laptop'), (-1, '1 office PC that must stay on'), (1, 'The cloud: web, mobile, WhatsApp')),
-    ('What you pay', (-1, 'Programmer + AI subscription'), (-1, 'Licence + AI subscription + extra SQL Account user licences'), (1, '1 price. AI included.')),
+    ('What you pay', (-1, 'Programmer + Claude accounts'), (-1, 'Licence + 1 Claude account per user + extra SQL Account licences'), (1, '1 price. AI included.')),
 ]
 PLUG_IC = {1: '<path d="M4 12.5l5 5L20 6.5"/>', 0: '<path d="M6 12h12"/>', -1: '<path d="M6 6l12 12M18 6L6 18"/>'}
 def _plug_table():
@@ -4582,25 +4584,25 @@ def _plug_table():
     return o + '</div>'
 
 slide('13-plug-straight-in', 'Why not plug it straight in?', SEC[2], 'light', 'data-sparks="none"', MIN_CSS + '''
-.slide { padding-top: 76px; }
-.mt { font-size: 60px; }
-.pt { display:grid; grid-template-columns: 260px 1fr 1fr 1.12fr; margin-top: 26px; }
+.slide { padding-top: 60px; }
+.mt { font-size: 58px; }
+.pt { display:grid; grid-template-columns: 260px 1fr 1fr 1.12fr; margin-top: 22px; }
 .hc { padding: 0 20px 14px; display:flex; flex-direction:column; justify-content:flex-end; }
-.hc b { font-size: 32px; font-weight: 800; letter-spacing: -.02em; }
+.hc b { font-size: 30px; font-weight: 800; letter-spacing: -.02em; }
 .hc span { font-size: 20px; color: var(--ink-3); margin-top: 2px; line-height: 1.3; }
 .hc.sudu { background: var(--ink); border-radius: 22px 22px 0 0; padding-top: 18px; }
 .hc.sudu b { color: var(--neon); } .hc.sudu span { color: var(--on-dark-2); }
-.lb, .cl { padding: 13px 20px; border-top: 1px solid var(--line); display:flex; align-items:center; }
+.lb, .cl { padding: 9px 20px; border-top: 1px solid var(--line); display:flex; align-items:center; }
 .lb { font-family: var(--mono); font-size: 17px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
-.cl { gap: 12px; font-size: 24px; line-height: 1.28; color: var(--ink-2); }
-.cl i { flex:none; display:grid; place-items:center; width: 32px; height: 32px; border-radius: 50%; }
+.cl { gap: 12px; font-size: 24px; line-height: 1.26; color: var(--ink-2); }
+.cl i { flex:none; display:grid; place-items:center; width: 28px; height: 28px; border-radius: 50%; }
 .cl.v1 i { background: var(--mint); color: var(--green); }
 .cl.v0 i { background: #ECEFEC; color: var(--ink-3); }
 .cl.v-1 i { background: #FFE9DF; color: #B4451F; }
 .cl.sudu { background: var(--ink); color: var(--on-dark); border-top-color: rgba(242,251,247,.12); font-weight: 600; }
 .cl.sudu.v1 i { background: rgba(0,245,169,.16); color: var(--neon); }
 .pt > .cl.sudu:last-child { border-radius: 0 0 22px 22px; }
-.bt { margin-top: 26px; font-size: 32px; color: var(--ink-2); }
+.bt { margin-top: 20px; font-size: 30px; color: var(--ink-2); }
 .bt b { color: var(--ink); } .bt em { font-style: normal; color: var(--green); font-weight: 750; }
 ''' + QI_CSS, '<div class="qi"><span class="qm">?</span><small>FAQ 2</small><b>&ldquo;Can I just connect<em class="sp">Claude</em>to SQL Account?&rdquo;</b></div>\n' + '''
 <div class="mk u" style="--d:.05s">FAQ 2</div>
@@ -4608,7 +4610,7 @@ slide('13-plug-straight-in', 'Why not plug it straight in?', SEC[2], 'light', 'd
 ''' + _plug_table() + '''
 <p class="bt u" style="--d:1.8s"><b>Claude and ChatGPT are great brains.</b> With SuDu you get the brain, the ERP and the AI staff, <em>all in 1 price</em>.</p>
 ''' + QI_JS,
-"(The question fills the screen. Let it sit.) \"Every week someone asks me: can I just connect Claude or ChatGPT to my SQL Account?\" (Next: the comparison appears.) \"You can. There are 3 ways, so let's compare them honestly.\n\nWay 1: do it yourself. A programmer wires Claude straight into the database. It only works when you ask it. It writes straight into the tables and skips SQL Account's own checks, there is no approval and no log, and it lives on a programmer's laptop. You pay the programmer and the AI subscription.\n\nWay 2: an MCP. MCP stands for Model Context Protocol: a plug-in that lets Claude or ChatGPT talk to SQL Account. This is a proper product: it uses SQL Account's own login, and you approve orders. Apart from a daily briefing, it mostly works when someone asks it something. It covers accounting only, and it runs on 1 office PC that must stay switched on. And the costs add up: the licence, an AI subscription, and often extra SQL Account user licences, because every staff member needs their own SQL Account login.\n\nWay 3: SuDu AI. AI staff that work on their own every day: chasing payments, sending reports, taking orders. It keeps SQL Account's rules, everything waits in an approval queue and is logged. It covers accounting, warehouse and factory. It runs in the cloud, on web, mobile and WhatsApp. And it is 1 price, with the AI included.\n\nClaude and ChatGPT are great brains. With SuDu you get the brain, the ERP and the AI staff, all in 1 price.\"\n\nNote: keep it fair: do not name any MCP product. Claude is made by Anthropic, ChatGPT by OpenAI.\nNext: \"Let me put it in plain words.\"")
+"(The question fills the screen. Let it sit.) \"Every week someone asks me: can I just connect Claude or ChatGPT to my SQL Account?\" (Next: the comparison appears.) \"You can. There are 3 ways, so let's compare them honestly.\n\nWay 1: do it yourself. A programmer wires Claude straight into the database. It only works when you ask it. It writes straight into the tables and skips SQL Account's own checks, there is no approval and no log, and it lives on a programmer's laptop. You pay the programmer and the AI subscription.\n\nWay 2: an MCP. MCP stands for Model Context Protocol: a plug-in that lets Claude or ChatGPT talk to SQL Account. This is a proper product: it uses SQL Account's own login, and you approve orders. But permissions are only as fine as each user's SQL Account rights, and your data goes through each user's own AI account. Apart from a daily briefing, it mostly works when someone asks it something. It covers accounting only, and it runs on 1 office PC that must stay switched on. And the costs add up: the licence, a paid Claude account for every user, and often extra SQL Account user licences, because every staff member needs their own SQL Account login.\n\nWay 3: SuDu AI. AI staff that work on their own every day: chasing payments, sending reports, taking orders. It keeps SQL Account's rules, roles decide who can see, do and approve, everything waits in an approval queue and is logged, and it runs on AWS, monitored 24/7. It covers accounting, warehouse and factory. It runs in the cloud, on web, mobile and WhatsApp. And it is 1 price, with the AI included.\n\nClaude and ChatGPT are great brains. With SuDu you get the brain, the ERP and the AI staff, all in 1 price.\"\n\nNote: keep it fair: do not name any MCP product. Claude is made by Anthropic, ChatGPT by OpenAI.\nNext: \"Let me put it in plain words.\"")
 
 # ---------------- FAQ 2b: under the hood (connector vs SuDu) ----------------
 DEEP_ROWS = [  # icon, topic, connector, sudu, sudu tag
