@@ -4423,6 +4423,20 @@ body:not([data-s="0"]) .bt { visibility: hidden; }
 ''',
 "\"Now the factory. MES means Manufacturing Execution System: the app your factory team uses on the floor. If you manufacture, every job runs on 5 steps: plan, issue the materials, produce, QC, and finish.\n\nEach step has 1 thing that must match. Let me take you through each one.\"\n\n(Next) Plan: \"Mega Mart orders 2,000 bottles. Before you say yes, the MES checks the materials are in stock and books line 2 for Tuesday. For you: you know you can deliver before you promise.\"\n\n(Next) Issue: \"The BOM lists exactly what this job needs. The store picks and scans it out. Someone asks for 50 extra caps? That waits for approval. For you: waste and missing stock show up straight away.\"\n\n(Next) Produce: \"The job starts at 8:02. Output is logged on the phone, 1,200 of 2,000 so far, and the machine time is saved. For you: you see every job live, without walking the floor.\"\n\n(Next) QC: \"A sample is checked: weight, seal, label. 12 bottles have a loose cap, so they are scrapped and recorded. For you: problems are caught before they ship, and you know your real scrap rate.\"\n\n(Next) Finish: \"1,988 bottles go into stock as a new batch, and the MES works out the real cost: RM 0.82 a bottle. It all posts to SQL Account. For you: you know what every job really cost, so you price with confidence.\"\n\nThis slide has 5 extra Next presses, 1 per step.\nNext: \"Before the demo, the 2 questions I get asked the most.\"")
 
+# ---------------- section page: What's the next move (CTA) ----------------
+slide('24-section-cta', "Section: What's the next move", SEC[3], 'dark bare', 'data-sparks="none"', _sa['css'] + '''
+.big { font-size: 160px; white-space: nowrap; }
+.big em.sp { margin-left: .25em; } html[lang=zh-Hans] .big em.sp { margin-left: .12em; }
+.c .ml { font-size: 36px; margin-top: 40px; }
+''', '''
+<div class="c">
+  <div class="mk u" style="--d:.1s">Get started</div>
+  <h1 class="big u" style="--d:.25s">What&rsquo;s the<em class="sp">next move</em>?</h1>
+  <p class="ml u" style="--d:.5s">What you need underneath, how fast you go live, and what it costs.</p>
+</div>
+''',
+"\"So that is the demo. Now the real question: what is your next move? 3 things. What you need underneath the AI. How fast you can go live. And what it costs, including how HRDF can pay for the training.\"\n\nNext: \"First, AI is like a house.\"")
+
 slide('24-video-wms', 'Video: SuDu WMS', SEC[3], 'dark bare', 'data-sparks="none"', '''
 body { background: #000; }
 .slide { padding: 0 !important; }
@@ -4457,7 +4471,7 @@ html.static .mi img { opacity: 1; transform: none; animation: none; }
 ''', '''
 <div class="mi"><img src="../assets/img/meme-pool.webp" alt="Meme: the boss saves the AI Agent while the admins sink"></div>
 ''',
-"(This one is for a laugh. Let it land.)\n\n\"Be honest, admins in the room. The boss is busy playing with the new AI Agent. The admin preparing the report is drowning. And the admin keying in orders? Already at the bottom of the pool, since last year.\" (pause for the laugh)\n\n\"That is exactly why we built SuDu: so nobody in your company has to drown in reports and keying in again.\"\n\nNext: \"Enough talking. Let me show you.\"")
+"(This one is for a laugh. Let it land.)\n\n\"Be honest, admins in the room. The boss is busy playing with the new AI Agent. The admin preparing the report is drowning. And the admin keying in orders? Already at the bottom of the pool, since last year.\" (pause for the laugh)\n\n\"That is exactly why we built SuDu: so nobody in your company has to drown in reports and keying in again.\"\n\nNext: \"So how fast can you go live? 30 days.\"")
 
 slide('12-why-sudu', 'Why SuDu if I have SQL Account', SEC[0], 'light', 'data-sparks="9,0" style="--gx:80%;--gy:30%;--mx:80%;--my:30%"', '''
 .slide { padding-top: 84px; }
@@ -4720,7 +4734,7 @@ slide('13-faq-hack', 'Hackers and viruses', SEC[2], 'light', 'data-sparks="none"
     <div class="sf u" style="--d:1.6s"><i>''' + ic('<path d="M4 12.5l5 5L20 6.5"/>', 30, 2.6) + '''</i><p><b>Your SQL Account stays safe.</b> SuDu never writes straight into it, and your books stay on your own server.</p></div></div>
 </div>
 ''',
-"\"The next question always comes straight after: what about hackers and viruses? And what happens if you get hacked?\n\nHow we keep them out. 1: a firewall. SuDu sits in a private network on AWS, and nothing can reach the database from outside. 2: strong login. Every user signs in, and each role only sees its own data. 3: always updated: security patches are applied regularly. 4: nothing on your PCs. SuDu is a browser app, so a virus on one of your staff's PCs cannot spread into SuDu. 5: 24/7 monitoring: unusual activity sends an alert straight away.\n\nAnd if we ever get hacked, 4 steps. Detect: the alarms go off and our team is told at once. Isolate. Think of Docker like lunchboxes. Every part of SuDu sits in its own sealed box, so if one box goes bad, it can't spoil the others. We just throw that box away and put in a brand-new, clean one. Restore: we keep daily and weekly backups, so we can bring your data back from any point in the last 30 days. Tell you: we tell you exactly what happened and what we did.\n\nAnd most important: your SQL Account stays safe. SuDu never writes straight into it, and your books stay on your own server.\"\n\nTO CONFIRM with the product team before the seminar: firewall / private network setup, login security (2-step sign-in?), patch schedule, how long a restore takes, the incident response plan, and the PDPA breach-notification process.\nNext: \"So AI needs something underneath it.\"")
+"\"The next question always comes straight after: what about hackers and viruses? And what happens if you get hacked?\n\nHow we keep them out. 1: a firewall. SuDu sits in a private network on AWS, and nothing can reach the database from outside. 2: strong login. Every user signs in, and each role only sees its own data. 3: always updated: security patches are applied regularly. 4: nothing on your PCs. SuDu is a browser app, so a virus on one of your staff's PCs cannot spread into SuDu. 5: 24/7 monitoring: unusual activity sends an alert straight away.\n\nAnd if we ever get hacked, 4 steps. Detect: the alarms go off and our team is told at once. Isolate. Think of Docker like lunchboxes. Every part of SuDu sits in its own sealed box, so if one box goes bad, it can't spoil the others. We just throw that box away and put in a brand-new, clean one. Restore: we keep daily and weekly backups, so we can bring your data back from any point in the last 30 days. Tell you: we tell you exactly what happened and what we did.\n\nAnd most important: your SQL Account stays safe. SuDu never writes straight into it, and your books stay on your own server.\"\n\nTO CONFIRM with the product team before the seminar: firewall / private network setup, login security (2-step sign-in?), patch schedule, how long a restore takes, the incident response plan, and the PDPA breach-notification process.\nNext: \"Enough talking. Let me show you.\"")
 
 
 
@@ -5125,7 +5139,7 @@ def demo_uc(i):
             "Do: show it live on the real screen (" + ', '.join({'web': 'web or mobile app', 'wa': 'WhatsApp', 'rt': 'routine'}[c] for c in chans) + "), then come back to this slide."
             + ("\nPrep: historical prices to be prepared by Jordan Lee." if agent == 'Setting up' else '')
             + "\nNote: sample company and sample data; the screen on the slide is an illustration of the real one."
-            + (("\nNext: \"" + nxt[0] + ": " + plain(nxt[2]).lower() + ".\"") if nxt and nxt[0] == agent else ("\nNext: the " + nxt[0] + " intro slide.") if nxt else "\nNext: \"So that is the whole team at work. Now, your next step.\""))
+            + (("\nNext: \"" + nxt[0] + ": " + plain(nxt[2]).lower() + ".\"") if nxt and nxt[0] == agent else ("\nNext: the " + nxt[0] + " intro slide.") if nxt else "\nNext: \"So that is the whole team at work. So what is your next move?\""))
     slide('19-uc-%02d' % (i + 1), 'Demo: ' + agent + ' ' + nof, SEC[3], 'light', 'data-sparks="none" style="--gx:30%;--gy:70%;--mx:30%;--my:70%"', UC_CSS, '''
 <div class="grid2">
   <div class="lf">
@@ -5983,10 +5997,9 @@ def main():
         ('The problem', ['section-problem', 'tell-us', 'top-5-issues', 'guess-the-order', 'typed-three-times', 'problem-2', 'problem-3', 'problem-4', 'problem-5', 'count-your-number', 'ai-guru', 'new-way']),
         ('SuDu AI', ['section-wms-mes', 'warehouse-5', 'wms-intro', 'wms-supply', 'wms-stock', 'video-wms', 'factory-5']),
         ('Get started', ['courses']),   # upcoming courses, right after the WMS video
-        ('SuDu AI', ['faq', 'why-sudu', 'plug-straight-in', 'plug-deep', 'faq-data-safe', 'faq-hack', 'the-house', 'meme-pool']),
-        ('Get started', ['live-in-30-days', 'plans', 'plan-details', 'flexi-tokens', 'what-it-gives-back', 'cost-compare', 'hrdf']),   # before the live demo
+        ('SuDu AI', ['faq', 'why-sudu', 'plug-straight-in', 'plug-deep', 'faq-data-safe', 'faq-hack']),
         ('SuDu AI', ['section-demo', 'demo-note'] + [k for k in demo_k[:demo_k.index('you-stay-the-boss')] if k != 'demo-note']),   # demo note first, then the agents
-        ('Get started', ['next-step', 'dont-wait']),
+        ("What's the next move", ['section-cta', 'the-house', 'meme-pool', 'live-in-30-days', 'plans', 'plan-details', 'flexi-tokens', 'what-it-gives-back', 'cost-compare', 'hrdf', 'next-step', 'dont-wait']),   # CTA, after the demo
         ('Questions', ['questions']),
         ('Workshop', ['section-workshop']),
         ('SuDu AI', demo_k[demo_k.index('you-stay-the-boss'):]),   # 4 things AI never does
