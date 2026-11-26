@@ -6055,6 +6055,7 @@ def main():
     keys = [key(x) for x in S]
     demo = keys[keys.index('demo-day'):keys.index('you-stay-the-boss') + 1]   # demo intros + use cases, as defined
     demo_k = [k for k in demo if k not in DROP]
+    DEMO_LIST = ['section-demo', 'demo-note'] + [k for k in demo_k[:demo_k.index('you-stay-the-boss')] if k != 'demo-note']
     SECTIONS = [
         ('Company intro', ['cover', 'who-we-are']),
         ('Speaker intro', ['speaker', 'speaker-owen', 'today', 'takeaways', 'meme-img']),
@@ -6065,7 +6066,7 @@ def main():
         ('SuDu AI', ['section-wms-mes', 'warehouse-5', 'wms-intro', 'wms-supply', 'wms-stock', 'video-wms', 'factory-5']),
         ('Get started', ['courses']),   # upcoming courses, right after the WMS video
         ('SuDu AI', ['faq', 'why-sudu', 'plug-straight-in', 'buy-property', 'plug-deep', 'faq-data-safe', 'faq-hack']),
-        ('SuDu AI', ['section-demo', 'demo-note'] + [k for k in demo_k[:demo_k.index('you-stay-the-boss')] if k != 'demo-note']),   # demo note first, then the agents
+        ('SuDu AI', DEMO_LIST),   # demo note first, then the agents
         ("What's the next move", ['section-cta', 'meme-pool', 'the-house', 'live-in-30-days', 'plans', 'plan-details', 'flexi-tokens', 'what-it-gives-back', 'cost-compare', 'hrdf', 'next-step', 'dont-wait']),   # CTA, after the demo
         ('Questions', ['questions']),
         ('Workshop', ['section-workshop']),
@@ -6130,6 +6131,9 @@ def main():
     print('built %d slides' % len(S))
     import i18n            # Mandarin deck: slides-zh/ + index-zh.html, from i18n/zh.json
     i18n.build_zh(manifest, raw_shell)
+    import mosca           # Mosca management deck (English only): slides-mosca/ + index-mosca.html
+    steps = {re.sub(r'^\d+-', '', os.path.basename(it['file'])[:-5]): it['steps'] for it in manifest if 'steps' in it}
+    mosca.build_mosca(by, DEMO_LIST, steps, page, raw_shell)
 
 if __name__ == '__main__':
     main()

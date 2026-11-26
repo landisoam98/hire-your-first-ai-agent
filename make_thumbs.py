@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Render every slide, English and Mandarin (animations finished), to thumbs/ and thumbs-zh/ for the overview wall, then rebuild index.html.
+"""Render every slide (animations finished) to thumbs/, thumbs-zh/ and thumbs-mosca/ for the overview walls, then rebuild.
+Pass a deck name to render just that one: `python3 make_thumbs.py mosca`.
 
 Robust by design: old thumbnails are only replaced, never wiped first; each slide gets its own browser
 (so 1 heavy page, e.g. a video slide, cannot crash the rest); a failed slide is retried, then reported.
@@ -24,7 +25,11 @@ async def launch(p):
 
 async def main():
     jobs = []
-    for src, dst in (('slides', 'thumbs'), ('slides-zh', 'thumbs-zh')):
+    pairs = (('slides', 'thumbs'), ('slides-zh', 'thumbs-zh'), ('slides-mosca', 'thumbs-mosca'))
+    only = sys.argv[1:]   # e.g. `python3 make_thumbs.py mosca` renders just that deck
+    for src, dst in pairs:
+        if only and not any(o in src for o in only):
+            continue
         os.makedirs(os.path.join(HERE, dst), exist_ok=True)
         keep = {os.path.basename(f).replace('.html', '.jpg') for f in glob.glob(os.path.join(HERE, src, '*.html'))}
         for old in glob.glob(os.path.join(HERE, dst, '*.jpg')):   # drop only pictures of slides that no longer exist
