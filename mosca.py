@@ -18,7 +18,6 @@ ORDER = [
     ('What is an AI Agent?', ['section-ai', 'ai-types', 'how-much-it-read', 'why-agent', 'what-is-agent', 'brain-to-staff']),
     ('SuDu AI', ['imagine', 'video-figure', 'vision', 'the-map', 'five-stages', 'layers-3d']),
     ('The problem', ['section-problem', 'top-5-issues', 'guess-the-order', 'typed-three-times', 'problem-2', 'problem-3', 'problem-4', 'problem-5', 'count-your-number', 'ai-guru', 'new-way']),
-    ('SuDu AI', ['section-wms-mes', 'warehouse-5', 'wms-intro', 'wms-supply', 'wms-stock', 'video-wms', 'factory-5']),
     ('SuDu AI', ['faq', 'why-sudu', 'plug-straight-in', 'buy-property', 'plug-deep', 'faq-data-safe', 'faq-hack']),
     ('SuDu AI', 'DEMO'),   # section page, demo note, then the 6 AI Agents (same as the seminar)
     ('SuDu AI', ['meme-pool', 'the-house', 'you-stay-the-boss']),
