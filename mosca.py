@@ -329,7 +329,9 @@ def _demo_parts(k, html, css, notes):
         notes = _rep(notes, 'Next: "So that is the whole team at work. Now, be honest with me."',
                      'Next: "So that is the whole team at work. So what does it take? AI is like a house."', k)
     elif k == 'five-stages':
-        html = _rep(html, '<span class="chip">Mosca?</span>', '<span class="chip">Our company</span>', k)
+        html = _rep(html, '<span class="chip">Mosca?</span>', '<span class="chip">Our competitor</span>', k)
+        css = _rep(css, '.mk.you .chip { background: #F2FBF7; color: var(--ink); } .mk.you .stm { background: #F2FBF7; }',
+                   '.mk.you .chip { background: #FF4D4D; color: #fff; box-shadow: 0 0 30px rgba(255,77,77,.45); } .mk.you .stm { background: #FF4D4D; }', k)
         html = _rep(html, '<span class="chip">Your competitor</span>', '<span class="chip">Mosca</span>', k)
         # Mosca is the one moving ahead: its marker and the gap turn green, not warning orange
         css = _rep(css, '.mk.comp .chip { background: #FF8A5B; color: #1A0F0A; box-shadow: 0 0 40px rgba(255,138,91,.5); }',
@@ -339,7 +341,7 @@ def _demo_parts(k, html, css, notes):
         css = _rep(css, 'height: 16px; background: #FF8A5B; }', 'height: 16px; background: #00F5A9; }', k)
         css = css.replace('font-weight: 700; color: #FFB08F; }', 'font-weight: 700; color: #7DFFD0; }')
         notes = _rep(notes, '(Pause while the competitor marker climbs.) Here is the point. The future is not coming; it is here. Your competitor can already be at 4.0 while you are at 3.0, and in every revolution so far, the ones who moved first took the customers. The gap grows every year."',
-                     '(Pause while the Mosca marker climbs.) Here is the point. The future is not coming; it is here. If we change nothing, our company stays at 3.0. With AI agents, Mosca moves to 4.0, and in every revolution so far, the ones who moved first took the customers. The gap grows every year."', k)
+                     '(Pause while the Mosca marker climbs.) Here is the point. The future is not coming; it is here. Our competitor stays at 3.0. With AI agents, Mosca moves to 4.0, and in every revolution so far, the ones who moved first took the customers. The gap grows every year."', k)
     return html, css, notes
 
 
