@@ -283,6 +283,66 @@ def _swap(text, pairs, where):
     return text
 
 
+# ---------------- Mosca demo: no setting-up part, no Up Sales AI, no demo note, no meme ----------------
+DROP = {'demo-note', 'uc-01', 'intro-06', 'uc-14', 'meme-pool'}
+PARTS = ['Sales', 'Inventory', 'Purchase', 'Collection', 'Finance']
+_GONE = '(?:Setting up|Up Sales)'
+
+
+def _rep(text, a, b, what):
+    assert text.count(a) == 1, ('mosca: %s did not match once' % what, a)
+    return text.replace(a, b)
+
+
+def _demo_parts(k, html, css, notes):
+    """5 AI Agents in 5 parts: drop Setting up and Up Sales from the demo pages."""
+    if k == 'section-demo':
+        html = _rep(html, '<b>6</b> AI Agents &middot; <b>7</b> parts', '<b>5</b> AI Agents &middot; <b>5</b> parts', k)
+        html, c = re.subn(r'<div class="st u" style="--d:[^"]*"><i>\d</i><b>%s</b></div>' % _GONE, '', html)
+        assert c == 2, k
+        it = iter(range(1, 6))
+        html = re.sub(r'(<div class="st u" style="--d:[^"]*"><i>)\d(</i>)', lambda m: m.group(1) + str(next(it)) + m.group(2), html)
+        css = _rep(css, 'repeat(7, 220px)', 'repeat(5, 260px)', k)
+        notes = _rep(notes, '6 AI Agents, 7 parts: setting up, then sales, inventory, purchase, collection, up sales and finance.',
+                     '5 AI Agents, 5 parts: sales, inventory, purchase, collection and finance.', k)
+        notes = _rep(notes, 'Next: "Before we start, 1 quick note about today\'s demo account."', 'Next: "First, meet the 5 AI Agents."', k)
+    elif k == 'demo-day':
+        html, c = re.subn(r'<div class="tm r" style="--d:[^"]*"><div class="ph"><img class="av" src="../assets/av/team-uma.svg" alt=""></div>.*?</p></div>', '', html, flags=re.S)
+        assert c == 1, k
+        html = _rep(html, 'The 6 AI Agents we would hire', 'The 5 AI Agents we would hire', k)
+        css = _rep(css, 'repeat(6, 1fr)', 'repeat(5, 1fr)', k)
+        notes = _rep(notes, 'the 6 AI Agents', 'the 5 AI Agents', k)
+        notes = _rep(notes, ' Uma brings lost customers back.', '', k)
+        notes = _rep(notes, 'First we set them up once, then each one does real jobs on the screen.', 'Each one does real jobs on the screen.', k)
+        notes = _rep(notes, 'Next: "Before any agent works, we set it up once."', 'Next: the Sales AI intro slide.', k)
+    elif k.startswith('intro-'):
+        html, c = re.subn(r'<div class="[a-z]*"><i></i>%s</div>' % _GONE, '', html)
+        assert c == 2, k
+        m = re.search(r'Live demo &middot; Part (\d) of 7</div>\s*<h1[^>]*>([A-Za-z ]+?) AI', html)
+        assert m, k
+        p = PARTS.index(m.group(2)) + 1
+        html = _rep(html, 'Part %s of 7' % m.group(1), 'Part %d of 5' % p, k)
+        notes = _rep(notes, '"Part %s: ' % m.group(1), '"Part %d: ' % p, k)
+    elif k == 'uc-13':
+        notes = _rep(notes, 'Next: the Up Sales AI intro slide.', 'Next: the Finance AI intro slide.', k)
+    elif k == 'uc-16':
+        notes = _rep(notes, 'Next: "So that is the whole team at work. Now, be honest with me."',
+                     'Next: "So that is the whole team at work. So what does it take? AI is like a house."', k)
+    elif k == 'five-stages':
+        html = _rep(html, '<span class="chip">Mosca?</span>', '<span class="chip">Our company</span>', k)
+        html = _rep(html, '<span class="chip">Your competitor</span>', '<span class="chip">Mosca</span>', k)
+        # Mosca is the one moving ahead: its marker and the gap turn green, not warning orange
+        css = _rep(css, '.mk.comp .chip { background: #FF8A5B; color: #1A0F0A; box-shadow: 0 0 40px rgba(255,138,91,.5); }',
+                   '.mk.comp .chip { background: #00F5A9; color: #02221F; box-shadow: 0 0 40px rgba(0,245,169,.5); }', k)
+        css = _rep(css, '.mk.comp .stm { background: #FF8A5B;', '.mk.comp .stm { background: #00F5A9;', k)
+        css = _rep(css, 'border-top: 2.5px dashed #FF8A5B;', 'border-top: 2.5px dashed #00F5A9;', k)
+        css = _rep(css, 'height: 16px; background: #FF8A5B; }', 'height: 16px; background: #00F5A9; }', k)
+        css = css.replace('font-weight: 700; color: #FFB08F; }', 'font-weight: 700; color: #7DFFD0; }')
+        notes = _rep(notes, '(Pause while the competitor marker climbs.) Here is the point. The future is not coming; it is here. Your competitor can already be at 4.0 while you are at 3.0, and in every revolution so far, the ones who moved first took the customers. The gap grows every year."',
+                     '(Pause while the Mosca marker climbs.) Here is the point. The future is not coming; it is here. If we change nothing, our company stays at 3.0. With AI agents, Mosca moves to 4.0, and in every revolution so far, the ones who moved first took the customers. The gap grows every year."', k)
+    return html, css, notes
+
+
 def build_mosca(by, demo_keys, steps, page, raw_shell):
     """by: {slide key: slide dict} from build.py; demo_keys: the demo section keys in seminar order;
     steps: {slide key: extra Next presses}, as in the seminar deck."""
@@ -290,7 +350,7 @@ def build_mosca(by, demo_keys, steps, page, raw_shell):
     os.makedirs(out, exist_ok=True)
     for f in os.listdir(out):
         os.remove(os.path.join(out, f))
-    order = [(sec, demo_keys if ks == 'DEMO' else ks) for sec, ks in ORDER]
+    order = [(sec, [k for k in (demo_keys if ks == 'DEMO' else ks) if k not in DROP]) for sec, ks in ORDER]
     manifest, n = [], 0
     for sec, ks in order:
         for k in ks:
@@ -309,6 +369,7 @@ def build_mosca(by, demo_keys, steps, page, raw_shell):
                 notes = e['notes_set']
             for a_, b_ in DECK_NOTES:
                 notes = notes.replace(a_, b_)
+            s['html'], s['css'], notes = _demo_parts(k, s['html'], s['css'], notes)
             n += 1
             name = '%02d-%s' % (n, k)
             with open(os.path.join(out, name + '.html'), 'w') as fh:

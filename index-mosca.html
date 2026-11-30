@@ -102,7 +102,7 @@
   "file": "slides-mosca/12-five-stages.html",
   "label": "5 stages",
   "section": "SuDu AI",
-  "notes": "\"Think about the industrial revolutions: steam, then electricity, then computers. Each one changed who did the work, and the factories that moved first won. The same thing happens in how a company is run.\n\nBusiness 1.0, until about 1980: handwritten. Orders in a book, stock counted by hand. Slow, and nobody sees the whole picture.\n\nBusiness 2.0, the 1980s and 1990s: spreadsheets. Excel files passed around by email. Faster, but many versions and typing mistakes.\n\nBusiness 3.0, from the 1990s until now: software. SQL Account, and a separate system for each team. Much better, but the systems do not talk, and people still key everything in. This is where most companies are today.\n\nBusiness 4.0 is already here. ChatGPT arrived at the end of 2022 and could only talk. Since 2025, AI agents do the work: they read the WhatsApp order, create the documents, chase the payment, inside an AI-native ERP, and people approve. That is what SuDu does today, and what you will see in the demo.\n\nAnd business 5.0 is next: physical AI. Humanoid robots and self-driving trucks do the physical work, run by the same system. AI-native ERP plus robots: the autonomous enterprise.\n\n(Pause while the competitor marker climbs.) Here is the point. The future is not coming; it is here. Your competitor can already be at 4.0 while you are at 3.0, and in every revolution so far, the ones who moved first took the customers. The gap grows every year.\"\n\nPoint at the two bars on each card: manual work and cost fall with every era, and fall the most at 4.0 and 5.0.\nNote: the years are rounded eras, not exact dates; the manual-work and cost bars are an illustration, not measured figures. Physical AI timing (late 2020s) is an outlook, and it is not on sale today.\nNext: \"Now let's look at how SuDu is built, from the side.\"",
+  "notes": "\"Think about the industrial revolutions: steam, then electricity, then computers. Each one changed who did the work, and the factories that moved first won. The same thing happens in how a company is run.\n\nBusiness 1.0, until about 1980: handwritten. Orders in a book, stock counted by hand. Slow, and nobody sees the whole picture.\n\nBusiness 2.0, the 1980s and 1990s: spreadsheets. Excel files passed around by email. Faster, but many versions and typing mistakes.\n\nBusiness 3.0, from the 1990s until now: software. SQL Account, and a separate system for each team. Much better, but the systems do not talk, and people still key everything in. This is where most companies are today.\n\nBusiness 4.0 is already here. ChatGPT arrived at the end of 2022 and could only talk. Since 2025, AI agents do the work: they read the WhatsApp order, create the documents, chase the payment, inside an AI-native ERP, and people approve. That is what SuDu does today, and what you will see in the demo.\n\nAnd business 5.0 is next: physical AI. Humanoid robots and self-driving trucks do the physical work, run by the same system. AI-native ERP plus robots: the autonomous enterprise.\n\n(Pause while the Mosca marker climbs.) Here is the point. The future is not coming; it is here. If we change nothing, our company stays at 3.0. With AI agents, Mosca moves to 4.0, and in every revolution so far, the ones who moved first took the customers. The gap grows every year.\"\n\nPoint at the two bars on each card: manual work and cost fall with every era, and fall the most at 4.0 and 5.0.\nNote: the years are rounded eras, not exact dates; the manual-work and cost bars are an illustration, not measured figures. Physical AI timing (late 2020s) is an outlook, and it is not on sale today.\nNext: \"Now let's look at how SuDu is built, from the side.\"",
   "thumb": "thumbs-mosca/12-five-stages.jpg"
  },
  {
@@ -248,205 +248,170 @@
   "file": "slides-mosca/32-section-demo.html",
   "label": "Section: Live demo",
   "section": "SuDu AI",
-  "notes": "\"Enough talking. Let me show you. This is a live demo with sample data in Mosca’s world. 6 AI Agents, 7 parts: setting up, then sales, inventory, purchase, collection, up sales and finance. Watch what each agent does, and where it stops and asks a person.\"\n\nNext: \"Before we start, 1 quick note about today's demo account.\"",
+  "notes": "\"Enough talking. Let me show you. This is a live demo with sample data in Mosca’s world. 5 AI Agents, 5 parts: sales, inventory, purchase, collection and finance. Watch what each agent does, and where it stops and asks a person.\"\n\nNext: \"First, meet the 5 AI Agents.\"",
   "thumb": "thumbs-mosca/32-section-demo.jpg"
  },
  {
-  "file": "slides-mosca/33-demo-note.html",
-  "label": "Demo account note",
-  "section": "SuDu AI",
-  "notes": "\"Before we start the demo, 1 quick note. What you are about to see runs on a demo account. In a demo account, we cannot sync the full data from SQL Account, for example the opening ledger, the balances each customer already owes. Collection AI needs exactly that data to know who is overdue. So today, Sales, Inventory, Purchase, Up Sales and Finance AI run live, and for Collection AI I will walk you through the slides instead. On your own account, with your full data synced, Collection AI runs live like the others.\n\n2 more things to know about a demo session. First, we only sync the basic master data, not the full history, so some advanced functions may not work today: besides Collection AI, that includes finding customers with no order in 30 days, P&L comparisons with last month, each customer's last price, and slow movers and reorder suggestions. Second, some master data may fail to sync because the data is not clean, so a few steps may fail. If that happens on screen, that is the reason, and it is exactly what we fix during a real setup.\"\n\nNext: \"First, meet the 6 AI Agents.\"",
-  "thumb": "thumbs-mosca/33-demo-note.jpg"
- },
- {
-  "file": "slides-mosca/34-demo-day.html",
+  "file": "slides-mosca/33-demo-day.html",
   "label": "Live demo",
   "section": "SuDu AI",
-  "notes": "\"Let me introduce the 6 AI Agents in today's demo. They work for sample data in Mosca’s world: machines, spare parts and PP strap. Sasha takes the orders. Ivan watches the stock. Puteri does the buying. Cody chases the money. Uma brings lost customers back. Felix keeps the numbers. First we set them up once, then each one does real jobs on the screen.\"\n\nEach next slide is 1 use case. Show it live, then come back to the slide.\nNext: \"Before any agent works, we set it up once.\"",
-  "thumb": "thumbs-mosca/34-demo-day.jpg"
+  "notes": "\"Let me introduce the 5 AI Agents in today's demo. They work for sample data in Mosca’s world: machines, spare parts and PP strap. Sasha takes the orders. Ivan watches the stock. Puteri does the buying. Cody chases the money. Felix keeps the numbers. Each one does real jobs on the screen.\"\n\nEach next slide is 1 use case. Show it live, then come back to the slide.\nNext: the Sales AI intro slide.",
+  "thumb": "thumbs-mosca/33-demo-day.jpg"
  },
  {
-  "file": "slides-mosca/35-uc-01.html",
-  "label": "Demo: Setting up ",
-  "section": "SuDu AI",
-  "notes": "\"Setting up: set it up once. Link WhatsApp. Set up contacts. Auto-save to SQL Account. Check the stock balance. Set approvals: credit limit, minimum price. Load past prices. Done once. Every agent uses these settings.\"\n\nNote: sample data; the customer and supplier names are made up. The screen is an illustration of SuDu AI.\nNext: the Sales AI intro slide.",
-  "thumb": "thumbs-mosca/35-uc-01.jpg"
- },
- {
-  "file": "slides-mosca/36-intro-02.html",
+  "file": "slides-mosca/34-intro-02.html",
   "label": "Demo: Sales AI",
   "section": "SuDu AI",
-  "notes": "\"Part 2: Sales AI. Meet Sasha. Takes orders from WhatsApp, PDF and chat. Sasha will show you 3 jobs.\"\n\nNext: \"Sales AI, use case 1: create a sales order.\"",
-  "thumb": "thumbs-mosca/36-intro-02.jpg"
+  "notes": "\"Part 1: Sales AI. Meet Sasha. Takes orders from WhatsApp, PDF and chat. Sasha will show you 3 jobs.\"\n\nNext: \"Sales AI, use case 1: create a sales order.\"",
+  "thumb": "thumbs-mosca/34-intro-02.jpg"
  },
  {
-  "file": "slides-mosca/37-uc-02.html",
+  "file": "slides-mosca/35-uc-02.html",
   "label": "Demo: Sales AI 1 of 3",
   "section": "SuDu AI",
   "notes": "\"Sales AI, use case 1 of 3: create a sales order. Type the order in plain words. Or upload the customer's PDF or photo. Check the draft, then approve. Prices come from the customer's history.\"\n\nNote: sample data; the customer and supplier names are made up. The screen is an illustration of SuDu AI.\nNext: \"Sales AI: send the so or invoice to the customer.\"",
-  "thumb": "thumbs-mosca/37-uc-02.jpg"
+  "thumb": "thumbs-mosca/35-uc-02.jpg"
  },
  {
-  "file": "slides-mosca/38-uc-03.html",
+  "file": "slides-mosca/36-uc-03.html",
   "label": "Demo: Sales AI 2 of 3",
   "section": "SuDu AI",
   "notes": "\"Sales AI, use case 2 of 3: send the so or invoice to the customer. Add the customer's WhatsApp number in Contacts. Ask: \"Send SI-2001 to Pasir Gudang Carton\". The PDF lands in their WhatsApp. No download, no forwarding.\"\n\nNote: sample data; the customer and supplier names are made up. The screen is an illustration of SuDu AI.\nNext: \"Sales AI: turn the sales order into an invoice.\"",
-  "thumb": "thumbs-mosca/38-uc-03.jpg"
+  "thumb": "thumbs-mosca/36-uc-03.jpg"
  },
  {
-  "file": "slides-mosca/39-uc-04.html",
+  "file": "slides-mosca/37-uc-04.html",
   "label": "Demo: Sales AI 3 of 3",
   "section": "SuDu AI",
   "notes": "\"Sales AI, use case 3 of 3: turn the sales order into an invoice. Ask in plain words. It copies every line from the SO. Saved into SQL Account. No retyping between SO and invoice.\"\n\nNote: sample data; the customer and supplier names are made up. The screen is an illustration of SuDu AI.\nNext: the Inventory AI intro slide.",
-  "thumb": "thumbs-mosca/39-uc-04.jpg"
+  "thumb": "thumbs-mosca/37-uc-04.jpg"
  },
  {
-  "file": "slides-mosca/40-intro-03.html",
+  "file": "slides-mosca/38-intro-03.html",
   "label": "Demo: Inventory AI",
   "section": "SuDu AI",
-  "notes": "\"Part 3: Inventory AI. Meet Ivan. Checks stock, sends stock reports. Ivan will show you 3 jobs.\"\n\nNext: \"Inventory AI, use case 1: check stock balance.\"",
-  "thumb": "thumbs-mosca/40-intro-03.jpg"
+  "notes": "\"Part 2: Inventory AI. Meet Ivan. Checks stock, sends stock reports. Ivan will show you 3 jobs.\"\n\nNext: \"Inventory AI, use case 1: check stock balance.\"",
+  "thumb": "thumbs-mosca/38-intro-03.jpg"
  },
  {
-  "file": "slides-mosca/41-uc-05.html",
+  "file": "slides-mosca/39-uc-05.html",
   "label": "Demo: Inventory AI 1 of 3",
   "section": "SuDu AI",
   "notes": "\"Inventory AI, use case 1 of 3: check the stock balance. Ask in plain words. It reads SuDu WMS, live. The answer comes back in seconds, with the minimum level next to it.\"\n\nNote: sample data; the screen is an illustration of SuDu AI.\nNext: \"Inventory AI: create a stock report.\"",
-  "thumb": "thumbs-mosca/41-uc-05.jpg"
+  "thumb": "thumbs-mosca/39-uc-05.jpg"
  },
  {
-  "file": "slides-mosca/42-uc-06.html",
+  "file": "slides-mosca/40-uc-06.html",
   "label": "Demo: Inventory AI 2 of 3",
   "section": "SuDu AI",
   "notes": "\"Inventory AI, use case 2 of 3: create a stock report. Ask for a PDF report and send it on WhatsApp. Or ask for a live dashboard. Change it by asking again. A PDF to share, or a dashboard that keeps updating.\"\n\nNote: sample data; the customer and supplier names are made up. The screen is an illustration of SuDu AI.\nNext: \"Inventory AI: send a report on a schedule.\"",
-  "thumb": "thumbs-mosca/42-uc-06.jpg"
+  "thumb": "thumbs-mosca/40-uc-06.jpg"
  },
  {
-  "file": "slides-mosca/43-uc-07.html",
+  "file": "slides-mosca/41-uc-07.html",
   "label": "Demo: Inventory AI 3 of 3",
   "section": "SuDu AI",
   "notes": "\"Inventory AI, use case 3 of 3: send a report on a schedule. Ask once, in plain words. It becomes a routine. The report arrives every week. Ask once. It runs every week.\"\n\nNote: sample data; the customer and supplier names are made up. The screen is an illustration of SuDu AI.\nNext: the Purchase AI intro slide.",
-  "thumb": "thumbs-mosca/43-uc-07.jpg"
+  "thumb": "thumbs-mosca/41-uc-07.jpg"
  },
  {
-  "file": "slides-mosca/44-intro-04.html",
+  "file": "slides-mosca/42-intro-04.html",
   "label": "Demo: Purchase AI",
   "section": "SuDu AI",
-  "notes": "\"Part 4: Purchase AI. Meet Puteri. Makes POs, records supplier invoices. Puteri will show you 3 jobs.\"\n\nNext: \"Purchase AI, use case 1: create a purchase order.\"",
-  "thumb": "thumbs-mosca/44-intro-04.jpg"
+  "notes": "\"Part 3: Purchase AI. Meet Puteri. Makes POs, records supplier invoices. Puteri will show you 3 jobs.\"\n\nNext: \"Purchase AI, use case 1: create a purchase order.\"",
+  "thumb": "thumbs-mosca/42-intro-04.jpg"
  },
  {
-  "file": "slides-mosca/45-uc-08.html",
+  "file": "slides-mosca/43-uc-08.html",
   "label": "Demo: Purchase AI 1 of 3",
   "section": "SuDu AI",
   "notes": "\"Purchase AI, use case 1 of 3: create a purchase order. Type it in plain words. Or upload a photo of a handwritten list. Approve and send. Even messy handwriting becomes a clean PO.\"\n\nNote: sample data; the customer and supplier names are made up. The screen is an illustration of SuDu AI.\nNext: \"Purchase AI: supplier invoice to purchase invoice.\"",
-  "thumb": "thumbs-mosca/45-uc-08.jpg"
+  "thumb": "thumbs-mosca/43-uc-08.jpg"
  },
  {
-  "file": "slides-mosca/46-uc-09.html",
+  "file": "slides-mosca/44-uc-09.html",
   "label": "Demo: Purchase AI 2 of 3",
   "section": "SuDu AI",
   "notes": "\"Purchase AI, use case 2 of 3: supplier invoice to purchase invoice. Upload the supplier's invoice. It matches the PO and goods received. Saved as a purchase invoice. Wrong qty or price is caught first.\"\n\nNote: sample data; the customer and supplier names are made up. The screen is an illustration of SuDu AI.\nNext: \"Purchase AI: chase late deliveries.\"",
-  "thumb": "thumbs-mosca/46-uc-09.jpg"
+  "thumb": "thumbs-mosca/44-uc-09.jpg"
  },
  {
-  "file": "slides-mosca/47-uc-10.html",
+  "file": "slides-mosca/45-uc-10.html",
   "label": "Demo: Purchase AI 3 of 3",
   "section": "SuDu AI",
   "notes": "\"Purchase AI, use case 3 of 3: chase late deliveries. Set a task: chase POs not yet received. It messages the supplier on WhatsApp. The reply goes back to the buyer. No more calling suppliers one by one.\"\n\nNote: sample data; the customer and supplier names are made up. The screen is an illustration of SuDu AI.\nNext: the Collection AI intro slide.",
-  "thumb": "thumbs-mosca/47-uc-10.jpg"
+  "thumb": "thumbs-mosca/45-uc-10.jpg"
  },
  {
-  "file": "slides-mosca/48-intro-05.html",
+  "file": "slides-mosca/46-intro-05.html",
   "label": "Demo: Collection AI",
   "section": "SuDu AI",
-  "notes": "\"Part 5: Collection AI. Meet Cody. Chases overdue payments, reads bank slips. Cody will show you 3 jobs.\"\n\nNext: \"Collection AI, use case 1: check overdue customers.\"",
-  "thumb": "thumbs-mosca/48-intro-05.jpg"
+  "notes": "\"Part 4: Collection AI. Meet Cody. Chases overdue payments, reads bank slips. Cody will show you 3 jobs.\"\n\nNext: \"Collection AI, use case 1: check overdue customers.\"",
+  "thumb": "thumbs-mosca/46-intro-05.jpg"
  },
  {
-  "file": "slides-mosca/49-uc-11.html",
+  "file": "slides-mosca/47-uc-11.html",
   "label": "Demo: Collection AI 1 of 3",
   "section": "SuDu AI",
   "notes": "\"Collection AI, use case 1 of 3: check overdue customers. Create a routine to check overdue customers. It opens a task with the list. Send each statement on WhatsApp. Every weekday, nobody has to remember.\"\n\nNote: sample data; the customer and supplier names are made up. The screen is an illustration of SuDu AI.\nNext: \"Collection AI: customer asks for more time.\"",
-  "thumb": "thumbs-mosca/49-uc-11.jpg"
+  "thumb": "thumbs-mosca/47-uc-11.jpg"
  },
  {
-  "file": "slides-mosca/50-uc-12.html",
+  "file": "slides-mosca/48-uc-12.html",
   "label": "Demo: Collection AI 2 of 3",
   "section": "SuDu AI",
   "notes": "\"Collection AI, use case 2 of 3: customer asks for more time. The customer replies on WhatsApp. The reply shows up in the task. You approve the next step. You decide. It follows up on the day.\"\n\nDo: show it live on the real screen (WhatsApp, web or mobile app), then come back to this slide.\nNote: sample data; the customer and supplier names are made up. The screen is an illustration of SuDu AI.\nNext: \"Collection AI: customer sends a payment receipt.\"",
-  "thumb": "thumbs-mosca/50-uc-12.jpg"
+  "thumb": "thumbs-mosca/48-uc-12.jpg"
  },
  {
-  "file": "slides-mosca/51-uc-13.html",
+  "file": "slides-mosca/49-uc-13.html",
   "label": "Demo: Collection AI 3 of 3",
   "section": "SuDu AI",
-  "notes": "\"Collection AI, use case 3 of 3: customer sends a payment receipt. The customer sends the payment receipt on WhatsApp. It reads the amount and matches invoices. A customer payment is created. No payment receipts lost in the chat.\"\n\nDo: show it live on the real screen (WhatsApp), then come back to this slide.\nNote: sample data; the customer and supplier names are made up. The screen is an illustration of SuDu AI.\nNext: the Up Sales AI intro slide.",
-  "thumb": "thumbs-mosca/51-uc-13.jpg"
+  "notes": "\"Collection AI, use case 3 of 3: customer sends a payment receipt. The customer sends the payment receipt on WhatsApp. It reads the amount and matches invoices. A customer payment is created. No payment receipts lost in the chat.\"\n\nDo: show it live on the real screen (WhatsApp), then come back to this slide.\nNote: sample data; the customer and supplier names are made up. The screen is an illustration of SuDu AI.\nNext: the Finance AI intro slide.",
+  "thumb": "thumbs-mosca/49-uc-13.jpg"
  },
  {
-  "file": "slides-mosca/52-intro-06.html",
-  "label": "Demo: Up Sales AI",
-  "section": "SuDu AI",
-  "notes": "\"Part 6: Up Sales AI. Meet Uma. Wins back lost customers. Uma will show you 1 job.\"\n\nNext: \"Up Sales AI, use case 1: win back lost customers.\"",
-  "thumb": "thumbs-mosca/52-intro-06.jpg"
- },
- {
-  "file": "slides-mosca/53-uc-14.html",
-  "label": "Demo: Up Sales AI 1 of 1",
-  "section": "SuDu AI",
-  "notes": "\"Up Sales AI, use case 1 of 1: win back lost customers. Find customers with no order in 30 days. Send them a promotion on WhatsApp. Attach a promo PDF. Customers come back before they forget you.\"\n\nNote: sample data; the customer and supplier names are made up. The screen is an illustration of SuDu AI.\nNext: the Finance AI intro slide.",
-  "thumb": "thumbs-mosca/53-uc-14.jpg"
- },
- {
-  "file": "slides-mosca/54-intro-07.html",
+  "file": "slides-mosca/50-intro-07.html",
   "label": "Demo: Finance AI",
   "section": "SuDu AI",
-  "notes": "\"Part 7: Finance AI. Meet Felix. Explains the numbers, builds dashboards. Felix will show you 2 jobs.\"\n\nNext: \"Finance AI, use case 1: ask for financial numbers.\"",
-  "thumb": "thumbs-mosca/54-intro-07.jpg"
+  "notes": "\"Part 5: Finance AI. Meet Felix. Explains the numbers, builds dashboards. Felix will show you 2 jobs.\"\n\nNext: \"Finance AI, use case 1: ask for financial numbers.\"",
+  "thumb": "thumbs-mosca/50-intro-07.jpg"
  },
  {
-  "file": "slides-mosca/55-uc-15.html",
+  "file": "slides-mosca/51-uc-15.html",
   "label": "Demo: Finance AI 1 of 2",
   "section": "SuDu AI",
   "notes": "\"Finance AI, use case 1 of 2: ask for financial numbers. Ask in plain words. Profit and loss, sales, who owes you. Answers straight from SQL Account. An afternoon in Excel becomes 1 question.\"\n\nNote: sample data; the customer and supplier names are made up. The screen is an illustration of SuDu AI.\nNext: \"Finance AI: create a financial dashboard.\"",
-  "thumb": "thumbs-mosca/55-uc-15.jpg"
+  "thumb": "thumbs-mosca/51-uc-15.jpg"
  },
  {
-  "file": "slides-mosca/56-uc-16.html",
+  "file": "slides-mosca/52-uc-16.html",
   "label": "Demo: Finance AI 2 of 2",
   "section": "SuDu AI",
-  "notes": "\"Finance AI, use case 2 of 2: create a financial dashboard. Ask for a PDF and send it on WhatsApp. Or ask for a live dashboard. Share it with your partners. Your numbers, any time.\"\n\nNote: sample data; the customer and supplier names are made up. The screen is an illustration of SuDu AI.\nNext: \"So that is the whole team at work. Now, be honest with me.\"",
-  "thumb": "thumbs-mosca/56-uc-16.jpg"
+  "notes": "\"Finance AI, use case 2 of 2: create a financial dashboard. Ask for a PDF and send it on WhatsApp. Or ask for a live dashboard. Share it with your partners. Your numbers, any time.\"\n\nNote: sample data; the customer and supplier names are made up. The screen is an illustration of SuDu AI.\nNext: \"So that is the whole team at work. So what does it take? AI is like a house.\"",
+  "thumb": "thumbs-mosca/52-uc-16.jpg"
  },
  {
-  "file": "slides-mosca/57-meme-pool.html",
-  "label": "Meme: who gets saved",
-  "section": "SuDu AI",
-  "notes": "(This one is for a laugh. Let it land.)\n\n\"Be honest. The boss is busy playing with the new AI Agent. The admin preparing the report is drowning. And the admin keying in orders? Already at the bottom of the pool.\" (pause for the laugh)\n\n\"That is exactly what I don’t want for our team. The AI Agents take the typing and the chasing, so our people work on customers and on the floor.\"\n\nNext: \"So what does it take? AI is like a house.\"",
-  "thumb": "thumbs-mosca/57-meme-pool.jpg"
- },
- {
-  "file": "slides-mosca/58-the-house.html",
+  "file": "slides-mosca/53-the-house.html",
   "label": "What AI needs underneath",
   "section": "SuDu AI",
   "notes": "(The title fills the screen. Let it sit, then Next: the house builds itself.) \"AI is like a house. Most people only look at the roof. The good news: at Mosca, most of the house is already built. The AI is the exciting part. But a roof needs a house under it, and AI on messy data only makes mistakes faster. So build from the foundation up. For each level, 1 risk and 1 question to check yourself.\n\n1, the foundation: clean data. 1 code per item, fixed units, and stock that matches the shelf because every carton is scanned and every job recorded. Without it, the AI quotes the wrong price and promises stock you do not have. Check: when you count, does the system match the shelf?\n\n2, the door: a safe connection. The AI goes through a controlled door that keeps your accounting rules, never straight into the database. Without it, 1 wrong command can freeze the server or break your accounts. Check: does any tool write straight into your SQL database?\n\n3, the walls: permissions and approvals. Who may see what, do what, and say yes, with every action logged. Without them, the AI can change anything, and nobody knows who did what. Check: is it written down who approves discounts, credit and purchases?\n\n4, the roof: the AI Agents doing the daily work. Without them, people keep typing and chasing by hand. Check: which job eats the most hours each week?\n\nFor the next part, I will show you the whole house, working.\"\n\nThe house builds itself from the ground up; the numbered dots match the 4 levels. This is thread 2; it returns later in the deck.\nNext: \"And 4 things the AI never does without you.\"",
   "steps": 1,
-  "thumb": "thumbs-mosca/58-the-house.jpg"
+  "thumb": "thumbs-mosca/53-the-house.jpg"
  },
  {
-  "file": "slides-mosca/59-you-stay-the-boss.html",
+  "file": "slides-mosca/54-you-stay-the-boss.html",
   "label": "4 things AI never does",
   "section": "SuDu AI",
   "notes": "\"You just saw what it can do. So let me tell you the 4 things AI never does. It does not save anything you have not approved. It never changes your financial figures. It only reads the WhatsApp groups you allow. And every single thing it did is recorded, so you can check it any time. You are still the boss. Now, how would this work at Mosca?\"\n\nNext: \"What would you like to ask?\"",
-  "thumb": "thumbs-mosca/59-you-stay-the-boss.jpg"
+  "thumb": "thumbs-mosca/54-you-stay-the-boss.jpg"
  },
  {
-  "file": "slides-mosca/60-questions.html",
+  "file": "slides-mosca/55-questions.html",
   "label": "Questions",
   "section": "Questions",
   "notes": "Take questions. Then propose the next step: a pilot with 1 or 2 agents, for example Sales AI and Purchase AI, on our own data.\nIf the room is quiet: \"Let me ask the one everybody is thinking: do I have to stop using SQL Account?\"\n\nPrepared answers:\n· Stop using SQL Account? No. It stays; SuDu works around it and sends records back.\n· AutoCount? Yes, it connects to AutoCount as well.\n· Replace my staff? It takes over the typing and chasing. Staff check, approve and deal with customers.\n· Mistakes? Important steps wait for approval, everything is recorded, every new job starts draft-only.\n· Data safe / used for training? [Confirm with product team.]\n· Messy data? Yes, start anyway: the readiness check, and we clean item codes during setup.\n· Languages? [Confirm: BM, English, Chinese, mixed.]\n· Grants? [Confirm HRD Corp and digitalisation grant position.]",
-  "thumb": "thumbs-mosca/60-questions.jpg"
+  "thumb": "thumbs-mosca/55-questions.jpg"
  }
 ];
   window.DECK_WIDTH = 1920;
