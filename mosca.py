@@ -15,7 +15,6 @@ OUT = 'slides-mosca'
 
 ORDER = [
     ('Company intro', ['cover']),
-    ('What is an AI Agent?', ['section-ai', 'ai-types', 'how-much-it-read', 'why-agent', 'what-is-agent', 'brain-to-staff']),
     ('SuDu AI', ['imagine', 'video-figure', 'vision', 'the-map', 'five-stages', 'layers-3d']),
     ('The problem', ['section-problem', 'top-5-issues', 'guess-the-order', 'typed-three-times', 'problem-2', 'problem-3', 'problem-4', 'problem-5', 'count-your-number', 'ai-guru', 'new-way']),
     ('SuDu AI', ['faq', 'why-sudu', 'plug-straight-in', 'buy-property', 'plug-deep', 'faq-data-safe', 'faq-hack']),
@@ -328,6 +327,8 @@ def _demo_parts(k, html, css, notes):
         p = PARTS.index(m.group(2)) + 1
         html = _rep(html, 'Part %s of 7' % m.group(1), 'Part %d of 5' % p, k)
         notes = _rep(notes, '"Part %s: ' % m.group(1), '"Part %d: ' % p, k)
+    elif k == 'cover':   # the 'What is an AI Agent?' part is left out of this deck
+        notes = _rep(notes, 'First, a quick look at what AI really is."', 'First, picture where this is going."', k)
     elif k == 'uc-13':
         notes = _rep(notes, 'Next: the Up Sales AI intro slide.', 'Next: the Finance AI intro slide.', k)
     elif k == 'uc-16':
