@@ -88,8 +88,8 @@
   "zh": "“第 1 步：任何 AI Agent 开工之前，我们先设置一次：WhatsApp、联系人、过账、库存、批准和价格。每个 AI Agent 都需要基本设置。”\n\n下一页：“设置，一步一步来。”"
  },
  "intro-02": {
-  "en": "\"Part 2: Sales AI. Meet Sasha. Takes orders from WhatsApp, PDF and chat. Sasha will show you 3 jobs.\"\n\nNext: \"Sales AI, use case 1: create a sales order.\"",
-  "zh": "“第 2 部分：Sales AI。认识一下 Sasha。它接 WhatsApp、PDF 和聊天里的订单。Sasha 会给你看 3 件工作。”\n\n下一页：“Sales AI，用例 1：开 Sales Order。”"
+  "en": "\"Part 2: Sales AI. Meet Sasha. Takes orders from WhatsApp, email, PDF and chat. Sasha will show you 5 jobs.\"\n\nNext: \"Sales AI, use case 1: create a sales order.\"",
+  "zh": "“第 2 部分：Sales AI。认识一下 Sasha。它接 WhatsApp、Email、PDF 和聊天里的订单。Sasha 会给你看 5 件工作。”\n\n下一页：“Sales AI，用例 1：开 Sales Order。”"
  },
  "intro-03": {
   "en": "\"Part 3: Inventory AI. Meet Ivan. Checks stock, sends stock reports. Ivan will show you 3 jobs.\"\n\nNext: \"Inventory AI, use case 1: check stock balance.\"",
@@ -252,16 +252,16 @@
   "zh": "“设置：设置一次就好。连接 WhatsApp。设置联系人。自动存进 SQL Account。核对库存余额。设置批准：信用额度、最低价。导入以前的价格。设置一次，每个 AI Agent 都用这些设置。”\n\n操作：在真实画面上现场演示（网页或手机 app），然后回到这一页。\n准备：以前的价格由 Jordan Lee 准备。\n备注：示范公司和示范数据；幻灯片上的画面是真实画面的示意。\n下一页：Sales AI 的介绍页。"
  },
  "uc-02": {
-  "en": "\"Sales AI, use case 1 of 3: create a sales order. Type the order in plain words. Or upload the customer's PDF or photo. Check the draft, then approve. Prices come from the customer's history.\"\n\nDo: show it live on the real screen (web or mobile app), then come back to this slide.\nNote: sample company and sample data; the screen on the slide is an illustration of the real one.\nNext: \"Sales AI: send the so or invoice to the customer.\"",
-  "zh": "“Sales AI，用例 1/3：开 Sales Order。用平常的话打订单。或者上传顾客的 PDF 或照片。检查草稿，然后批准。价格取自顾客的历史记录。”\n\n操作：在真实画面上现场演示（网页或手机 app），然后回到这一页。\n备注：示范公司和示范数据；幻灯片上的画面是真实画面的示意。\n下一页：“Sales AI：把 SO 或 Invoice 发给顾客。”"
+  "en": "\"Sales AI, use case 1 of 5: create a sales order. Type the order in plain words. Or upload the customer's PDF or photo. Check the draft, then approve. Prices come from the customer's history.\"\n\nDo: show it live on the real screen (web or mobile app), then come back to this slide.\nNote: sample company and sample data; the screen on the slide is an illustration of the real one.\nNext: \"Sales AI: create a sales order from WhatsApp.\"",
+  "zh": "“Sales AI，用例 1/5：开 Sales Order。用平常的话打订单。或者上传顾客的 PDF 或照片。检查草稿，然后批准。价格取自顾客的历史记录。”\n\n操作：在真实画面上现场演示（网页或手机 app），然后回到这一页。\n备注：示范公司和示范数据；幻灯片上的画面是真实画面的示意。\n下一页：“Sales AI：从 WhatsApp 开 Sales Order。”"
  },
  "uc-03": {
-  "en": "\"Sales AI, use case 2 of 3: send the so or invoice to the customer. Add the customer's WhatsApp number in Contacts. Ask: \"Send SI-2001 to Jaya Grocer\". The PDF lands in their WhatsApp. No download, no forwarding.\"\n\nDo: show it live on the real screen (web or mobile app, WhatsApp), then come back to this slide.\nNote: sample company and sample data; the screen on the slide is an illustration of the real one.\nNext: \"Sales AI: turn the sales order into an invoice.\"",
-  "zh": "“Sales AI，用例 2/3：把 SO 或 Invoice 发给顾客。在联系人里加上顾客的 WhatsApp 号码。说：‘把 SI-2001 发给 Jaya Grocer’。PDF 就直接到顾客的 WhatsApp。不用下载，不用转发。”\n\n操作：在真实画面上现场演示（网页或手机 app、WhatsApp），然后回到这一页。\n备注：示范公司和示范数据；幻灯片上的画面是真实画面的示意。\n下一页：“Sales AI：把 Sales Order 转成 Invoice。”"
+  "en": "\"Sales AI, use case 4 of 5: send the so or invoice to the customer. Add the customer's WhatsApp number in Contacts. Ask: \"Send SI-2001 to Jaya Grocer\". The PDF lands in their WhatsApp. No download, no forwarding.\"\n\nDo: show it live on the real screen (web or mobile app, WhatsApp), then come back to this slide.\nNote: sample company and sample data; the screen on the slide is an illustration of the real one.\nNext: \"Sales AI: turn the sales order into an invoice.\"",
+  "zh": "“Sales AI，用例 4/5：把 SO 或 Invoice 发给顾客。在联系人里加上顾客的 WhatsApp 号码。说：‘把 SI-2001 发给 Jaya Grocer’。PDF 就直接到顾客的 WhatsApp。不用下载，不用转发。”\n\n操作：在真实画面上现场演示（网页或手机 app、WhatsApp），然后回到这一页。\n备注：示范公司和示范数据；幻灯片上的画面是真实画面的示意。\n下一页：“Sales AI：把 Sales Order 转成 Invoice。”"
  },
  "uc-04": {
-  "en": "\"Sales AI, use case 3 of 3: turn the sales order into an invoice. Ask in plain words. It copies every line from the SO. Saved into SQL Account. No retyping between SO and invoice.\"\n\nDo: show it live on the real screen (web or mobile app), then come back to this slide.\nNote: sample company and sample data; the screen on the slide is an illustration of the real one.\nNext: the Inventory AI intro slide.",
-  "zh": "“Sales AI，用例 3/3：把 Sales Order 转成 Invoice。用大白话说。它从 SO 复制每一行。存进 SQL Account。SO 转 Invoice，不用重打。”\n\n操作：在真实画面上现场演示（网页或手机 app），然后回到这一页。\n备注：示范公司和示范数据；幻灯片上的画面是真实画面的示意。\n下一页：Inventory AI 的介绍页。"
+  "en": "\"Sales AI, use case 5 of 5: turn the sales order into an invoice. Ask in plain words. It copies every line from the SO. Saved into SQL Account. No retyping between SO and invoice.\"\n\nDo: show it live on the real screen (web or mobile app), then come back to this slide.\nNote: sample company and sample data; the screen on the slide is an illustration of the real one.\nNext: the Inventory AI intro slide.",
+  "zh": "“Sales AI，用例 5/5：把 Sales Order 转成 Invoice。用大白话说。它从 SO 复制每一行。存进 SQL Account。SO 转 Invoice，不用重打。”\n\n操作：在真实画面上现场演示（网页或手机 app），然后回到这一页。\n备注：示范公司和示范数据；幻灯片上的画面是真实画面的示意。\n下一页：Inventory AI 的介绍页。"
  },
  "uc-05": {
   "en": "\"Inventory AI, use case 1 of 3: check stock balance. Type /accounting to ask SQL Account directly. Or ask the ERP, after it updates. Get the answer in seconds. /accounting reads straight from SQL Account.\"\n\nDo: show it live on the real screen (web or mobile app), then come back to this slide.\nNote: sample company and sample data; the screen on the slide is an illustration of the real one.\nNext: \"Inventory AI: create a stock report.\"",
@@ -490,5 +490,13 @@
  "buy-property": {
   "en": "\"Let me put it in plain words. Buying an AI solution is like buying a property.\n\nAn MCP sells you empty land. It is a real plot, and the plug-in works. But you still need a builder: a programmer to set it all up. You still need the rooms: your own ERP, warehouse and factory. You pay the bills: the AI subscription and extra licences. And when something breaks, the repairs are on you.\n\nSuDu gives you a property that is ready to move in, already renovated. The house is built: 1 ERP with the warehouse and factory. It is renovated: the AI staff are already trained for the work. The utilities are connected: SQL Account and WhatsApp. And we look after it: we fix it, update it and back it up.\n\nWith an MCP, you buy land. With SuDu, you get the keys.\"\n\nNext: \"Now let me go 1 level deeper.\"",
   "zh": "“我用白话讲一遍。买 AI 方案，就像买房子。\n\nMCP 卖给你的是一块空地。地是真的，插件也能用。但你还要请施工队：请程序员来搭建。你还要自己盖房间：自己的 ERP、仓库和工厂系统。账单你来付：AI 订阅和额外的授权。东西坏了，也是你自己修。\n\nSuDu 给你的是拎包入住、已经装修好的房子。房子盖好了：1 个 ERP，含仓库和工厂。装修好了：AI 员工已经训练好上岗。水电接通了：SQL Account 和 WhatsApp。还有人打理：我们负责维修、更新和备份。\n\n用 MCP，你买到一块地。用 SuDu，你直接拿钥匙。”\n\n下一页：“我们再深入一层。”"
+ },
+ "uc-email": {
+  "en": "\"Sales AI, use case 3 of 5: create a sales order from an email. Connect your orders email once. The customer emails the order or PO. It reads the email and the PDF. A draft SO waits for your approval. No retyping from the inbox.\"\n\nDo: show it live on the real screen (email inbox, web or mobile app), then come back to this slide.\nNote: sample company and sample data; the screen on the slide is an illustration of the real one.\nNext: \"Sales AI: send the so or invoice to the customer.\"",
+  "zh": "“Sales AI，用例 3/5：从 Email 开 Sales Order。订单邮箱只需连接一次。顾客用 Email 发订单或 PO。它读 Email 和 PDF。SO 草稿等你批准。邮箱里的订单，不用重打。”\n\n操作：在真实画面上现场演示（Email 邮箱、网页或手机 app），然后回到这一页。\n备注：示范公司和示范数据；幻灯片上的画面是真实画面的示意。\n下一页：“Sales AI：把 SO 或 Invoice 发给顾客。”"
+ },
+ "uc-whatsapp": {
+  "en": "\"Sales AI, use case 2 of 5: create a sales order from WhatsApp. The customer WhatsApps the order. It reads the text or the photo. It replies and drafts the SO. You approve, the customer gets the SO. Orders come in 24/7. None get lost in the chat.\"\n\nDo: show it live on the real screen (WhatsApp, web or mobile app), then come back to this slide.\nNote: sample company and sample data; the screen on the slide is an illustration of the real one.\nNext: \"Sales AI: create a sales order from an email.\"",
+  "zh": "“Sales AI，用例 2/5：从 WhatsApp 开 Sales Order。顾客用 WhatsApp 发订单。它读文字或照片。它回复顾客，并开好 SO 草稿。你批准，顾客就收到 SO。订单 24/7 都能接，不会淹没在聊天里。”\n\n操作：在真实画面上现场演示（WhatsApp、网页或手机 app），然后回到这一页。\n备注：示范公司和示范数据；幻灯片上的画面是真实画面的示意。\n下一页：“Sales AI：从 Email 开 Sales Order。”"
  }
 }

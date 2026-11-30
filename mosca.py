@@ -229,6 +229,11 @@ MOSCA = {
     'uc-02': {
         'text': [('Create SO for Jaya Grocer: bawang besar 10kg x 6, ayam cincang 8 ekor x 4. Deliver tomorrow before 12pm.', 'Create SO for Jaya Grocer: strap buckles 12mm x 6 boxes, PP strap 12mm x 4 coils. Deliver tomorrow before 12pm.'),
                  ('Bawang Besar China 10kg', 'Strap buckle 12mm, box'), ('Ayam Cincang (8 ekor)', 'PP Strap 12mm, coil')]},
+    'uc-whatsapp': {'text': [('Milo 1kg x 8 ctn, Maggi Ayam 5s x 6 ctn', 'PP strap 12mm x 8 coils, strap buckles 12mm x 6 boxes'),
+                             ('Total RM2,988.00.', 'Total RM784.00.')]},
+    'uc-email': {'text': [('Milo 1kg x 10 ctn, Maggi Kari 5s x 5 ctn', 'PP strap 12mm x 10 coils, strap buckles 12mm x 5 boxes'),
+                          ('Milo 1kg', 'PP Strap 12mm, coil'), ('Maggi Kari 5s', 'Strap buckle 12mm, box'), ('10 ctn', '10 coils'), ('5 ctn', '5 boxes'),
+                          ('285.00', '62.00'), ('2,850.00', '620.00'), ('118.00', '48.00'), ('590.00', '240.00'), ('RM3,440.00', 'RM860.00')]},
     'uc-03': {'html': [('<i>J</i><div>Jaya Grocer KL', '<i>P</i><div>Jaya Grocer KL')]},
     'uc-05': {
         'text': [('/accounting stock balance for Milo and Maggi', 'Stock balance for PP strap and RO-M sealing heads'),

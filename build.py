@@ -4997,7 +4997,7 @@ UC_CSS = '''
 .lf h1 { font-size: 58px; font-weight: 750; letter-spacing: -.03em; line-height: 1.04; margin-top: 18px; }
 .chn { display:flex; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
 .chn span { font-size: 21px; font-weight: 700; padding: 6px 14px; border-radius: 999px; }
-.chn .web { background: #DBEAFE; color: #1D4ED8; } .chn .wa { background: rgba(37,211,102,.16); color: #128C7E; } .chn .rt { background: #EDE9FE; color: #6D28D9; }
+.chn .web { background: #DBEAFE; color: #1D4ED8; } .chn .wa { background: rgba(37,211,102,.16); color: #128C7E; } .chn .rt { background: #EDE9FE; color: #6D28D9; } .chn .em { background: #FEF3C7; color: #B45309; }
 .lf ol { list-style:none; margin-top: 26px; display:grid; gap: 12px; }
 .lf li { display:grid; grid-template-columns: 48px 1fr; gap: 14px; align-items:center; font-size: 29px; line-height: 1.25; padding: 14px 16px; border-radius: 16px; background: #fff; box-shadow: 0 0 0 1px var(--line); }
 .lf li i { font-style: normal; width: 48px; height: 48px; border-radius: 13px; background: var(--mint); color: var(--green); display:grid; place-items:center; font-weight: 800; font-size: 24px; }
@@ -5060,7 +5060,7 @@ UC_CSS = '''
 .b .att { display:flex; margin: 8px 0 0; }
 '''
 
-CH = {'web': '<span class="web">Web &middot; Mobile</span>', 'wa': '<span class="wa">WhatsApp</span>', 'rt': '<span class="rt">Routine</span>'}
+CH = {'web': '<span class="web">Web &middot; Mobile</span>', 'wa': '<span class="wa">WhatsApp</span>', 'rt': '<span class="rt">Routine</span>', 'em': '<span class="em">Email</span>'}
 
 USECASES = [
   # (agent, n_of, title, channels, steps, watch, mock)
@@ -5070,17 +5070,31 @@ USECASES = [
    ui([('a', card('Settings', ('g', 'Ready'), '<div class="kv"><span>WhatsApp</span><b>Connected &middot; +60 12-345 6789</b><span>Contacts</span><b>128 synced from SQL Account</b>'
         '<span>Auto-post</span><b>Draft first, you approve</b><span>Stock balance</span><b>Checked &middot; 1,240 items</b><span>Approval</span><b>Over credit limit &rarr; Boss</b>'
         '<span>Approval</span><b>Below minimum price &rarr; Sales manager</b><span>Prices</span><b>Last price per customer</b></div>'))], 'Settings')),
-  ('Sales AI', '1 of 3', 'Create a sales order', ['web'],
+  ('Sales AI', '1 of 5', 'Create a sales order', ['web'],
    ['Type the order in plain words', 'Or upload the customer&rsquo;s PDF or photo', 'Check the draft, then approve'],
    'Prices come from the customer&rsquo;s history.',
    ui([('u', 'Create SO for Jaya Grocer: bawang besar 10kg x 6, ayam cincang 8 ekor x 4. Deliver tomorrow before 12pm.', att('PO26111504SMK.pdf')),
        ('a', card('Sales Order SO-10231', ('d', 'Draft'), tbl(['Item', 'Qty', 'Price', 'Amount'], [['Bawang Besar China 10kg', '6', '28.00', '168.00'], ['Ayam Cincang (8 ekor)', '4', '96.00', '384.00']], ['Total', '', '', 'RM552.00']),
                   ['Approve', 'Edit'], 'Delivery: tomorrow, before 12pm'))])),
-  ('Sales AI', '2 of 3', 'Send the SO or invoice to the customer', ['web', 'wa'],
+  ('Sales AI', '2 of 5', 'Create a sales order|from WhatsApp', ['wa', 'web'],
+   ['The customer WhatsApps the order', 'It reads the text or the photo', 'It replies and drafts the SO', 'You approve, the customer gets the SO'],
+   'Orders come in 24/7. None get lost in the chat.',
+   wa('Kedai Ali', [('c', 'Hi boss, order for tomorrow: Milo 1kg x 8 ctn, Maggi Ayam 5s x 6 ctn. Thanks!'),
+                    ('a', 'Thanks Kedai Ali! Got it: Milo 1kg x 8 ctn, Maggi Ayam 5s x 6 ctn, delivery tomorrow. Total RM2,988.00.'),
+                    ('s', 'Draft SO-10233 created &middot; waiting for approval'),
+                    ('a', 'Your order is confirmed. Here is your sales order.' + att('SO-10233.pdf')), ('c', 'Ok noted &#128077;')]), 'uc-whatsapp'),
+  ('Sales AI', '3 of 5', 'Create a sales order|from an email', ['em', 'web'],
+   ['Connect your orders email once', 'The customer emails the order or PO', 'It reads the email and the PDF', 'A draft SO waits for your approval'],
+   'No retyping from the inbox.',
+   ui([('a', 'New order email from Jaya Grocer KL.' + card('Email &middot; Jaya Grocer KL', ('bl', 'New'), '<div class="kv"><span>From</span><b>Siti, Purchasing</b><span>Subject</span><b>PO 26111702, deliver Thursday</b>'
+        '<span>Order</span><b>Milo 1kg x 10 ctn, Maggi Kari 5s x 5 ctn</b></div>', None, att('PO26111702.pdf'))),
+       ('a', 'I read the email and the PO. Draft ready.' + card('Sales Order SO-10232', ('d', 'Draft'), tbl(['Item', 'Qty', 'Price', 'Amount'], [['Milo 1kg', '10 ctn', '285.00', '2,850.00'], ['Maggi Kari 5s', '5 ctn', '118.00', '590.00']], ['Total', '', '', 'RM3,440.00']),
+                  ['Approve', 'Edit'], 'From email &middot; PO 26111702'))], 'Email orders'), 'uc-email'),
+  ('Sales AI', '4 of 5', 'Send the SO or invoice to the customer', ['web', 'wa'],
    ['Add the customer&rsquo;s WhatsApp number in Contacts', 'Ask: &ldquo;Send SI-2001 to Jaya Grocer&rdquo;', 'The PDF lands in their WhatsApp'],
    'No download, no forwarding.',
    wa('Jaya Grocer KL', [('a', 'Hi Jaya Grocer, here is your invoice SI-2001 for RM552.00. Thank you!' + att('SI-2001.pdf')), ('c', 'Received, thanks')])),
-  ('Sales AI', '3 of 3', 'Turn the sales order into an invoice', ['web'],
+  ('Sales AI', '5 of 5', 'Turn the sales order into an invoice', ['web'],
    ['Ask in plain words', 'It copies every line from the SO', 'Saved into SQL Account'],
    'No retyping between SO and invoice.',
    ui([('u', 'Convert SO-10231 into an invoice.'),
@@ -5150,7 +5164,7 @@ USECASES = [
 ]
 
 TEAM = [  # name, agent, avatar, job, colour, background
-    ('Sasha', 'Sales AI', 'team-sasha.svg', 'Takes orders from WhatsApp, PDF and chat', '#00A57A', 'linear-gradient(160deg,#E9FFF6,#C8F5E3)'),
+    ('Sasha', 'Sales AI', 'team-sasha.svg', 'Takes orders from WhatsApp, email, PDF and chat', '#00A57A', 'linear-gradient(160deg,#E9FFF6,#C8F5E3)'),
     ('Ivan', 'Inventory AI', 'team-ivan.svg', 'Checks stock, sends stock reports', '#2563EB', 'linear-gradient(160deg,#EEF4FF,#D3E2FF)'),
     ('Puteri', 'Purchase AI', 'team-puteri.svg', 'Makes POs, records supplier invoices', '#7C5CFF', 'linear-gradient(160deg,#F4F0FF,#E0D7FF)'),
     ('Cody', 'Collection AI', 'team-cody.svg', 'Chases overdue payments, reads bank slips', '#E5762B', 'linear-gradient(160deg,#FFF5EC,#FFDFC6)'),
@@ -5190,17 +5204,18 @@ def demo_section():
 
 
 def demo_uc(i):
-    agent, nof, title, chans, steps, watch, mock = USECASES[i]
+    agent, nof, title, chans, steps, watch, mock = USECASES[i][:7]
     st = ''.join('<li class="r" style="--d:%.2fs"><i>%d</i><span>%s</span></li>' % (0.4 + k * .12, k + 1, x) for k, x in enumerate(steps))
     sub = ('Use case ' + nof) if nof else 'Before the demo'
     plain = lambda t: re.sub('<[^>]+>', '', t).replace('&rsquo;', "'").replace('&ldquo;', '"').replace('&rdquo;', '"').replace('&middot;', '·').replace('|', ' ')
     nxt = USECASES[i + 1] if i + 1 < len(USECASES) else None
     note = ("\"" + agent + (", use case " + nof if nof else "") + ": " + plain(title).lower() + ". " + ' '.join(plain(x) + '.' for x in steps) + " " + plain(watch) + "\"\n\n"
-            "Do: show it live on the real screen (" + ', '.join({'web': 'web or mobile app', 'wa': 'WhatsApp', 'rt': 'routine'}[c] for c in chans) + "), then come back to this slide."
+            "Do: show it live on the real screen (" + ', '.join({'web': 'web or mobile app', 'wa': 'WhatsApp', 'rt': 'routine', 'em': 'email inbox'}[c] for c in chans) + "), then come back to this slide."
             + ("\nPrep: historical prices to be prepared by Jordan Lee." if agent == 'Setting up' else '')
             + "\nNote: sample company and sample data; the screen on the slide is an illustration of the real one."
             + (("\nNext: \"" + nxt[0] + ": " + plain(nxt[2]).lower() + ".\"") if nxt and nxt[0] == agent else ("\nNext: the " + nxt[0] + " intro slide.") if nxt else "\nNext: \"So that is the whole team at work. So what is your next move?\""))
-    slide('19-uc-%02d' % (i + 1), 'Demo: ' + agent + ' ' + nof, SEC[3], 'light', 'data-sparks="none" style="--gx:30%;--gy:70%;--mx:30%;--my:70%"', UC_CSS, '''
+    note = note.replace('from whatsapp', 'from WhatsApp')   # .lower() above, keep the brand name
+    slide('19-' + UC_KEYS[i], 'Demo: ' + agent + ' ' + nof, SEC[3], 'light', 'data-sparks="none" style="--gx:30%;--gy:70%;--mx:30%;--my:70%"', UC_CSS, '''
 <div class="grid2">
   <div class="lf">
     <div class="ag r" style="--d:.05s"><img class="av" src="../assets/av/''' + AGENT_AV[agent] + '''" alt=""><div><b>''' + ({t[1]: t[0].upper() + ' &middot; ' for t in TEAM}.get(agent, '')) + agent.upper() + '''</b><span>''' + sub + '''</span></div></div>
@@ -5257,8 +5272,8 @@ def demo_intro(agent):
         meet = 'Meet <b>' + nm + '</b>. ' + job + '.'
         tag = nm + ' &middot; <b>' + agent + '</b>'
         rows = ''.join('<li class="r" style="--d:%.2fs"><i>%02d</i><span>%s</span><em>%s</em></li>'
-                       % (0.55 + j * .12, j + 1, u[2].replace('|', ' '), ''.join('<u>' + {'web': 'Web', 'wa': 'WhatsApp', 'rt': 'Routine'}[c] + '</u>' for c in u[3])) for j, u in enumerate(ucs))
-        cap, cls = '%d USE CASE%s' % (len(ucs), '' if len(ucs) == 1 else 'S'), ''
+                       % (0.55 + j * .12, j + 1, u[2].replace('|', ' '), ''.join('<u>' + {'web': 'Web', 'wa': 'WhatsApp', 'rt': 'Routine', 'em': 'Email'}[c] + '</u>' for c in u[3])) for j, u in enumerate(ucs))
+        cap, cls = '%d USE CASE%s' % (len(ucs), '' if len(ucs) == 1 else 'S'), ' six' if len(ucs) > 4 else ''
     else:
         av, meet, tag = AGENT_AV[agent], 'Done once, before the agents start.<br><b style="white-space:nowrap">Every AI Agent needs basic setup.</b>', '<b>Step 1</b>'
         rows = ''.join('<li class="r" style="--d:%.2fs"><i>%02d</i><span>%s</span><em></em></li>' % (0.55 + j * .1, j + 1, s_) for j, s_ in enumerate(ucs[0][4]))
@@ -5330,6 +5345,13 @@ body { background: #FBFAF6; }
 
 ''',
 "\"Before we start the demo, 1 quick note. What you are about to see runs on a demo account. In a demo account, we cannot sync the full data from SQL Account, for example the opening ledger, the balances each customer already owes. Collection AI needs exactly that data to know who is overdue. So today, Sales, Inventory, Purchase, Up Sales and Finance AI run live, and for Collection AI I will walk you through the slides instead. On your own account, with your full data synced, Collection AI runs live like the others.\n\n2 more things to know about a demo session. First, we only sync the basic master data, not the full history, so some advanced functions may not work today: besides Collection AI, that includes finding customers with no order in 30 days, P&L comparisons with last month, each customer's last price, and slow movers and reorder suggestions. Second, some master data may fail to sync because the data is not clean, so a few steps may fail. If that happens on screen, that is the reason, and it is exactly what we fix during a real setup.\"\n\nNext: \"First, meet the 6 AI Agents.\"")
+UC_KEYS, _n = [], 0
+for _u in USECASES:   # a use case added later carries its own key, so the older slide keys (and their translations) never shift
+    if len(_u) > 7:
+        UC_KEYS.append(_u[7])
+    else:
+        _n += 1
+        UC_KEYS.append('uc-%02d' % _n)
 for _i in range(len(USECASES)):
     if _i == 0 or USECASES[_i - 1][0] != USECASES[_i][0]:
         demo_intro(USECASES[_i][0])
