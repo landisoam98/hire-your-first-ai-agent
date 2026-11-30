@@ -383,6 +383,7 @@ def build_mosca(by, demo_keys, steps, page, raw_shell):
     shell = raw_shell.replace('/*MANIFEST*/', json.dumps(manifest, ensure_ascii=False, indent=1))
     shell = shell.replace('Hire Your First AI Agent · click any slide', 'SuDu AI for Mosca · click any slide')
     assert 'SuDu AI for Mosca · click' in shell
+    shell = re.sub(r'<title>[^<]*</title>', '<title>SuDu AI for Mosca</title>', shell, count=1)
     # no Mandarin version of this deck: the L key does nothing here
     shell = re.sub(r"if \(e\.key === 'l' \|\| e\.key === 'L'\) \{[^\n]*?return; \}", '', shell, count=1)
     with open(os.path.join(HERE, 'index-mosca.html'), 'w') as fh:
