@@ -3244,8 +3244,8 @@ _wn = _wa['notes']
 _cut = _wn.index('\n\n(Next: the robot appears) ')
 slide('20-why-agent', 'Why we need an AI agent', SEC[2], 'dark', 'data-sparks="none" data-w="1"', _wa['css'], _why_html, _wn[:_cut] + '\n\nNext: "So let\'s meet the AI Agent."')
 _wa['notes'] = _wn[_cut + len('\n\n(Next: the robot appears) '):]
-_wa['notes'] = _wa['notes'].replace('This slide has 7 extra Next presses: the robot, then the 5 parts, then 1 order.', 'This slide has 6 extra Next presses: the 5 parts, then 1 order.').replace('Next: "So how does it actually work? It goes round a loop."', 'Next: "But not every agent is a good agent. Meet 2 of them."')
-assert 'Meet 2 of them' in _wa['notes']
+_wa['notes'] = _wa['notes'].replace('This slide has 7 extra Next presses: the robot, then the 5 parts, then 1 order.', 'This slide has 6 extra Next presses: the 5 parts, then 1 order.').replace('Next: "So how does it actually work? It goes round a loop."', 'Next: "How do you turn the brain into a good staff member? The same way you set up a new hire."')
+assert 'set up a new hire' in _wa['notes']
 _wa['html'] = _wh.replace("function set(n) { B.dataset.w = n === 0 ? '1' : '0'; B.dataset.s = String(Math.max(0, n - 1)); }",
                           "function set(n) { B.dataset.w = '0'; B.dataset.s = String(n); }")
 assert _wa['html'] != _wh
@@ -6302,7 +6302,7 @@ def main():
     manifest = []
     # ---- running order: 1 list per section. Change the order here; every slide must appear once. ----
     key = lambda x: re.sub(r'^\d+-', '', x['file'])
-    DROP = {'ai-history', 'what-is-llm', 'agent-loop', 'agent-quiz', 'sql-stays', 'foundation', 'intro-01', 'readiness-qr', 'readiness-check', 'closing', 'ai-team', 'meme'}   # kept in this file, left out of the deck
+    DROP = {'ai-history', 'what-is-llm', 'agent-loop', 'good-vs-bad-agent', 'agent-quiz', 'sql-stays', 'foundation', 'intro-01', 'readiness-qr', 'readiness-check', 'closing', 'ai-team', 'meme'}   # kept in this file, left out of the deck
     S[:] = [x for x in S if key(x) not in DROP]
     keys = [key(x) for x in S]
     demo = keys[keys.index('demo-day'):keys.index('you-stay-the-boss') + 1]   # demo intros + use cases, as defined
@@ -6312,7 +6312,7 @@ def main():
         ('Company intro', ['cover', 'who-we-are']),
         ('Speaker intro', ['speaker', 'speaker-owen', 'today', 'takeaways', 'meme-img']),
         ('What is an AI Agent?', ['section-ai', 'ai-types', 'how-much-it-read',
-                                  'why-agent', 'agent-intro', 'what-is-agent', 'good-vs-bad-agent', 'brain-to-staff',
+                                  'why-agent', 'agent-intro', 'what-is-agent', 'brain-to-staff',
                                   'harness-names', 'always-on', 'agents-us', 'agents-china', 'agent-lessons', 'sudu-harness']),
         ('SuDu AI', ['imagine', 'video-figure', 'vision', 'the-map', 'five-stages', 'layers-3d']),
         ('The problem', ['section-problem', 'tell-us', 'top-5-issues', 'guess-the-order', 'typed-three-times', 'problem-2', 'problem-3', 'problem-4', 'problem-5', 'count-your-number', 'ai-guru', 'new-way']),

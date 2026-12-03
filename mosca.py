@@ -131,7 +131,7 @@ MOSCA = {
                    'seal head, sealing head and the part code are the same thing. Here it reads a sealing head for the RO-M Fusion, and sees the quantity is missing, so it asks.'),
                   ("Jaya Grocer's last price for big onions: RM28 a bag.", "This customer's last price for 12 mm strap: RM96 a coil."),
                   ('it has never seen your company.', 'it has never seen our company.'),
-                  ('Next: "But not every agent is a good agent. Meet 2 of them."', 'Next: "So how do we set one up? Like a new hire."')]},
+                  ('Next: "How do you turn the brain into a good staff member? The same way you set up a new hire."', 'Next: "So how do we set one up? Like a new hire."')]},
     'imagine': {
         'text': [('runs your whole company', 'runs Mosca&rsquo;s daily work'),
                  ('Orders, invoices, stock and payments, done by AI Agents.', 'Orders, POs, stock and payments at Mosca, done by AI Agents.'),
