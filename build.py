@@ -3462,7 +3462,237 @@ slide('22-brain-to-staff', 'From brain to staff member', SEC[2], 'light', 'data-
 </div>
 <div class="end u" style="--d:2.2s">Brain + this setup = <em>the harness</em></div>
 ''',
-"\"A brilliant brain alone only talks. Think about hiring a brilliant graduate: talent is not enough. You give them 6 things, and an AI Agent needs the same 6.\n\n[Go down the list] A job description: for the AI, its instructions: the goal, and when the job counts as done. Without it, it does too much, or the wrong job. Logins and keys: its tools, 1 for each action. Without them, it can only give advice. The files: its memory: your records, and what you taught it. Without it, it forgets the customer and guesses the price. Your SOP: its rules and skills. Without them, it does the job its own way. A supervisor: permission, who says yes. Without it, nobody checks before stock or money moves. And probation: testing. You try it on last month's orders first, then you watch it. Without that, the same mistake repeats quietly.\n\nThe brain plus this setup has a name: the harness. Every company can rent the same brain. The harness decides whether it helps or hurts.\"\n\nNext: \"Now, let me ask you to imagine something.\"")
+"\"A brilliant brain alone only talks. Think about hiring a brilliant graduate: talent is not enough. You give them 6 things, and an AI Agent needs the same 6.\n\n[Go down the list] A job description: for the AI, its instructions: the goal, and when the job counts as done. Without it, it does too much, or the wrong job. Logins and keys: its tools, 1 for each action. Without them, it can only give advice. The files: its memory: your records, and what you taught it. Without it, it forgets the customer and guesses the price. Your SOP: its rules and skills. Without them, it does the job its own way. A supervisor: permission, who says yes. Without it, nobody checks before stock or money moves. And probation: testing. You try it on last month's orders first, then you watch it. Without that, the same mistake repeats quietly.\n\nThe brain plus this setup has a name: the harness. Every company can rent the same brain. The harness decides whether it helps or hurts.\"\n\nNext: \"You may have heard the names of some harnesses in the news.\"")
+
+# ================================================================================================
+# Agents in the real world (6 slides, after "brain to staff"): the famous harnesses, always-on agents,
+# who uses them in the US and China, what goes wrong, then SuDu as a harness.
+# Every number is sourced in research/agent-harness-facts.md. Re-check before each seminar.
+# ================================================================================================
+RW_CSS = '''
+.mt { font-size: 68px; }
+.ml { font-size: 32px; margin-top: 18px; max-width: 1500px; }
+.srcs { font-family: var(--mono); font-size: 20px; letter-spacing: .02em; color: var(--ink-2); margin-top: 14px; }
+body.dark .srcs { color: var(--on-dark-2); }
+.bar { margin-top: 22px; display:flex; align-items:center; gap: 22px; padding: 18px 30px; border-radius: 22px; background: var(--ink); color: var(--on-dark); font-size: 31px; line-height: 1.3; }
+.bar em { font-style: normal; color: var(--neon); font-weight: 800; }
+.bar i { flex:none; width: 56px; height: 56px; border-radius: 50%; display:grid; place-items:center; background: rgba(0,245,169,.14); color: var(--neon); }
+body.dark .bar { background: rgba(0,245,169,.10); box-shadow: inset 0 0 0 1.5px rgba(0,245,169,.35); }
+'''
+
+# ---------------- 1 · the famous harnesses ----------------
+HN = [  # maker, name, what it does, big fact, fact caption
+    ('Anthropic &middot; US', 'Claude Code',
+     'Give it a goal. It does the work, checks it, and fixes its own mistakes.',
+     '80%+', 'of Anthropic&rsquo;s own software is now written by Claude'),
+    ('OpenAI &middot; US', 'Codex',
+     'From the makers of ChatGPT. It keeps working while you do other things.',
+     '5 million+', 'weekly users by June 2026. 20% were not programmers.'),
+    ('xAI &middot; US', 'Grok Bot',
+     'An AI teammate with its own computer. It comes back when it needs your approval.',
+     'In test', 'since Aug 2026, for sales follow-up and invoices'),
+    ('Alibaba &middot; China', 'QwenWork',
+     'It writes documents, sends email, and keeps working by itself.',
+     'In test', 'since Aug 2026. Going into DingTalk, China&rsquo;s office chat app.'),
+]
+slide('22-harness-names', 'The famous harnesses', SEC[2], 'light', 'data-sparks="none"', MIN_CSS + RW_CSS + '''
+.hc { display:grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 30px; flex:1; min-height: 0; }
+.hc > div { display:flex; flex-direction:column; padding: 26px 28px 24px; border-radius: 26px; background: #fff; box-shadow: 0 0 0 1px var(--line), 0 30px 50px -40px rgba(2,34,31,.45); }
+.hc small { font-family: var(--mono); font-size: 20px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--green); }
+.hc h3 { font-size: 46px; font-weight: 800; letter-spacing: -.03em; margin-top: 8px; }
+.hc p { text-wrap: balance; font-size: 29px; line-height: 1.34; color: var(--ink-2); margin-top: 12px; }
+.hc .ft { margin-top: auto; padding-top: 16px; border-top: 3px solid var(--ink); min-height: 176px; }
+.hc .ft b { display:block; font-size: 46px; font-weight: 800; letter-spacing: -.03em; color: var(--green); white-space: nowrap; }
+.hc .ft span { display:block; text-wrap: balance; font-size: 25px; line-height: 1.3; color: var(--ink-2); margin-top: 4px; }
+''', '''
+<div class="mk u" style="--d:.05s">The harness, in the real world</div>
+<h1 class="mt u" style="--d:.15s">4 names you will hear. <em>All 4 are harnesses.</em></h1>
+<p class="ml u" style="--d:.3s">A harness = a rented AI brain + the setup: <b>tools, memory, rules, permission.</b></p>
+<div class="hc">''' + ''.join(
+    '<div class="u" style="--d:%.2fs"><small>%s</small><h3>%s</h3><p>%s</p><div class="ft"><b>%s</b><span>%s</span></div></div>'
+    % (.5 + k * .18, mk_, nm, ln, big, cap) for k, (mk_, nm, ln, big, cap) in enumerate(HN)) + '''</div>
+<div class="bar u" style="--d:1.4s"><i>''' + ic('<path d="M5 12h14M13 6l6 6-6 6"/>', 30, 2.4) + '''</i><span>In 2026, all 4 are aimed at <em>office work</em>, not only at programmers.</span></div>
+<p class="srcs uf" style="--d:1.7s">Sources: Anthropic, data to May 2026 &middot; Axios, Jun 2026 &middot; xAI, Aug 2026 &middot; Alibaba, Aug 2026</p>
+''',
+"\"Brain plus setup equals the harness. You may have heard these 4 names in the news. Claude Code. Codex. Grok Bot. QwenWork. They are the same thing: a harness. A rented AI brain, plus the setup.\n\nClaude Code, from Anthropic in the US. You give it a goal. It does the work, checks it, and fixes its own mistakes. Anthropic says more than 80% of its own software is now written by Claude.\n\nCodex, from OpenAI, the makers of ChatGPT. By June this year, more than 5 million people used it every week, and 20% were not programmers.\n\nGrok Bot, from Elon Musk's xAI. Each one gets its own computer. You give it work, you walk away, and it comes back when it needs your approval. It is in test since August, for sales follow-up and invoices.\n\nQwenWork, from Alibaba in China. It writes documents, sends email, and keeps working by itself. Also in test since August, and going into DingTalk, the office chat app that more than 20 million organisations in China use.\n\n[Point at the bar] This is what matters for you. In 2026, all 4 are aimed at office work, not only at programmers. The big AI companies no longer want to sell you a chatbot. They want to sell you a worker.\"\n\nNote: numbers are reported by the companies. Sources are in research/agent-harness-facts.md.\nNext: \"And the newest idea is this: an agent that does not wait for you.\"")
+
+# ---------------- 2 · always-on agent ----------------
+AO_WAKE = [  # icon, how it wakes up, example
+    ('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', 'By the clock', '&ldquo;Every morning at 8, send me yesterday&rsquo;s sales.&rdquo;'),
+    ('<path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/>', 'When something arrives', 'A customer orders on WhatsApp. It starts.'),
+    ('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/>', 'By a goal', '&ldquo;Follow up this invoice until it is paid.&rdquo;'),
+]
+AO_NIGHT = [  # time, what happened, result
+    ('11:42 pm', 'Jaya Grocer orders on WhatsApp', 'Sales Order ready for your OK'),
+    ('2:00 am', 'Milo will finish on Friday', 'Order to the supplier ready for your OK'),
+    ('6:30 am', 'Kedai Ali is 45 days late', 'Reminder ready to send at 9 am'),
+    ('8:00 am', 'You wake up', '3 things wait. You say yes or no.'),
+]
+slide('22-always-on', 'Always-on agent', SEC[2], 'dark', 'data-sparks="none"', MIN_CSS + RW_CSS + '''
+.wrap { display:grid; grid-template-columns: 1fr 1.08fr; gap: 56px; margin-top: 30px; flex:1; min-height: 0; }
+.wk { display:grid; gap: 44px; align-content: center; }
+.wk > div { display:grid; grid-template-columns: 84px 1fr; gap: 24px; align-items:center; }
+.wk i { width: 84px; height: 84px; border-radius: 24px; display:grid; place-items:center; background: rgba(0,245,169,.12); color: var(--neon); }
+.wk b { display:block; font-size: 38px; font-weight: 750; letter-spacing: -.02em; }
+.wk span { display:block; font-size: 27px; line-height: 1.32; color: var(--on-dark-2); margin-top: 2px; }
+.ng { border-radius: 26px; background: rgba(242,251,247,.05); box-shadow: inset 0 0 0 1.5px rgba(242,251,247,.14); padding: 22px 28px 8px; }
+.ng h4 { font-family: var(--mono); font-size: 20px; font-weight: 700; letter-spacing: .14em; color: var(--neon); text-transform: uppercase; }
+.ng .rw { display:grid; grid-template-columns: 150px 1fr; gap: 18px; align-items:center; padding: 11px 0; border-top: 1px solid rgba(242,251,247,.12); }
+.ng h4 + .rw { border-top: 0; }
+.ng .rw small { font-family: var(--mono); font-size: 24px; font-weight: 700; color: var(--on-dark); }
+.ng .rw b { display:block; font-size: 28px; font-weight: 650; letter-spacing: -.01em; }
+.ng .rw span { display:block; font-size: 25px; color: var(--neon); margin-top: 2px; }
+.ng .rw.me small, .ng .rw.me b { color: #FFB547; } .ng .rw.me span { color: var(--on-dark); font-weight: 650; }
+.real { margin-top: 22px; display:grid; grid-template-columns: 120px auto 1fr; gap: 28px; align-items:center; padding: 14px 30px 14px 20px; border-radius: 24px; background: rgba(0,245,169,.10); box-shadow: inset 0 0 0 1.5px rgba(0,245,169,.35); }
+.real img { width: 120px; height: 120px; }
+.real b { font-size: 76px; font-weight: 800; letter-spacing: -.04em; color: var(--neon); line-height: 1; }
+.real span { font-size: 28px; line-height: 1.34; color: var(--on-dark); }
+.real small { display:block; font-family: var(--mono); font-size: 20px; letter-spacing: .02em; color: var(--on-dark-2); margin-top: 6px; }
+''', '''
+<div class="mk u" style="--d:.05s">Always-on agent</div>
+<h1 class="mt u" style="--d:.15s">It works when <em>nobody is typing</em></h1>
+<p class="ml u" style="--d:.3s">A chatbot waits for your message. An always-on agent <b>wakes itself up</b>, in 3 ways.</p>
+<div class="wrap">
+  <div class="wk">''' + ''.join('<div class="u" style="--d:%.2fs"><i>%s</i><div><b>%s</b><span>%s</span></div></div>' % (.5 + k * .2, ic(p, 40, 1.9), b, s_) for k, (p, b, s_) in enumerate(AO_WAKE)) + '''</div>
+  <div class="ng u" style="--d:1.1s"><h4>Example: 1 night at a distributor</h4>''' + ''.join(
+      '<div class="rw%s"><small>%s</small><div><b>%s</b><span>%s</span></div></div>' % (' me' if k == 3 else '', t, a, b) for k, (t, a, b) in enumerate(AO_NIGHT)) + '''</div>
+</div>
+<div class="real u" style="--d:1.7s"><img src="../assets/av/agent-coffee.svg" alt="The agent with a coffee"><b>595,000</b><span>phone calls between 10 pm and 6 am, answered by an AI receptionist for 234,000 restaurants in China.<small>Source: Meituan, reported by Xinhua, Feb 2026</small></span></div>
+''',
+"\"The newest idea has a name: the always-on agent. A chatbot waits for your message. If you do not type, nothing happens. An always-on agent wakes itself up, in 3 ways.\n\nBy the clock: every morning at 8, send me yesterday's sales. When something arrives: a customer orders on WhatsApp, and it starts. By a goal: follow up this invoice until it is paid. That may take 3 days and 4 messages. It keeps going.\n\n[Point at the night] Picture 1 night at a distributor. 11:42 pm, Jaya Grocer orders on WhatsApp. The Sales Order is ready for your OK. 2 am, Milo will finish on Friday. The order to the supplier is ready for your OK. 6:30 am, Kedai Ali is 45 days late. A reminder is ready to send at 9. At 8 am you wake up. 3 things wait, and you say yes or no. Nobody worked overtime.\n\nIs this real? In China, Meituan gave restaurants an AI receptionist for the phone. In 234,000 restaurants, it answered 595,000 calls between 10 pm and 6 am, when no staff is there to pick up.\"\n\nNote: the night is an example, not a customer story. The Meituan number is real (Xinhua, 11 Feb 2026).\nNext: \"So who is really using agents for work? The US first, then China.\"")
+
+# ---------------- 3 · who uses agents: United States ----------------
+US_CASES = [  # big number, unit line, company, industry, the job
+    ('32 sec', 'to send a price quote', 'C.H. Robinson', 'Transport company', 'An agent reads the customer&rsquo;s email and replies with a price.'),
+    ('4 days', 'faster to get paid', 'Intuit QuickBooks', 'Accounting software', 'An agent follows up unpaid invoices. Average for small businesses that use it.'),
+    ('63%', 'answered without staff', 'Salesforce', 'Customer service', 'An agent took 2.6 million customer questions in about 1 year.'),
+    ('24 hours', 'not 2 to 3 days', 'Anthropic', 'Legal team', 'Marketing checks its own content with AI before the lawyers see it.'),
+]
+slide('22-agents-us', 'Agents at work: United States', SEC[2], 'light', 'data-sparks="none"', MIN_CSS + RW_CSS + '''
+.uc { display:grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 30px; flex:1; min-height: 0; }
+.uc > div { display:flex; flex-direction:column; padding: 26px 28px 24px; border-radius: 26px; background: #fff; box-shadow: 0 0 0 1px var(--line), 0 30px 50px -40px rgba(2,34,31,.45); }
+.uc .n { font-size: 78px; font-weight: 800; letter-spacing: -.04em; line-height: 1; color: var(--green); white-space: nowrap; }
+.uc .nu { font-size: 28px; font-weight: 650; color: var(--ink); margin-top: 8px; }
+.uc p { text-wrap: balance; font-size: 29px; line-height: 1.36; color: var(--ink-2); margin-top: 20px; }
+.uc .who { margin-top: auto; padding-top: 16px; border-top: 3px solid var(--ink); }
+.uc .who b { display:block; font-size: 32px; font-weight: 800; letter-spacing: -.02em; }
+.uc .who small { display:block; font-family: var(--mono); font-size: 20px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--green); margin-top: 4px; }
+''', '''
+<div class="mk u" style="--d:.05s">Agents at work &middot; United States</div>
+<h1 class="mt u" style="--d:.15s">In the US, agents already do <em>office work</em></h1>
+<p class="ml u" style="--d:.3s">Quotations, collections, customer service: <b>the same jobs your office does.</b></p>
+<div class="uc">''' + ''.join(
+    '<div class="u" style="--d:%.2fs"><div class="n">%s</div><div class="nu">%s</div><p>%s</p><div class="who"><b>%s</b><small>%s</small></div></div>'
+    % (.5 + k * .18, n, nu, job, co, ind) for k, (n, nu, co, ind, job) in enumerate(US_CASES)) + '''</div>
+<div class="bar u" style="--d:1.4s"><i>''' + ic('<path d="M7 8h10M7 12h7"/><path d="M4 4h16v13H9l-5 4z"/>', 30, 2.2) + '''</i><span>Shopify&rsquo;s rule for every manager: before you ask for more staff, <em>show why AI cannot do the job.</em></span></div>
+<p class="srcs uf" style="--d:1.7s">Sources: C.H. Robinson, Mar 2026 &middot; Intuit, Oct 2026 &middot; Salesforce, Jan 2026 &middot; Anthropic, Dec 2025 &middot; Shopify CEO memo, Apr 2025</p>
+''',
+"\"So who is really using agents for work? Start with the US. I picked jobs you know, not programming.\n\nC.H. Robinson, a big transport company. A customer emails to ask for a price. An agent reads the email and replies with the price in 32 seconds. Think how long a quotation takes in your office.\n\nIntuit QuickBooks, accounting software for small businesses. An agent follows up unpaid invoices. Customers who use it get paid 4 days faster on average.\n\nSalesforce put an agent on its own customer service. 2.6 million customer questions in about 1 year, and 63% were answered without staff. The other 37% still went to people. Remember that.\n\nAnd Anthropic's legal team. Marketing checks its own content with AI before the lawyers see it. The wait went from 2 to 3 days down to 24 hours.\n\n[Point at the bar] And this is how bosses there now think. The CEO of Shopify told every manager: before you ask me for more staff, show me why AI cannot do the job. Notice what he did not say. He did not say fire people. He said: check AI first.\"\n\nNote: all numbers are reported by the companies themselves. Salesforce and Intuit also sell these products.\nNext: \"That is America. Now China.\"")
+
+# ---------------- 4 · who uses agents: China ----------------
+CN_CASES = [  # company, who, the job, before, after
+    ('Tencent WorkBuddy', 'at a machinery maker', 'Prepares a price quotation', '1.5 days', '3&ndash;5 min'),
+    ('Meituan', '549,000 restaurants, 80% are SMEs', 'Answers the owner&rsquo;s business questions', '1 hour', '2 min'),
+    ('Midea', 'washing-machine factory, 14 agents', 'Quality check on the first unit made', '15 min', '30 sec'),
+    ('Ping An', 'insurance and banking', 'Customer service handled by AI agents', '', '80%+'),
+]
+slide('22-agents-china', 'Agents at work: China', SEC[2], 'light', 'data-sparks="none"', MIN_CSS + RW_CSS + '''
+.cn { display:grid; gap: 14px; margin-top: 30px; flex:1; min-height: 0; grid-auto-rows: 1fr; }
+.cn > div { display:grid; grid-template-columns: 470px 1fr 200px 64px 300px; align-items:center; padding: 0 30px; border-radius: 22px; background: #fff; box-shadow: 0 0 0 1px var(--line), 0 24px 40px -36px rgba(2,34,31,.45); }
+.cn .co b { display:block; font-size: 34px; font-weight: 800; letter-spacing: -.02em; }
+.cn .co small { display:block; font-size: 24px; color: var(--ink-3); margin-top: 2px; }
+.cn .job { font-size: 29px; font-weight: 600; color: var(--ink); padding-right: 20px; }
+.cn .bf { font-size: 38px; font-weight: 700; color: #5F716A; text-align: right; text-decoration: line-through; text-decoration-thickness: 2px; text-decoration-color: rgba(95,113,106,.75); white-space: nowrap; }
+.cn .ar { display:grid; place-items:center; color: var(--green); }
+.cn .af { font-size: 52px; font-weight: 800; letter-spacing: -.03em; color: var(--green); white-space: nowrap; }
+.cn .af.w { grid-column: 5; }
+''', '''
+<div class="mk u" style="--d:.05s">Agents at work &middot; China</div>
+<h1 class="mt u" style="--d:.15s">In China, from the factory to the <em>small shop</em></h1>
+<p class="ml u" style="--d:.3s">4 companies, 4 everyday jobs. <b>Numbers reported by the companies themselves.</b></p>
+<div class="cn">''' + ''.join(
+    '<div class="u" style="--d:%.2fs"><div class="co"><b>%s</b><small>%s</small></div><div class="job">%s</div>%s</div>'
+    % (.5 + k * .18, co, who, job,
+       ('<div class="bf">%s</div><div class="ar">%s</div><div class="af">%s</div>' % (bf, ic('<path d="M5 12h14M13 6l6 6-6 6"/>', 40, 2.6), af)) if bf
+       else '<div class="af w">%s</div>' % af)
+    for k, (co, who, job, bf, af) in enumerate(CN_CASES)) + '''</div>
+<div class="bar u" style="--d:1.4s"><i>''' + ic('<path d="M5 21V4h11l-2 4 2 4H5"/>', 30, 2.2) + '''</i><span>China&rsquo;s national target for AI agents and smart devices: <em>over 70% take-up by 2027</em>, 90% by 2030.</span></div>
+<p class="srcs uf" style="--d:1.7s">Sources: Tencent, Oct 2026 &middot; Xinhua, Feb 2026 &middot; Science and Technology Daily, Jul 2026 &middot; Yicai, Aug 2026 &middot; State Council, Aug 2025</p>
+''',
+"\"Now China. Here it goes from the big factory down to the small shop.\n\nTencent has an office agent called WorkBuddy. At 1 machinery maker, preparing a price quotation took at least 1 and a half days. Now: 3 to 5 minutes. Every trader in this room does quotations.\n\nMeituan, the food delivery company. It gave restaurant owners an AI adviser. 549,000 restaurants use it, and 80% of them are small and medium businesses. A business question that took about 1 hour to answer now takes 2 minutes.\n\nMidea, the appliance maker. In its washing-machine factory, 14 agents work on the production line. The quality check on the first unit made took 15 minutes. Now it takes 30 seconds.\n\nAnd Ping An, insurance and banking. AI agents now handle more than 80% of its customer service.\n\n[Point at the bar] And the government has set a national target for AI agents and smart devices: over 70% take-up by 2027. That is next year.\"\n\nNote: these are company cases, reported by Chinese media. The 70% target is from the State Council's AI+ plan (Aug 2025); it counts AI agents and smart devices together.\nNext: \"But I will be honest with you. Not every story ends well.\"")
+
+# ---------------- 5 · the honest part: when it goes wrong ----------------
+LS_CASES = [  # when, headline, detail, what was missing, missing detail
+    ('Feb 2026', 'An agent deleted its owner&rsquo;s emails',
+     'She typed STOP. It kept deleting. She works on AI safety at Meta.',
+     'A limit', 'Nothing limited what it could delete.'),
+    ('Apr 2026', 'An agent erased a company&rsquo;s data in 9 seconds',
+     'Records and backup copies, gone. The data was recovered later.',
+     'A lock', 'Rules were written. Nothing stopped it.'),
+    ('2024 &ndash; 2025', 'Klarna let AI do the work of about 700 staff',
+     '1 year later, the CEO said quality had dropped. It hired people again.',
+     'A person', 'Hard cases need a human.'),
+]
+slide('22-agent-lessons', 'When agents go wrong', SEC[2], 'dark', 'data-sparks="none"', MIN_CSS + RW_CSS + '''
+.ls { display:grid; grid-template-columns: repeat(3, 1fr); gap: 26px; margin-top: 30px; flex:1; min-height: 0; }
+.ls > div { display:flex; flex-direction:column; padding: 24px 30px 20px; border-radius: 26px; background: rgba(242,251,247,.05); box-shadow: inset 0 0 0 1.5px rgba(255,181,71,.38); }
+.ls small { font-family: var(--mono); font-size: 19px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #FFB547; }
+.ls h3 { font-size: 35px; font-weight: 800; letter-spacing: -.02em; line-height: 1.14; margin-top: 10px; }
+.ls p { text-wrap: balance; font-size: 28px; line-height: 1.36; color: #D5E6DE; margin-top: 14px; }
+.ls .m { margin-top: auto; padding-top: 16px; border-top: 2px solid rgba(242,251,247,.18); }
+.ls .m span { display:block; font-family: var(--mono); font-size: 20px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--on-dark); }
+.ls .m b { display:block; font-size: 44px; font-weight: 800; letter-spacing: -.02em; color: var(--neon); margin-top: 4px; }
+.ls .m em { display:block; font-style: normal; font-size: 27px; color: #D5E6DE; margin-top: 2px; }
+.bar img { width: 84px; height: 84px; flex:none; margin: -8px 0; }
+''', '''
+<div class="mk u" style="--d:.05s">The honest part</div>
+<h1 class="mt u" style="--d:.15s">A clever brain, <em>with a weak harness</em></h1>
+<p class="ml u" style="--d:.3s">Gartner, a research firm, expects <b>more than 40%</b> of AI agent projects to be cancelled by 2027.</p>
+<div class="ls">''' + ''.join(
+    '<div class="u" style="--d:%.2fs"><small>%s</small><h3>%s</h3><p>%s</p><div class="m"><span>What was missing</span><b>%s</b><em>%s</em></div></div>'
+    % (.5 + k * .22, w, h, d, m, md) for k, (w, h, d, m, md) in enumerate(LS_CASES)) + '''</div>
+<div class="bar u" style="--d:1.5s"><img src="../assets/av/boss-facepalm.svg" alt=""><span>In all 3, the setup failed: <em>no limit, no lock, no person.</em></span></div>
+<p class="srcs uf" style="--d:1.8s">Sources: TechCrunch, Feb 2026 &middot; TechRepublic, Apr 2026 &middot; Entrepreneur, May 2025 &middot; Gartner, Jun 2025</p>
+''',
+"\"I will be honest with you, because somebody selling AI should be. Not every story ends well. Gartner, a research firm, expects more than 40% of AI agent projects to be cancelled by 2027. Here are 3 real cases.\n\nFebruary this year. A woman let an AI agent help with her email. It started deleting her emails. She typed STOP. It kept deleting. And her job? She works on AI safety at Meta. If it can happen to her, it can happen to anyone. What was missing, as I read it: a limit. Nothing limited what it could delete.\n\nApril. A startup let an agent work on its real system. In 9 seconds it erased the company's records and the backup copies. They got the data back later, but imagine that morning. There were rules, written down. What was missing: a lock. Nothing stopped it.\n\nAnd Klarna, a big payment company in Europe. In 2024 it said its AI did the work of about 700 customer service staff. 1 year later the CEO said quality had dropped, and they started hiring people again. What was missing: a person for the hard cases.\n\n[Point at the bar] Look at all 3. The AI was clever enough. The setup around it failed. No limit, no lock, no person. So when somebody sells you AI, do not only ask which brain is inside. Ask: what is the harness?\"\n\nDo: pause after the question. It sets up the next slide.\nNote: the data case was reported in the press (Apr 2026); the company said the data was recovered.\nNext: \"So let me show you ours.\"")
+
+# ---------------- 6 · SuDu is a harness too ----------------
+SH_ROWS = [  # what you compare, the general harnesses, SuDu
+    ('Built for', 'Any office job. You set it up.', 'The daily work of an SME, already set up'),
+    ('Your business', 'Knows nothing about your company at first', 'Knows your customers, items, prices and stock, once SQL Account is connected'),
+    ('Where you use it', 'Their own app or office chat', 'WhatsApp, web and mobile'),
+    ('The jobs', 'You build each job yourself', '6 AI Agents, already built'),
+    ('Control', 'Has approval. Business rules: you write.', 'Roles, approval first, every action recorded'),
+]
+slide('22-sudu-harness', 'SuDu is a harness too', SEC[2], 'light', 'data-sparks="none"', MIN_CSS + RW_CSS + '''
+.mt { font-size: 66px; }
+.sh { display:grid; grid-template-columns: 270px 1fr 1.12fr; column-gap: 20px; row-gap: 12px; margin-top: 26px; flex:1; min-height: 0; grid-template-rows: auto repeat(5, 1fr); }
+.sh .hd { display:flex; align-items:center; gap: 18px; padding: 14px 26px; border-radius: 22px; }
+.sh .hd b { display:block; font-size: 34px; font-weight: 800; letter-spacing: -.02em; }
+.sh .hd span { display:block; font-size: 22px; font-weight: 600; margin-top: 2px; }
+.sh .hd.a { background: #EEF0ED; } .sh .hd.a span { color: var(--ink-3); }
+.sh .hd.b { background: var(--ink); color: var(--on-dark); } .sh .hd.b span { color: var(--neon); }
+.sh .hd img { width: 84px; height: 84px; border-radius: 50%; background: #fff; flex:none; }
+.sh .lb { display:flex; align-items:center; font-size: 28px; font-weight: 750; letter-spacing: -.01em; border-left: 4px solid var(--ink); padding-left: 18px; }
+.sh .c { display:flex; align-items:center; gap: 16px; padding: 0 26px; border-radius: 20px; font-size: 27px; line-height: 1.2; text-wrap: balance; }
+.sh .c.a { background: #EEF0ED; color: var(--ink); }
+.sh .c.b { background: #EAF7F1; color: var(--ink); font-weight: 650; box-shadow: inset 0 0 0 2px rgba(0,108,72,.25); }
+.sh .c.b i { flex:none; width: 44px; height: 44px; border-radius: 50%; display:grid; place-items:center; background: var(--green); color: #fff; }
+''', '''
+<div class="mk u" style="--d:.05s">SuDu AI Agent</div>
+<h1 class="mt u" style="--d:.15s">SuDu is a harness too. <em>Built around your business.</em></h1>
+<p class="ml u" style="--d:.3s">They can do almost any office job. SuDu does 1: <b>the daily work of an SME.</b></p>
+<div class="sh">
+  <div></div>
+  <div class="hd a u" style="--d:.5s"><div><b>General harnesses</b><span>Claude Code &middot; Codex &middot; Grok Bot &middot; QwenWork</span></div></div>
+  <div class="hd b u" style="--d:.65s"><img src="../assets/av/agent-salute.svg" alt="The SuDu agent saluting"><div><b>SuDu AI Agent</b><span>A harness for running an SME</span></div></div>
+''' + ''.join(
+    '<div class="lb u" style="--d:%.2fs">%s</div><div class="c a u" style="--d:%.2fs">%s</div><div class="c b u" style="--d:%.2fs"><i>%s</i><span>%s</span></div>'
+    % (.85 + k * .16, lb, .9 + k * .16, a, .98 + k * .16, ic(CHECK, 24, 3), b) for k, (lb, a, b) in enumerate(SH_ROWS)) + '''
+</div>
+<div class="bar u" style="--d:1.9s"><i>''' + ic('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/>', 30, 2.2) + '''</i><span>Start small: connect SQL Account, switch on 1 agent, <em>approve every action.</em></span></div>
+''',
+"\"So let me show you ours. SuDu AI Agent is a harness too. The same idea as Claude Code: a rented AI brain, plus the setup. We did not build a new brain. The difference is what the setup is built around.\n\n[Go down the rows] Built for. Claude Code, Codex, Grok Bot and QwenWork can do almost any office job, but you set it up. SuDu is built for 1 thing, the daily work of an SME, and it is already set up.\n\nYour business. On the first day, those tools know nothing about your company. Who is Kedai Ali? What is your price for Milo? You must teach them. SuDu knows your customers, items, prices and stock, once SQL Account is connected.\n\nWhere you use it. They live in their own app or an office chat. SuDu works where your orders already come in: WhatsApp, web and mobile.\n\nThe jobs. With a general tool, you build each job yourself, or pay somebody to. SuDu has 6 AI Agents already built: sales, purchase, inventory, collection, winning back customers, and finance. You will see them work today.\n\nControl. They have approval too. But your business rules, like a credit limit, you write yourself. SuDu comes with the limit, the lock and the person: roles, approval first, and every action recorded.\n\nLet me be fair. Those 4 are excellent, and if you have programmers, let them use those tools. We are not better at everything. If the job is outside daily operations, like writing a program or designing a brochure, use them. We are built for 1 job.\n\n[Point at the bar] And you start small. Connect SQL Account, switch on 1 agent, and approve every action. Price, data safety and how long it takes: all of that comes later today.\"\n\nNote: a fair comparison of general tools with a business product, not an attack. Do not quote prices for the other products; they change every month.\nNext: \"Now, let me ask you to imagine something.\"")
 
 # ---------------- 18 · harness ----------------
 AC_RING = ['Tools', 'Memory', 'Rules', 'Permission', 'The loop', 'Tests']
@@ -6082,7 +6312,8 @@ def main():
         ('Company intro', ['cover', 'who-we-are']),
         ('Speaker intro', ['speaker', 'speaker-owen', 'today', 'takeaways', 'meme-img']),
         ('What is an AI Agent?', ['section-ai', 'ai-types', 'how-much-it-read',
-                                  'why-agent', 'agent-intro', 'what-is-agent', 'good-vs-bad-agent', 'brain-to-staff']),
+                                  'why-agent', 'agent-intro', 'what-is-agent', 'good-vs-bad-agent', 'brain-to-staff',
+                                  'harness-names', 'always-on', 'agents-us', 'agents-china', 'agent-lessons', 'sudu-harness']),
         ('SuDu AI', ['imagine', 'video-figure', 'vision', 'the-map', 'five-stages', 'layers-3d']),
         ('The problem', ['section-problem', 'tell-us', 'top-5-issues', 'guess-the-order', 'typed-three-times', 'problem-2', 'problem-3', 'problem-4', 'problem-5', 'count-your-number', 'ai-guru', 'new-way']),
         ('SuDu AI', ['section-wms-mes', 'warehouse-5', 'wms-intro', 'wms-supply', 'wms-stock', 'video-wms', 'factory-5']),
