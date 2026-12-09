@@ -25,8 +25,7 @@ ORDER = [
 
 EDITS = {
     'cover': {
-        'html': [('AI seminar for SQL Account users', 'Specially for Mosca'),
-                 ('<p class="meta mono r" style="--d:.8s">18/11/2026 &amp; 19/11/2026<br>Esoft Alor Setar &nbsp;·&nbsp; 10:30 am to 3:30 pm</p>', '')],
+        'html': [('SQL seminar for all partners and clients', 'Specially for Mosca')],
         'notes': [('Nothing. The MC welcomes the room and hands over in one sentence. Straight to slide 2.',
                    'Welcome the Mosca management team and thank them for their time. Then straight to slide 2.')]},
     'section-problem': {
