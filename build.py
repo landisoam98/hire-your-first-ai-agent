@@ -521,7 +521,7 @@ STACK = [  # bottom to top: key, title, sub, chips on the plate
     ('sql', 'SQL Account', 'Layer 1 · Accounting', ['Invoices', 'Payments', 'Tax', 'Reports']),
     ('wms', 'WMS', 'Layer 2 · Warehouse', ['Receive', 'Put away', 'Pick', 'Ship', 'Count']),
     ('mes', 'MES', 'Layer 3 · Factory', ['Plan', 'Issue', 'Make', 'QC', 'Cost']),
-    ('ai', 'AI agents', 'Layer 4 · Operates all 3', ['Sales', 'Purchase', 'Inventory', 'Collection', 'Finance']),
+    ('ai', 'AI agents', 'Layer 4 · Operates all 3', ['Always on', 'Memory', 'Rules', 'ERP tools', 'Skills']),
 ]
 def _plates():
     out = ''
@@ -670,26 +670,29 @@ FLOWS = {
     ],
   },
   'ai': {
-    'lanes': [(10, 10, 270, 590, 'COMES IN'), (300, 10, 900, 590, 'THE AGENT'), (1220, 10, 390, 590, 'JOINS THE NORMAL FLOW')],
+    'lanes': [(10, 10, 270, 590, 'WAKES IT UP'), (300, 10, 900, 590, 'THE HARNESS'), (1220, 10, 390, 590, 'JOINS THE NORMAL FLOW')],
     'nodes': {
-      'wa': N(40, 50, 'WhatsApp text', 'customer or supplier', w=210), 'vo': N(40, 160, 'Voice message', 'spoken order', w=210),
-      'ph': N(40, 270, 'Photo', 'handwritten list', w=210), 'pdf': N(40, 380, 'PDF', 'purchase order', w=210),
-      'ch': N(40, 490, 'AI chat', 'web and mobile', w=210),
-      'un': N(360, 230, 'Understand', 'customer, item, qty, unit', 'hub', w=230), 'ask': N(360, 430, 'Ask', 'when unclear, never guess', 'cond', w=230),
-      'ru': N(650, 230, 'Check rules', 'price, stock, credit', w=230), 'ap': N(650, 430, 'You approve', 'when a rule is broken', 'cond', w=230),
-      'pr': N(940, 230, 'Prepare', 'drafts the document', 'hub', w=230),
+      'wa': N(40, 50, 'A message', 'WhatsApp, photo, PDF', w=210), 'ch': N(40, 160, 'You ask', 'AI chat, any device', w=210),
+      'sc': N(40, 270, 'A schedule', 'every day, 8 am', 'cond', w=210), 'ev': N(40, 380, 'A change', 'stock low, bill due', 'cond', w=210),
+      'go': N(40, 490, 'A goal', 'chase until paid', 'cond', w=210),
+      'me': N(330, 50, 'Memory', 'customers, prices, history', w=200), 'rp': N(545, 50, 'Rules', 'credit limit, roles', w=200),
+      'tl': N(760, 50, 'ERP tools', 'SO, PO, stock, payment', w=200), 'sk': N(975, 50, 'Skills store', 'add new jobs, like apps', w=200),
+      'un': N(330, 250, 'Understand', 'customer, item, qty, unit', 'hub', w=230), 'ask': N(330, 450, 'Ask', 'when unclear, never guess', 'cond', w=230),
+      'ru': N(600, 250, 'Check rules', 'price, stock, credit', w=200), 'ap': N(600, 450, 'You approve', 'when a rule is broken', 'cond', w=230),
+      'pr': N(830, 250, 'Prepare', 'drafts the document', 'hub', w=260),
       'o1': N(1260, 50, 'Sales Order', 'to WMS', 'ext', w=320), 'o2': N(1260, 160, 'Sales Invoice', 'to SQL Account', 'ext', w=320),
       'o3': N(1260, 270, 'Purchase Order', 'to WMS', 'ext', w=320), 'o4': N(1260, 380, 'Customer Payment', 'to SQL Account', 'ext', w=320),
       'o5': N(1260, 490, 'Answers &amp; reports', 'to you', 'ext', w=320),
-      'nt': N(300, 620, '6 agents, 1 path', 'Sales, Purchase, Inventory, Collection, Up Sales and Finance AI all work this way.', 'note', w=1310, h=70),
+      'nt': N(300, 620, '1 agent, always on', 'It wakes up by itself, learns new jobs from the skills store, and follows your ERP rules in every step.', 'note', w=1310, h=70),
     },
     'edges': [
-      ([(250, 92), (300, 92), (300, 272), (360, 272)], '', ''), ([(250, 202), (300, 202)], '', ''), ([(250, 312), (300, 312), (300, 272)], '', ''),
-      ([(250, 422), (300, 422), (300, 312)], '', ''), ([(250, 532), (300, 532), (300, 422)], '', ''),
-      ([(410, 314), (410, 430)], 'unclear', 'cond', (410, 372)), ([(540, 430), (540, 314)], 'answer', 'cond', (540, 372)),
-      ([(590, 272), (650, 272)], '', ''), ([(740, 314), (740, 430)], 'rule broken', 'cond'), ([(790, 430), (880, 430), (880, 272), (880, 272)], '', 'cond'),
-      ([(880, 272), (940, 272)], '', ''),
-      ([(1170, 272), (1220, 272), (1220, 92), (1260, 92)], '', 'ps'), ([(1220, 202), (1260, 202)], '', 'ps'), ([(1220, 272), (1220, 532), (1260, 532)], '', 'ps'),
+      ([(250, 92), (290, 92), (290, 292), (330, 292)], '', ''), ([(250, 202), (290, 202)], '', ''), ([(250, 312), (290, 312), (290, 292)], '', ''),
+      ([(250, 422), (290, 422), (290, 312)], '', ''), ([(250, 532), (290, 532), (290, 422)], '', ''),
+      ([(427, 134), (427, 250)], '', 'ps'), ([(642, 134), (642, 250)], '', 'ps'), ([(857, 134), (857, 250)], '', 'ps'), ([(1072, 134), (1072, 250)], '', 'ps'),
+      ([(380, 334), (380, 450)], 'unclear', 'cond', (380, 392)), ([(510, 450), (510, 334)], 'answer', 'cond', (510, 392)),
+      ([(560, 292), (600, 292)], '', ''), ([(650, 334), (650, 450)], 'rule broken', 'cond'), ([(830, 492), (870, 492), (870, 334)], '', 'cond'),
+      ([(800, 292), (830, 292)], '', ''),
+      ([(1090, 292), (1220, 292), (1220, 92), (1260, 92)], '', 'ps'), ([(1220, 202), (1260, 202)], '', 'ps'), ([(1220, 292), (1220, 532), (1260, 532)], '', 'ps'),
       ([(1220, 312), (1260, 312)], '', 'ps'), ([(1220, 422), (1260, 422)], '', 'ps'),
     ],
   },
@@ -756,7 +759,7 @@ DOC_PATH = '<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/>'
 PL_TILES = {'sql': ['Invoices', 'Payments', 'Credit notes', 'Tax &amp; SST', 'Accounts', 'Reports'],
             'wms': ['Receive', 'Put on shelf', 'Pick &amp; pack', 'Deliver', 'Count', 'Returns'],
             'mes': ['BOM', 'Production', 'Material issue', 'Output', 'QC', 'Receipt'],
-            'ai':  ['Sales', 'Purchase', 'Inventory', 'Collection', 'Up Sales', 'Finance']}
+            'ai':  ['Always on', 'Memory', 'Rules', 'ERP tools', 'Skills store', 'You approve']}
 PL_ICON = {'Receive': '<path d="M3 7.5L12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M12 8v7M9 12l3 3 3-3"/>', 'Deliver': '<rect x="2" y="7" width="12" height="10" rx="1"/><path d="M14 10h4l3 3v4h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>',
            'Count': '<path d="M4 6h16M4 12h16M4 18h10"/>', 'QC': '<path d="M4 12.5l5 5L20 6.5"/>', 'Accounts': '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>',
            'Reports': '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>', 'Payments': '<rect x="2" y="6" width="20" height="13" rx="2"/><path d="M2 10h20"/>',
@@ -941,7 +944,7 @@ slide('03-layers-3d', '4 layers in 3D', SEC[0], 'light', 'data-sparks="none" sty
 ''' + _flip_heads() + '''
 <div class="scene">''' + _flip_layers() + '''</div>
 ''' + FLIP_JS,
-"\"Here is how SuDu is built, one layer at a time. It starts with the foundation: SQL Account.\"\n\n(Next: the plate flips up.) Layer 1, SQL Account: \"Your accounting. Invoices, credit notes, payments, e-invoice, tax, your P&L. It keeps your accounts right, and it records what has already happened. Every document SuDu creates goes down here automatically.\"\n\n(Next: WMS lands on top.) Layer 2, WMS: \"On top sits the warehouse. Receiving, putting on the shelf, picking, packing, delivery, transfers, counts, batch and expiry. Every carton is scanned the moment it moves, so the stock figure is always true.\"\n\n(Next: MES lands on top.) Layer 3, MES: \"If you manufacture, the factory. The BOM, the production order, material issue, output, QC, scrap and machine time. Every job planned, tracked and costed as it happens.\"\n\n(Next: AI agents land on top.) Layer 4, AI agents: \"And on top, the AI agents, reading every layer below and doing the routine work. Nothing is saved until a person approves.\"\n\n(Next: all four fold into the stack.) \"4 layers, 1 system. Each stands on the one below, and the AI runs them all.\"\n\nThis slide has 5 extra Next presses.\nNext: \"That is SuDu. Now let's talk about you.\"")
+"\"Here is how SuDu is built, one layer at a time. It starts with the foundation: SQL Account.\"\n\n(Next: the plate flips up.) Layer 1, SQL Account: \"Your accounting. Invoices, credit notes, payments, e-invoice, tax, your P&L. It keeps your accounts right, and it records what has already happened. Every document SuDu creates goes down here automatically.\"\n\n(Next: WMS lands on top.) Layer 2, WMS: \"On top sits the warehouse. Receiving, putting on the shelf, picking, packing, delivery, transfers, counts, batch and expiry. Every carton is scanned the moment it moves, so the stock figure is always true.\"\n\n(Next: MES lands on top.) Layer 3, MES: \"If you manufacture, the factory. The BOM, the production order, material issue, output, QC, scrap and machine time. Every job planned, tracked and costed as it happens.\"\n\n(Next: AI agents land on top.) Layer 4, AI agents: \"And on top, the AI agent, built into all 3 layers below. Look at what wakes it up: a customer message, you asking, a schedule like every morning at 8, something changing like stock running low, or a goal like follow up until paid. So it works even when nobody asks. In the middle is the harness we talked about: memory of your customers and prices, your rules like the credit limit, the ERP tools to create orders and POs, and a skills store, where you add new jobs like adding apps to your phone. It understands, checks the rules, prepares the document, and asks you when unsure or when a rule is broken. Nothing is saved until a person approves.\"\n\n(Next: all four fold into the stack.) \"4 layers, 1 system. Each stands on the one below, and the AI runs them all.\"\n\nThis slide has 5 extra Next presses.\nNext: \"That is SuDu. Now let's talk about you.\"")
 
 STAGE_ICONS = [
     '<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 11h7M9 15h7M9 19h4"/>',
@@ -2037,13 +2040,13 @@ body .deck-foot, body .foot { display:none !important; }
 
 
 # ---------------- section page: frequently asked questions (before FAQ 1 and FAQ 2) ----------------
-FQ = [('I already have SQL Account.', 'Why do I still need SuDu AI?'), ('Can I just connect Claude or Codex', 'straight to SQL Account?'), ('Is our data', 'safe with you?')]
+FQ = [('I already have SQL Account.', 'Why do I still need SuDu AI?'), ('Can I just connect Claude or Codex', 'straight to SQL Account?'), ('Is our data', 'safe with you?'), ('How do I', 'start?')]
 slide('24-faq', 'Frequently asked questions', SEC[3], 'dark bare', 'data-sparks="none"', _sa['css'] + '''
-.fq { display:grid; grid-template-columns: repeat(3, 520px); gap: 40px; margin-top: 100px; }
+.fq { display:grid; grid-template-columns: repeat(4, 1fr); gap: 30px; margin-top: 100px; width: 1664px; }
 .fq > div { position:relative; text-align:left; padding: 34px 38px; border-radius: 30px; background: rgba(242,251,247,.05); box-shadow: inset 0 0 0 1px rgba(0,245,169,.3), 0 0 50px rgba(0,245,169,.08); }
 .fq small { font-family: var(--mono); font-size: 20px; font-weight: 700; letter-spacing: .18em; color: var(--neon); }
-.fq b { display:block; font-size: 33px; font-weight: 750; letter-spacing: -.015em; line-height: 1.22; margin-top: 12px; color: var(--on-dark); }
-.fq .qm { position:absolute; right: 26px; top: 6px; font-size: 120px; font-weight: 800; line-height: 1; color: transparent; -webkit-text-stroke: 1.5px rgba(0,245,169,.3); }
+.fq b { display:block; font-size: 31px; font-weight: 750; letter-spacing: -.015em; line-height: 1.22; margin-top: 12px; color: var(--on-dark); }
+.fq .qm { position:absolute; right: 22px; top: 10px; font-size: 80px; font-weight: 800; line-height: 1; color: transparent; -webkit-text-stroke: 1.5px rgba(0,245,169,.3); }
 ''', '''
 <div class="c">
   <div class="mk u" style="--d:.1s">Before the demo</div>
@@ -2051,7 +2054,7 @@ slide('24-faq', 'Frequently asked questions', SEC[3], 'dark bare', 'data-sparks=
   <div class="fq">''' + ''.join('<div class="u" style="--d:%.2fs"><span class="qm">?</span><small>FAQ %d</small><b>&ldquo;%s<br>%s&rdquo;</b></div>' % (.8 + k * .3, k + 1, a, b) for k, (a, b) in enumerate(FQ)) + '''</div>
 </div>
 ''',
-"\"Before the demo, let me answer the 3 questions I get asked the most, at every seminar.\n\nOne: I already have SQL Account, why do I still need SuDu? Two: can I just connect Claude or Codex straight to SQL Account? Three: is our data safe with you?\"\n\nNext: \"Question 1.\"")
+"\"Before the demo, let me answer the 4 questions I get asked the most, at every seminar.\n\nOne: I already have SQL Account, why do I still need SuDu? Two: can I just connect Claude or Codex straight to SQL Account? Three: is our data safe with you? Four: how do I start?\"\n\nNext: \"Question 1.\"")
 # ---------------- 2 · 70 years of AI ----------------
 AA_HIST = [('1950s&ndash;80s', 'Rules', 'People wrote every rule by hand.'),
            ('2000s', 'Machine learning', 'It learns patterns from past examples.'),
@@ -2964,17 +2967,22 @@ AC_SIX = [(AC_WRENCH, 'Tools', 'to click, send and save'),
 
 
 # ---------------- 15 · what is an AI agent (robot + 6 in-slide steps) ----------------
-AC_PARTS = [  # (name, short label on robot, tag, 1 plain sentence, 1 example)
+AC_PARTS = [  # (name, short label on robot, tag, 1 plain sentence, 1 example, think of it like, without it)
     ('Brain', 'thinks', '', 'It understands the message and plans the next step.',
-     '&ldquo;bwg besar 10kg x ---&rdquo; &rarr; big onions, 10 kg bags. Quantity missing, so it asks.'),
+     '&ldquo;bwg besar 10kg x ---&rdquo; &rarr; big onions, 10 kg bags. Quantity missing, so it asks.',
+     'A smart new graduate: quick, but new to your company.', 'Nothing understands the message.'),
     ('Tools', 'does the work', 'NO TOOLS, NO WORK', 'Each tool is 1 action in a real system. The brain cannot click; tools can.',
-     'Check stock &rarr; 42 bags. Create order &rarr; draft ready.'),
+     'Check stock &rarr; 42 bags. Create order &rarr; draft ready.',
+     'The logins you give a new clerk.', 'It can only tell you what to do.'),
     ('Memory', 'knows your data', '', 'The brain forgets after every chat, so it looks up your records.',
-     'Jaya Grocer&rsquo;s last price for big onions: RM28 a bag.'),
-    ('Rules &amp; skills', 'your SOP', '', 'Your way of working, written down: what never to do, and the steps.',
-     'Over the credit limit? Stop and ask the boss.'),
+     'Jaya Grocer&rsquo;s last price for big onions: RM28 a bag.',
+     'The desk, the notebook and the filing cabinet.', 'It guesses prices and forgets your customers.'),
+    ('Rules &amp; skills', 'your SOP', '', 'Rules say what must never happen. Skills are the steps for each job.',
+     'Over the credit limit? Stop and ask the boss.',
+     'Your SOP binder and on-the-job training.', 'It does the job its own way.'),
     ('Permission', 'what it may touch', 'KEEPS IT SAFE', 'What it may see and do. Anything important waits for a person.',
-     'It can draft an order. It cannot delete an invoice.'),
+     'It can draft an order. It cannot delete an invoice.',
+     'Which keys you hand over, and what still needs your signature.', 'It could delete, send or pay by mistake.'),
 ]
 AC_ON1 = [('Brain', 'reads the WhatsApp order'), ('Memory', 'finds the customer and the stock'),
           ('Tools', 'drafts the order in your ERP'), ('Rules', 'asks when an item is unclear'),
@@ -3062,10 +3070,11 @@ AC_ROBOT = '''<svg class="rbt" viewBox="0 0 820 780" aria-label="An AI agent dra
 
 def AC_detail():
     out = ''
-    for i, (name, _, tag, what, eg) in enumerate(AC_PARTS):
+    for i, (name, _, tag, what, eg, like, wo) in enumerate(AC_PARTS):
         out += ('<div class="dt" data-s="%d"><small class="pn">PART %d OF 5%s</small><h2>%s</h2><p class="what">%s</p>'
-                '<div class="eg"><small>EXAMPLE</small><p>%s</p></div></div>'
-                % (i + 1, i + 1, (' <span class="tg">' + tag + '</span>') if tag else '', name, what, eg))
+                '<div class="kv"><div><small>THINK OF IT LIKE</small><p>%s</p></div><div class="wo"><small>WITHOUT IT</small><p>%s</p></div>'
+                '<div class="ex"><small>EXAMPLE</small><p>%s</p></div></div></div>'
+                % (i + 1, i + 1, (' <span class="tg">' + tag + '</span>') if tag else '', name, what, like, wo, eg))
     return out
 
 slide('20-what-is-agent', 'What is an AI agent?', SEC[2], 'dark', 'data-sparks="none"', MIN_CSS + '''
@@ -3151,6 +3160,11 @@ body[data-w="1"] .why [style*="--d"] { opacity: 1; transform: none; transition-d
 .tg { padding: 6px 12px; border-radius: 8px; border: 1.5px solid currentColor; letter-spacing: .1em; font-size: 18px; }
 .dt h2 { font-size: 76px; font-weight: 750; letter-spacing: -.035em; line-height: 1; margin-top: 18px; }
 .dt .what { font-size: 38px; line-height: 1.34; color: var(--on-dark); margin-top: 24px; max-width: 820px; text-wrap: balance; }
+.dt .kv { margin-top: 34px; max-width: 860px; }
+.dt .kv > div { display:grid; grid-template-columns: 250px 1fr; align-items:baseline; gap: 20px; padding: 18px 0; border-top: 1px solid rgba(242,251,247,.16); }
+.dt .kv small { font-family: var(--mono); font-size: 18px; font-weight: 700; letter-spacing: .14em; color: var(--on-dark-3); }
+.dt .kv p { font-size: 30px; line-height: 1.34; color: var(--on-dark); }
+.dt .kv .wo p { color: #FFB547; } .dt .kv .ex p { color: var(--neon); }
 .dt .eg { margin-top: 40px; padding-left: 26px; border-left: 3px solid var(--neon); max-width: 820px; }
 .dt[data-s="5"] .eg { border-color: #FFB547; }
 .dt .eg small { font-family: var(--mono); font-size: 18px; font-weight: 700; letter-spacing: .14em; color: var(--on-dark-3); }
@@ -3170,8 +3184,8 @@ body[data-w="1"] .why [style*="--d"] { opacity: 1; transform: none; transition-d
   <div class="cmp">
     <div class="bad" style="--d:.6s">
       <div class="pic"><img class="av" src="../assets/av/meiling-typing.svg" alt="Mei Ling typing">
-        <div class="cb"><span>CHATBOT REPLIES</span>Open SQL Account, create a Sales Order, check the stock, then reply&hellip;</div></div>
-      <div class="cap"><small>CHATBOT</small><h3>Tells you what to do</h3><p class="res">You still do all the typing.</p></div>
+        <div class="cb"><span>CHATBOT REPLIES</span>Wah, congratulations boss! Orders keep coming in. Your business is really booming!</div></div>
+      <div class="cap"><small>CHATBOT</small><h3>Only cheers you on</h3><p class="res">The order is still not done.</p></div>
     </div>
     <div class="ag" style="--d:.85s">
       <div class="pic"><div class="shot"><img src="../assets/shot-approve.png" alt="SuDu approval card: Sales Order for Ali, waiting for you"></div>
@@ -3190,7 +3204,8 @@ body[data-w="1"] .why [style*="--d"] { opacity: 1; transform: none; transition-d
     <div class="intro">
       <p class="u" style="--d:1.7s">A brain alone only talks. Give it <b>tools</b>, <b>memory</b>, <b>rules</b> and <b>permission</b>, and it does a real job.</p>
       <div class="vs"><div class="u" style="--d:1.95s"><b>Brain only</b><span>tells you what to do</span></div>
-        <div class="yes u" style="--d:2.15s"><b>Brain + 4 parts</b><span>does the work for you</span></div></div>
+        <div class="yes u" style="--d:2.15s"><b>Brain + 4 parts</b><span>does the work, and asks you first</span></div>
+        <div class="yes u" style="--d:2.35s"><b>The 4 parts</b><span>are called the <b>harness</b></span></div></div>
     </div>
     ''' + AC_detail() + '''
     <div class="lp"><h4>THE 5 PARTS ON 1 WHATSAPP ORDER</h4><ol>''' + ''.join('<li><i>%d</i><b>%s</b><span>%s</span></li>' % (k + 1, p, t) for k, (p, t) in enumerate(AC_ON1)) + '''</ol></div>
@@ -3206,7 +3221,7 @@ body[data-w="1"] .why [style*="--d"] { opacity: 1; transform: none; transition-d
 })();
 </script>
 ''',
-"\"Why do we need an AI Agent at all? Look at a normal WhatsApp order: Ali wants 2 grade C eggs and 2 grade B eggs. On the left is Mei Ling with a chatbot. It tells her what to do: open SQL Account, create a Sales Order, check the stock, reply to the customer. Helpful, but she still does all the typing. On the right is an AI Agent. It does the job: this is the real Sales Order it drafted in SuDu, customer, items and prices filled in, waiting for 1 click. You just approve. Why can't the chatbot do that? It cannot click, it forgets, it does not know your rules, and nothing stops it. So we give the brain 4 things.\"\n\n(Next: the robot appears) \"A brain alone only talks. So, step by step, people gave it more: tools in 2023, and from 2025 agents that work on their own. If the LLM is the brain, an AI agent is the brain with hands, and with limits. Here it is as a robot with 5 parts. A brain alone only talks; it tells you what to do. Give it the other 4 parts and it does the work for you. Let me take them 1 at a time.\"\n\n(Next) Brain: \"The head is the language model. It understands the message and plans the next step. It understands meaning, not keywords: bwg, bawang and onion are the same thing. Here it reads big onions, 10 kg bags, and sees the quantity is missing, so it asks. But on its own it has never seen your company. Like a smart graduate on day 1.\"\n\n(Next) Tools: \"The hands, and the part people forget. Each tool is 1 action in a real system. Some tools only look: check stock, read an invoice. Some tools act: create an order, send a message. The brain cannot click a button. Without tools, it can only tell you what to do. No tools, no work.\"\n\n(Next) Memory: \"The filing cabinet in its chest. Most people do not know this: the brain forgets everything after each chat. So it looks things up in your records: customers, prices, stock, fresh every time. Jaya Grocer's last price for big onions: RM28 a bag. Which also means: messy records in, wrong answers out.\"\n\n(Next) Rules and skills: \"The rulebook in its hand. Your way of working, written down. Rules say what must never happen: over the credit limit, stop and ask the boss. Skills are the steps for 1 job: read the order, match the items, check stock, draft, send for approval. Plain words, so your manager can read and change them.\"\n\n(Next) Permission: \"The badge on its chest, and what makes it safe. What can it see? Only the data its job needs. What can it do? Only what you allow: draft yes, delete no, move money never. And anything important waits for a person, and every action is logged. This is the difference between a helper and a risk.\"\n\n(Next) \"Put the 5 together on 1 WhatsApp order: the brain reads it, memory finds the customer and the stock, the tools draft the order in your ERP, the rules make it ask when an item is unclear, and permission means you approve before anything is saved.\"\n\nThis slide has 7 extra Next presses: the robot, then the 5 parts, then 1 order.\nNext: \"So how does it actually work? It goes round a loop.\"")
+"\"Why do we need an AI Agent at all? Look at a normal WhatsApp order: Ali wants 2 grade C eggs and 2 grade B eggs. On the left is Mei Ling with a chatbot. She pastes the order in, and the chatbot says: wah, congratulations boss, your business is really booming! Very nice to hear. But the order is still not keyed in, the stock is not checked, and the customer has no reply. A chatbot gives you good feelings, not finished work. On the right is an AI Agent. It does the job: this is the real Sales Order it drafted in SuDu, customer, items and prices filled in, waiting for 1 click. You just approve. Why can't the chatbot do that? It cannot click, it forgets, it does not know your rules, and nothing stops it. So we give the brain 4 things.\"\n\n(Next: the robot appears) \"A brain alone only talks. So, step by step, people gave it more: tools in 2023, and from 2025 agents that work on their own. If the LLM is the brain, an AI agent is the brain with hands, and with limits. Here it is as a robot with 5 parts. A brain alone only talks; it tells you what to do. Give it the other 4 parts and it does the work for you, and asks you first. Remember this word: those 4 parts together are called the harness. Let me take them 1 at a time.\"\n\n(Next) Brain: \"The head is the language model. It understands the message and plans the next step. It understands meaning, not keywords: bwg, bawang and onion are the same thing. Here it reads big onions, 10 kg bags, and sees the quantity is missing, so it asks. But on its own it has never seen your company. Like a smart graduate on day 1.\"\n\n(Next) Tools: \"The hands, and the part people forget. Each tool is 1 action in a real system. Some tools only look: check stock, read an invoice. Some tools act: create an order, send a message. The brain cannot click a button. Without tools, it can only tell you what to do. No tools, no work.\"\n\n(Next) Memory: \"The filing cabinet in its chest. Most people do not know this: the brain forgets everything after each chat. So it looks things up in your records: customers, prices, stock, fresh every time. Jaya Grocer's last price for big onions: RM28 a bag. Which also means: messy records in, wrong answers out.\"\n\n(Next) Rules and skills: \"The rulebook in its hand. Your way of working, written down. Rules say what must never happen: over the credit limit, stop and ask the boss. Skills are the steps for 1 job: read the order, match the items, check stock, draft, send for approval. Plain words, so your manager can read and change them.\"\n\n(Next) Permission: \"The badge on its chest, and what makes it safe. What can it see? Only the data its job needs. What can it do? Only what you allow: draft yes, delete no, move money never. And anything important waits for a person, and every action is logged. This is the difference between a helper and a risk.\"\n\n(Next) \"Put the 5 together on 1 WhatsApp order: the brain reads it, memory finds the customer and the stock, the tools draft the order in your ERP, the rules make it ask when an item is unclear, and permission means you approve before anything is saved.\"\n\nThis slide has 7 extra Next presses: the robot, then the 5 parts, then 1 order.\nNext: \"So how does it actually work? It goes round a loop.\"")
 
 # ---------------- 16 · the agent loop ----------------
 AC_NODES = [('Think', -90), ('Act', 30), ('Check', 150)]
@@ -3480,41 +3495,135 @@ body.dark .srcs { color: var(--on-dark-2); }
 body.dark .bar { background: rgba(0,245,169,.10); box-shadow: inset 0 0 0 1.5px rgba(0,245,169,.35); }
 '''
 
-# ---------------- 1 · the famous harnesses ----------------
-HN = [  # maker, name, what it does, big fact, fact caption
-    ('Anthropic &middot; US', 'Claude Code',
-     'Give it a goal. It does the work, checks it, and fixes its own mistakes.',
-     '80%+', 'of Anthropic&rsquo;s own software is now written by Claude'),
-    ('OpenAI &middot; US', 'Codex',
-     'From the makers of ChatGPT. It keeps working while you do other things.',
-     '5 million+', 'weekly users by June 2026. 20% were not programmers.'),
-    ('xAI &middot; US', 'Grok Bot',
-     'An AI teammate with its own computer. It comes back when it needs your approval.',
-     'In test', 'since Aug 2026, for sales follow-up and invoices'),
-    ('Alibaba &middot; China', 'QwenWork',
-     'It writes documents, sends email, and keeps working by itself.',
-     'In test', 'since Aug 2026. Going into DingTalk, China&rsquo;s office chat app.'),
+# ---------------- 1 · the famous harnesses (overview + 1 card per harness, like "Types of AI") ----------------
+# HN fields: logo, maker, country, name, overview line, best for (overview), think of it like,
+#            facts [(label, value)] x4, example (big, caption, source), good at [2], watch out [2], use in your company
+HN = [
+    dict(logo=['claudecode.svg', 'codex.svg'], maker='Anthropic &middot; OpenAI', country='US', name='Claude Code &amp; Codex',
+         line='Coding agents: they write, test and fix software.', best='Building and fixing software',
+         like='A senior programmer on call: you describe the tool, it builds and tests it.',
+         facts=[('Since', '2025'), ('Price', 'From US$20 a month'), ('Runs on', 'Your computer or their cloud'), ('Users', 'Codex: 5 million+ a week')],
+         example=('80%+', 'of Anthropic&rsquo;s own new code is now written by Claude.', 'Anthropic, May 2026 &middot; company-reported'),
+         uses=[('Fixing and improving software', '26% of Claude Code use'), ('Building new software and features', '25% of Claude Code use'), ('Office files: reports, spreadsheets, data', 'office users of both')],
+         basis='Anthropic and OpenAI data, 2026', use='Build your own tool, like a stock-check page for the sales team.'),
+    dict(logo='grokbot.svg', maker='xAI', country='US', name='Grok Bot',
+         line='An AI teammate with its own computer in the cloud.', best='Sales follow-up and customer records',
+         like='A remote assistant with his own laptop, who calls you only to approve.',
+         facts=[('Since', 'Aug 2026'), ('Price', 'From US$30 a month'), ('Runs on', 'Its own cloud computer'), ('Works in', 'Slack, Teams, video calls')],
+         example=('24/7', 'It keeps working after you log off, and comes back when it needs a yes.', 'xAI, Nov 2026', 'HOW IT WORKS'),
+         uses=[('Sales outreach: research and draft messages', ''), ('Updating customer records after calls', ''), ('Matching invoices and expenses to orders', '')],
+         basis='xAI&rsquo;s own use-case list', use='Every night, match supplier invoices to POs and flag mismatches.'),
+    dict(logo='qwen.svg', maker='Alibaba', country='China', name='QwenWork',
+         line='An office agent, built into the DingTalk office chat app.', best='Chat summaries and weekly reports',
+         like='A secretary who reads every group chat and writes the minutes.',
+         facts=[('Since', 'Aug 2026, still in test'), ('Price', 'Monthly plan + credits'), ('Runs on', 'Alibaba Cloud'), ('Users', '30 million in month 1')],
+         example=('2 days &rarr; 5 min', 'Changan Automobile: a wiring calculation for a car.', 'Alibaba, Sep 2026 &middot; company-reported'),
+         uses=[('Summarising group chats and meetings', ''), ('Writing weekly reports and slides', ''), ('Asking questions about sales data', '')],
+         basis='Alibaba&rsquo;s own scenario list', use='Turn today&rsquo;s group chats into action items for each staff.'),
+    dict(logo='muse.svg', maker='Meta', country='US', name='Muse', new=True,
+         line='A personal agent that lives inside WhatsApp.', best='Shopping, email and bookings',
+         like='A personal assistant you simply message on WhatsApp.',
+         facts=[('Since', 'Sep 2026'), ('Price', 'Free, or US$20 a month'), ('Runs on', 'Meta&rsquo;s cloud computer'), ('In Malaysia', 'Not yet')],
+         example=('Singapore', 'Its first market in Southeast Asia, since 28 Oct 2026.', 'Meta, Oct 2026', 'WHERE IT IS'),
+         uses=[('Online shopping and checkout', ''), ('Email and calendar', ''), ('Booking travel and filling in forms', '')],
+         basis='Meta&rsquo;s launch list', use='Not for company work yet. Watch it: WhatsApp is where your orders come in.'),
 ]
-slide('22-harness-names', 'The famous harnesses', SEC[2], 'light', 'data-sparks="none"', MIN_CSS + RW_CSS + '''
-.hc { display:grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 30px; flex:1; min-height: 0; }
-.hc > div { display:flex; flex-direction:column; padding: 26px 28px 24px; border-radius: 26px; background: #fff; box-shadow: 0 0 0 1px var(--line), 0 30px 50px -40px rgba(2,34,31,.45); }
-.hc small { font-family: var(--mono); font-size: 20px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--green); }
-.hc h3 { font-size: 46px; font-weight: 800; letter-spacing: -.03em; margin-top: 8px; }
-.hc p { text-wrap: balance; font-size: 29px; line-height: 1.34; color: var(--ink-2); margin-top: 12px; }
-.hc .ft { margin-top: auto; padding-top: 16px; border-top: 3px solid var(--ink); min-height: 176px; }
-.hc .ft b { display:block; font-size: 46px; font-weight: 800; letter-spacing: -.03em; color: var(--green); white-space: nowrap; }
-.hc .ft span { display:block; text-wrap: balance; font-size: 25px; line-height: 1.3; color: var(--ink-2); margin-top: 4px; }
-''', '''
+HN_CSS = '''
+.hv .lgs { display:flex; gap: 12px; }
+.hv { display:grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; margin-top: 44px; transform-origin: 50% 0;
+  transition: transform 1.1s cubic-bezier(.2,.75,.15,1), opacity .9s ease; }
+body:not([data-s="0"]) .hv { transform: translateY(-14px) scale(.94); opacity: .2; }
+body:not([data-s="0"]) .bar, body:not([data-s="0"]) .srcs { opacity: 0; transition: opacity .5s; }
+.hv > div { display:flex; flex-direction:column; padding: 28px 26px 26px; border-radius: 26px; background: #fff; box-shadow: 0 0 0 1px var(--line), 0 30px 50px -40px rgba(2,34,31,.45); }
+.hv .lg { width: 84px; height: 84px; border-radius: 22px; background: #F4F6F5; display:grid; place-items:center; }
+.hv .lg img { width: 54px; height: 54px; }
+.hv small { display:block; font-family: var(--mono); font-size: 18px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); margin-top: 22px; }
+.hv h3 { font-size: 42px; font-weight: 800; letter-spacing: -.03em; line-height: 1.05; margin-top: 6px; }
+.hv p { font-size: 27px; line-height: 1.32; color: var(--ink-2); margin-top: 12px; text-wrap: balance; }
+.hv .bf { margin-top: auto; padding-top: 18px; border-top: 2px solid var(--line); }
+.hv .bf span { display:block; font-family: var(--mono); font-size: 17px; font-weight: 700; letter-spacing: .12em; color: var(--green); }
+.hv .bf b { display:block; font-size: 26px; line-height: 1.3; font-weight: 700; color: var(--ink); margin-top: 4px; text-wrap: balance; }
+.hv > div.new { box-shadow: 0 0 0 3px var(--green), 0 30px 50px -40px rgba(2,34,31,.45); position:relative; }
+.hv .new em { position:absolute; top: -16px; right: 22px; font-style: normal; font-size: 17px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #fff; background: var(--green); padding: 6px 12px; border-radius: 8px; }
+''' + AA_CARD_CSS + '''
+.stg { top: 300px; bottom: 96px; }
+.card { grid-template-columns: 640px 1fr; gap: 54px; padding: 34px 54px 34px 34px; }
+.hs { width: 100%; height: 100%; display:flex; flex-direction:column; gap: 18px; padding: 30px; }
+.hs .id { display:flex; align-items:center; gap: 16px; }
+.hs .id i { flex:none; width: 112px; height: 112px; border-radius: 30px; background: #fff; display:grid; place-items:center; box-shadow: 0 0 0 1px var(--line), 0 20px 34px -24px rgba(2,34,31,.5); }
+.hs .id img { width: 72px; height: 72px; }
+.hs .id b { display:block; font-size: 30px; font-weight: 800; } .hs .id span { display:block; font-size: 24px; color: var(--ink-2); margin-top: 2px; }
+.hs dl { display:grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.hs dl div { padding: 12px 16px; border-radius: 14px; background: #fff; box-shadow: 0 0 0 1px var(--line); }
+.hs dt { font-family: var(--mono); font-size: 16px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
+.hs dd { font-size: 24px; font-weight: 700; line-height: 1.25; margin-top: 2px; }
+.hs .ex { margin-top: auto; padding: 20px 24px; border-radius: 20px; background: var(--ink); color: var(--on-dark); }
+.hs .ex small { display:block; font-family: var(--mono); font-size: 16px; font-weight: 700; letter-spacing: .14em; color: var(--on-dark-3); }
+.hs .ex b { display:block; font-size: 52px; font-weight: 800; letter-spacing: -.03em; color: var(--neon); line-height: 1.05; margin-top: 6px; }
+.hs .ex p { font-size: 23px; line-height: 1.3; margin-top: 6px; } .hs .ex p span { display:block; font-size: 17px; color: var(--on-dark-3); margin-top: 6px; font-family: var(--mono); }
+.tx h2 { font-size: 60px; }
+.like p { font-size: 27px; }
+.pc { margin-top: 16px; } .pc small { display:block; font-family: var(--mono); font-size: 17px; font-weight: 700; letter-spacing: .14em; }
+.pc ul { list-style: none; margin-top: 6px; display:grid; gap: 6px; }
+.pc li { display:flex; gap: 12px; font-size: 25px; line-height: 1.3; color: var(--ink); }
+.pc li i { flex:none; width: 30px; height: 30px; border-radius: 50%; display:grid; place-items:center; margin-top: 2px; }
+.pc.pg small { color: var(--green); } .pc.pg li i { background: var(--mint); color: var(--green); }
+.pc.pw small { color: #B4451F; } .pc.pw li i { background: #FFF1DC; color: #B4451F; }
+.use { font-size: 27px; line-height: 1.3; }
+.mu { margin-top: 30px; } .mu small { display:block; font-family: var(--mono); font-size: 17px; font-weight: 700; letter-spacing: .14em; color: var(--green); }
+.mu small span { color: var(--ink-3); letter-spacing: .04em; text-transform: none; font-weight: 600; }
+.mu ol { list-style: none; margin-top: 8px; display:grid; gap: 4px; }
+.mu li { display:grid; grid-template-columns: 40px 1fr auto; align-items:center; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 28px; font-weight: 650; color: var(--ink); }
+.mu li i { width: 36px; height: 36px; border-radius: 50%; display:grid; place-items:center; font-style: normal; font-size: 19px; font-weight: 800; background: var(--ink); color: var(--neon); }
+.mu li em { font-style: normal; font-size: 20px; font-weight: 700; color: var(--green); white-space: nowrap; }
+.rw { margin-top: 18px; }
+'''
+def _hn_cards():
+    out = ''
+    for k, h in enumerate(HN):
+        dots = ''.join('<i class="%s"></i>' % ('on' if j == k else '') for j in range(len(HN)))
+        facts = ''.join('<div><dt>%s</dt><dd>%s</dd></div>' % f for f in h['facts'])
+        uses = ''.join('<li><i>%d</i><span>%s</span>%s</li>' % (n + 1, t, ('<em>%s</em>' % st) if st else '') for n, (t, st) in enumerate(h['uses']))
+        big, cap, src, *lab = h['example']
+        lgs = h['logo'] if isinstance(h['logo'], list) else [h['logo']]
+        out += ('<div class="dt" data-k="%d"><div class="fl"><div class="card">'
+                '<div class="stage"><div class="hs"><div class="id">%s<div><b>%s</b><span>%s</span></div></div>'
+                '<dl>%s</dl><div class="ex"><small>%s</small><b>%s</b><p>%s<span>%s</span></p></div></div></div>'
+                '<div class="tx"><div class="top"><small>HARNESS %d OF %d</small><span class="dots">%s</span></div><h2>%s</h2>'
+                '<div class="like"><small>THINK OF IT LIKE</small><p>%s</p></div>'
+                '<div class="mu"><small>MOST USED FOR <span>&middot; %s</span></small><ol>%s</ol></div></div></div></div></div>'
+                % (k + 1, ''.join('<i><img src="../assets/logos/%s" alt=""></i>' % x for x in lgs), h['maker'], h['country'], facts, lab[0] if lab else 'REAL EXAMPLE', big, cap, src,
+                   k + 1, len(HN), dots, h['name'], h['like'], h['basis'], uses))
+    return out
+slide('22-harness-names', 'The famous harnesses', SEC[2], 'light', 'data-sparks="none"', MIN_CSS + RW_CSS + HN_CSS, '''
 <div class="mk u" style="--d:.05s">The harness, in the real world</div>
-<h1 class="mt u" style="--d:.15s">4 names you will hear. <em>All 4 are harnesses.</em></h1>
+<h1 class="mt u" style="--d:.15s">4 kinds you will hear about. <em>All are harnesses.</em></h1>
 <p class="ml u" style="--d:.3s">A harness = a rented AI brain + the setup: <b>tools, memory, rules, permission.</b></p>
-<div class="hc">''' + ''.join(
-    '<div class="u" style="--d:%.2fs"><small>%s</small><h3>%s</h3><p>%s</p><div class="ft"><b>%s</b><span>%s</span></div></div>'
-    % (.5 + k * .18, mk_, nm, ln, big, cap) for k, (mk_, nm, ln, big, cap) in enumerate(HN)) + '''</div>
-<div class="bar u" style="--d:1.4s"><i>''' + ic('<path d="M5 12h14M13 6l6 6-6 6"/>', 30, 2.4) + '''</i><span>In 2026, all 4 are aimed at <em>office work</em>, not only at programmers.</span></div>
-<p class="srcs uf" style="--d:1.7s">Sources: Anthropic, data to May 2026 &middot; Axios, Jun 2026 &middot; xAI, Aug 2026 &middot; Alibaba, Aug 2026</p>
+<div class="hv">''' + ''.join(
+    '<div class="u%s" style="--d:%.2fs">%s<div class="lgs">%s</div><small>%s &middot; %s</small><h3>%s</h3><p>%s</p><div class="bf"><span>BEST FOR</span><b>%s</b></div></div>'
+    % (' new' if h.get('new') else '', .5 + k * .15, '<em>New</em>' if h.get('new') else '', ''.join('<span class="lg"><img src="../assets/logos/%s" alt=""></span>' % x for x in (h['logo'] if isinstance(h['logo'], list) else [h['logo']])), h['maker'], h['country'], h['name'], h['line'], h['best'])
+    for k, h in enumerate(HN)) + '''</div>
+<div class="bar u" style="--d:1.4s"><i>''' + ic('<path d="M5 12h14M13 6l6 6-6 6"/>', 30, 2.4) + '''</i><span>In 2026, all of them are aimed at <em>office work</em>, not only at programmers.</span></div>
+<div class="stg">''' + _hn_cards() + '''</div>
+<script>
+(function () {
+  var B = document.body, cards = [].slice.call(document.querySelectorAll('.dt'));
+  function set(n) {
+    B.dataset.s = String(n);
+    cards.forEach(function (c) {
+      var k = +c.dataset.k;
+      c.classList.toggle('past', k < n); var was = c.classList.contains('on');
+      c.classList.toggle('on', k === n);
+      if (k === n && !was) { c.classList.remove('go'); void c.offsetWidth; c.classList.add('go'); }
+      if (k !== n) c.classList.remove('go');
+    });
+  }
+  set(0);
+  addEventListener('message', function (e) { if (e.data && typeof e.data.deckStep === 'number') set(e.data.deckStep); });
+})();
+</script>
 ''',
-"\"Brain plus setup equals the harness. You may have heard these 4 names in the news. Claude Code. Codex. Grok Bot. QwenWork. They are the same thing: a harness. A rented AI brain, plus the setup.\n\nClaude Code, from Anthropic in the US. You give it a goal. It does the work, checks it, and fixes its own mistakes. Anthropic says more than 80% of its own software is now written by Claude.\n\nCodex, from OpenAI, the makers of ChatGPT. By June this year, more than 5 million people used it every week, and 20% were not programmers.\n\nGrok Bot, from Elon Musk's xAI. Each one gets its own computer. You give it work, you walk away, and it comes back when it needs your approval. It is in test since August, for sales follow-up and invoices.\n\nQwenWork, from Alibaba in China. It writes documents, sends email, and keeps working by itself. Also in test since August, and going into DingTalk, the office chat app that more than 20 million organisations in China use.\n\n[Point at the bar] This is what matters for you. In 2026, all 4 are aimed at office work, not only at programmers. The big AI companies no longer want to sell you a chatbot. They want to sell you a worker.\"\n\nNote: numbers are reported by the companies. Sources are in research/agent-harness-facts.md.\nNext: \"And the newest idea is this: an agent that does not wait for you.\"")
+"\"You will hear these names in the news: Claude Code, Codex, Grok Bot, QwenWork and Muse. They look different, but they are the same thing: a harness. A rented AI brain, plus the setup. They come in 4 kinds. Let me open them 1 by 1, with what people actually use them for.\"\n\n(Next) Claude Code from Anthropic and Codex from OpenAI, the makers of ChatGPT: \"These 2 are the same kind of product: coding agents. Think of a senior programmer on call. You describe the tool, it builds it, tests it and fixes it. Anthropic published real usage data: about a quarter of Claude Code work is fixing and improving software, and another quarter is building new software. Anthropic says more than 80% of its own new code is now written by Claude. Codex has more than 5 million users a week. And office staff use both for reports, spreadsheets and data.\"\n\n(Next) Grok Bot, from Elon Musk's xAI: \"A remote assistant with his own laptop. Each bot has its own computer in the cloud, keeps working after you log off, and calls you only when it needs a yes. xAI's own list of uses starts with sales: research the prospects and draft the messages. Then updating customer records after calls, and matching invoices to orders.\"\n\n(Next) QwenWork, from Alibaba in China: \"A secretary inside DingTalk, the office chat app. 30 million users in its first month. Its top uses: summarising group chats and meetings, writing weekly reports and slides, and answering questions about your sales data.\"\n\n(Next) Muse, from Meta, the newest: \"A personal assistant you simply message on WhatsApp. People use it to shop online, handle email and calendar, and book travel or fill in forms. It is for 1 person, not for a company, and it is not in Malaysia yet. But watch this space: WhatsApp is where your orders come in.\"\n\nThis slide has 4 extra Next presses; each card flies in, like the 5 types of AI.\nNote: only Claude has real usage data; Codex figures are from OpenAI; the other 3 lists are the makers' own. Prices are in US dollars and change often. Sources: research/agent-harness-facts.md.\nNext: \"So where does SuDu fit? SuDu is a harness too.\"")
 
 # ---------------- 2 · always-on agent ----------------
 AO_WAKE = [  # icon, how it wakes up, example
@@ -3562,32 +3671,34 @@ slide('22-always-on', 'Always-on agent', SEC[2], 'dark', 'data-sparks="none"', M
 "\"The newest idea has a name: the always-on agent. A chatbot waits for your message. If you do not type, nothing happens. An always-on agent wakes itself up, in 3 ways.\n\nBy the clock: every morning at 8, send me yesterday's sales. When something arrives: a customer orders on WhatsApp, and it starts. By a goal: follow up this invoice until it is paid. That may take 3 days and 4 messages. It keeps going.\n\n[Point at the night] Picture 1 night at a distributor. 11:42 pm, Jaya Grocer orders on WhatsApp. The Sales Order is ready for your OK. 2 am, Milo will finish on Friday. The order to the supplier is ready for your OK. 6:30 am, Kedai Ali is 45 days late. A reminder is ready to send at 9. At 8 am you wake up. 3 things wait, and you say yes or no. Nobody worked overtime.\n\nIs this real? In China, Meituan gave restaurants an AI receptionist for the phone. In 234,000 restaurants, it answered 595,000 calls between 10 pm and 6 am, when no staff is there to pick up.\"\n\nNote: the night is an example, not a customer story. The Meituan number is real (Xinhua, 11 Feb 2026).\nNext: \"So who is really using agents for work? The US first, then China.\"")
 
 # ---------------- 3 · who uses agents: United States ----------------
-US_CASES = [  # big number, unit line, company, industry, the job
-    ('32 sec', 'to send a price quote', 'C.H. Robinson', 'Transport company', 'An agent reads the customer&rsquo;s email and replies with a price.'),
-    ('4 days', 'faster to get paid', 'Intuit QuickBooks', 'Accounting software', 'An agent follows up unpaid invoices. Average for small businesses that use it.'),
-    ('63%', 'answered without staff', 'Salesforce', 'Customer service', 'An agent took 2.6 million customer questions in about 1 year.'),
-    ('24 hours', 'not 2 to 3 days', 'Anthropic', 'Legal team', 'Marketing checks its own content with AI before the lawyers see it.'),
+US_CASES = [  # logo, logo height, big number, unit line, company, country and industry, the job. Client companies only (no AI vendors).
+    ('chrobinson.svg', 36, '32 sec', 'to send a price quote', 'C.H. Robinson', 'US &middot; freight', 'Agents reply to price requests and key in 5,500 orders a day.'),
+    ('dbs.svg', 40, '9 in 10', 'questions answered, no call needed', 'DBS Bank', 'Singapore &middot; bank', 'Its AI assistant serves 10 million+ customers, day and night.'),
+    ('lemvigh-muller.png', 52, '100,000+', 'supplier confirmations checked', 'Lemvigh-M&uuml;ller', 'Denmark &middot; wholesaler', 'A building-materials distributor. Agents check each one against the PO.'),
+    ('panasonic.svg', 26, '788,000 hrs', 'of office work saved in 1 year', 'Panasonic Connect', 'Japan &middot; electronics', 'Office and back-office work, across 11,800 staff.'),
+    ('midea.png', 40, '15 min &rarr; 30 sec', 'quality check on the first unit', 'Midea', 'China &middot; appliance maker', '14 AI agents run its washing-machine factory in Jingzhou.'),
+    ('pingan.png', 30, '80%+', 'of customer service done by AI agents', 'Ping An', 'China &middot; insurance, bank', 'People take the hard cases. AI takes the rest.'),
 ]
-slide('22-agents-us', 'Agents at work: United States', SEC[2], 'light', 'data-sparks="none"', MIN_CSS + RW_CSS + '''
-.uc { display:grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 30px; flex:1; min-height: 0; }
-.uc > div { display:flex; flex-direction:column; padding: 26px 28px 24px; border-radius: 26px; background: #fff; box-shadow: 0 0 0 1px var(--line), 0 30px 50px -40px rgba(2,34,31,.45); }
-.uc .n { font-size: 78px; font-weight: 800; letter-spacing: -.04em; line-height: 1; color: var(--green); white-space: nowrap; }
-.uc .nu { font-size: 28px; font-weight: 650; color: var(--ink); margin-top: 8px; }
-.uc p { text-wrap: balance; font-size: 29px; line-height: 1.36; color: var(--ink-2); margin-top: 20px; }
-.uc .who { margin-top: auto; padding-top: 16px; border-top: 3px solid var(--ink); }
-.uc .who b { display:block; font-size: 32px; font-weight: 800; letter-spacing: -.02em; }
-.uc .who small { display:block; font-family: var(--mono); font-size: 20px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--green); margin-top: 4px; }
+slide('22-agents-us', 'Agents at work: real companies', SEC[2], 'light', 'data-sparks="none"', MIN_CSS + RW_CSS + '''
+.uc { display:grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: 1fr 1fr; gap: 18px; margin-top: 24px; flex:1; min-height: 0; }
+.uc > div { display:flex; flex-direction:column; padding: 18px 24px 16px; border-radius: 22px; background: #fff; box-shadow: 0 0 0 1px var(--line), 0 24px 40px -34px rgba(2,34,31,.45); min-height: 0; }
+.uc .tp { display:flex; align-items:center; justify-content:space-between; gap: 12px; height: 52px; }
+.uc .tp img { display:block; width: auto; max-width: 260px; object-fit: contain; }
+.uc .tp small { font-family: var(--mono); font-size: 17px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--green); white-space: nowrap; }
+.uc .n { font-size: 54px; font-weight: 800; letter-spacing: -.035em; line-height: 1; color: var(--green); white-space: nowrap; margin-top: 12px; }
+.uc .nu { font-size: 24px; font-weight: 700; color: var(--ink); margin-top: 6px; }
+.uc p { font-size: 22px; line-height: 1.32; color: var(--ink-2); margin-top: auto; padding-top: 10px; border-top: 1px solid var(--line); }
+.bar { margin-top: 16px; padding: 14px 26px; font-size: 28px; }
 ''', '''
-<div class="mk u" style="--d:.05s">Agents at work &middot; United States</div>
-<h1 class="mt u" style="--d:.15s">In the US, agents already do <em>office work</em></h1>
-<p class="ml u" style="--d:.3s">Quotations, collections, customer service: <b>the same jobs your office does.</b></p>
+<div class="mk u" style="--d:.05s">Agents at work &middot; US, Singapore, Europe, Japan, China</div>
+<h1 class="mt u" style="--d:.15s">Real companies already use agents for <em>office work</em></h1>
 <div class="uc">''' + ''.join(
-    '<div class="u" style="--d:%.2fs"><div class="n">%s</div><div class="nu">%s</div><p>%s</p><div class="who"><b>%s</b><small>%s</small></div></div>'
-    % (.5 + k * .18, n, nu, job, co, ind) for k, (n, nu, co, ind, job) in enumerate(US_CASES)) + '''</div>
-<div class="bar u" style="--d:1.4s"><i>''' + ic('<path d="M7 8h10M7 12h7"/><path d="M4 4h16v13H9l-5 4z"/>', 30, 2.2) + '''</i><span>Shopify&rsquo;s rule for every manager: before you ask for more staff, <em>show why AI cannot do the job.</em></span></div>
-<p class="srcs uf" style="--d:1.7s">Sources: C.H. Robinson, Mar 2026 &middot; Intuit, Oct 2026 &middot; Salesforce, Jan 2026 &middot; Anthropic, Dec 2025 &middot; Shopify CEO memo, Apr 2025</p>
+    '<div class="u" style="--d:%.2fs"><div class="tp"><img src="../assets/logos/%s" style="height:%dpx" alt="%s"><small>%s</small></div><div class="n">%s</div><div class="nu">%s</div><p>%s</p></div>'
+    % (.4 + k * .12, lg, lh, co, ind, n, nu, job) for k, (lg, lh, n, nu, co, ind, job) in enumerate(US_CASES)) + '''</div>
+<div class="bar u" style="--d:1.3s"><i>''' + ic('<path d="M7 8h10M7 12h7"/><path d="M4 4h16v13H9l-5 4z"/>', 30, 2.2) + '''</i><span>Shopify&rsquo;s rule for every manager: before you ask for more staff, <em>show why AI cannot do the job.</em></span></div>
+<p class="srcs uf" style="--d:1.6s">Sources: C.H. Robinson 2025 &middot; DBS 2026 &middot; SAP on Lemvigh-M&uuml;ller 2026 &middot; Panasonic 2026 &middot; Midea, Ping An via Chinese press 2026 &middot; Shopify 2025</p>
 ''',
-"\"So who is really using agents for work? Start with the US. I picked jobs you know, not programming.\n\nC.H. Robinson, a big transport company. A customer emails to ask for a price. An agent reads the email and replies with the price in 32 seconds. Think how long a quotation takes in your office.\n\nIntuit QuickBooks, accounting software for small businesses. An agent follows up unpaid invoices. Customers who use it get paid 4 days faster on average.\n\nSalesforce put an agent on its own customer service. 2.6 million customer questions in about 1 year, and 63% were answered without staff. The other 37% still went to people. Remember that.\n\nAnd Anthropic's legal team. Marketing checks its own content with AI before the lawyers see it. The wait went from 2 to 3 days down to 24 hours.\n\n[Point at the bar] And this is how bosses there now think. The CEO of Shopify told every manager: before you ask me for more staff, show me why AI cannot do the job. Notice what he did not say. He did not say fire people. He said: check AI first.\"\n\nNote: all numbers are reported by the companies themselves. Salesforce and Intuit also sell these products.\nNext: \"That is America. Now China.\"")
+"\"So who is really using agents for work? Not the AI companies: their customers. Real companies in the US, Singapore, Europe, Japan and China, doing jobs your office does.\n\nC.H. Robinson, a big US transport company. A customer emails to ask for a price. An agent reads the email and replies with a quote in 32 seconds. Agents also key in 5,500 orders a day. Think how long a quotation takes in your office.\n\nDBS Bank, right next door in Singapore. Its AI assistant serves more than 10 million customers, day and night, and 9 in 10 questions are answered with no need to call. Business clients called and emailed customer service 7% less.\n\nLemvigh-Müller, a steel and building-materials wholesaler in Denmark. A distributor, like many of you. Every day suppliers send order confirmations by email and PDF. Agents read each one and check it against the PO: price, quantity, date. More than 100,000 confirmations now go through the agents, and it frees the work of 3 to 4 staff.\n\nAnd Panasonic Connect in Japan. AI took over office and back-office work across 11,800 staff, and saved 788,000 hours in 1 year. That is 3.4% of all working hours, double the year before.\n\nAnd China. Midea, the appliance maker: 14 AI agents run its washing-machine factory in Jingzhou, and the quality check on the first unit of each run went from 15 minutes to 30 seconds. Ping An, the insurance and banking group: AI agents now handle more than 80% of its customer service. People take the hard cases. And China's government has a target: over 70% take-up of AI agents and smart devices by 2027.\n\n[Point at the bar] And this is how bosses now think. The CEO of Shopify told every manager: before you ask me for more staff, show me why AI cannot do the job. Notice what he did not say. He did not say fire people. He said: check AI first.\"\n\nNote: all numbers are reported by the companies themselves, not audited. Lemvigh-Müller's figures come from SAP, its software supplier. Panasonic's saving is mostly from its in-house AI assistant.\nNext: \"So what does this mean for your company? Here is the map.\"")
 
 # ---------------- 4 · who uses agents: China ----------------
 CN_CASES = [  # company, who, the job, before, after
@@ -3621,78 +3732,181 @@ slide('22-agents-china', 'Agents at work: China', SEC[2], 'light', 'data-sparks=
 ''',
 "\"Now China. Here it goes from the big factory down to the small shop.\n\nTencent has an office agent called WorkBuddy. At 1 machinery maker, preparing a price quotation took at least 1 and a half days. Now: 3 to 5 minutes. Every trader in this room does quotations.\n\nMeituan, the food delivery company. It gave restaurant owners an AI adviser. 549,000 restaurants use it, and 80% of them are small and medium businesses. A business question that took about 1 hour to answer now takes 2 minutes.\n\nMidea, the appliance maker. In its washing-machine factory, 14 agents work on the production line. The quality check on the first unit made took 15 minutes. Now it takes 30 seconds.\n\nAnd Ping An, insurance and banking. AI agents now handle more than 80% of its customer service.\n\n[Point at the bar] And the government has set a national target for AI agents and smart devices: over 70% take-up by 2027. That is next year.\"\n\nNote: these are company cases, reported by Chinese media. The 70% target is from the State Council's AI+ plan (Aug 2025); it counts AI agents and smart devices together.\nNext: \"But I will be honest with you. Not every story ends well.\"")
 
+# ---------------- the AI Agent map: which roles in an SME an agent can take (1 page to photograph) ----------------
+# Levels: a = AI does it, a person approves · b = AI helps, a person decides · c = stays human (AI only does the paperwork).
+# Role levels: research/agent-harness-facts.md "Role map" (Microsoft Research AI-applicability scores, ILO, Anthropic, WEF, Gartner)
+# plus SuDu's own use-case catalogue (Desktop/SuDu Agent Use Cases v3). Exposure is not job loss.
+AM_ROOMS = [  # (department, entry arrow or '', [(level, role, exactly what the agent takes)], what you keep)
+    ('Sales', 'Customers', [('a', 'Order desk', 'WhatsApp order &rarr; Sales Order draft. Answers &ldquo;ada stock?&rdquo;'),
+                            ('b', 'Sales rep', 'Drafts quotations, chases quiet quotes, upsell list'),
+                            ('a', 'Sales coordinator', 'Daily sales report, monthly commission')], 'Prices below floor, deals, relationships'),
+    ('Purchasing', 'Suppliers', [('b', 'Buyer', 'Reorder list, compares supplier quotes, drafts PO'),
+                                 ('a', 'Purchase clerk', 'Keys in GRN and supplier bills, chases late goods')], 'Choosing suppliers, issuing POs'),
+    ('Finance &amp; accounts', '', [('a', 'Collections', 'Overdue reminders, statements, records payments'),
+                                    ('a', 'Accounts clerk', 'Matches bank-ins, checks bills vs PO and GRN'),
+                                    ('b', 'Accountant', 'Month-end close drafts, SST checks')], 'Releasing money, credit, sign-off'),
+    ('Warehouse &amp; delivery', '', [('b', 'Storekeeper', 'Morning stock check, reorder alerts, count lists'),
+                                      ('b', 'Logistics', 'Tomorrow&rsquo;s routes, signed-DO follow-up'),
+                                      ('c', 'Picker, driver', 'Physical work. AI sends pick lists, DO reminders')], 'Picking, counting, driving'),
+    ('Production &amp; QC', '', [('b', 'Planner', 'Sales Order &rarr; production job, material shortages'),
+                                 ('c', 'Operator, QC', 'Machine work. AI writes the daily output report')], 'Running machines, QC release'),
+    ('HR &amp; admin', '', [('a', 'Admin clerk', 'Data entry, filing documents, letters'),
+                            ('a', 'Payroll', 'Payslips, EPF, SOCSO, EIS'),
+                            ('b', 'HR exec', 'CV screening, interview scheduling')], 'Hiring, staff issues'),
+    ('Marketing', '', [('a', 'Content', 'Promo messages, captions, product write-ups'),
+                       ('b', 'Marketing exec', 'Promotion lists, campaign results')], 'Brand voice, final OK'),
+    ('Management', '', [('b', 'Managers', 'Daily sales, stock and collection summary'),
+                        ('c', 'Owner', 'Gets a morning briefing. Approves the big things.')], 'Decisions, people, risk'),
+    ('IT', '', [('b', 'IT support', 'Password resets, how-to answers, user accounts')], 'Security, choosing systems'),
+]
+AM_LEVELS = [('a', 'AI does it, you approve'), ('b', 'AI helps, you decide'), ('c', 'Stays human')]
+AM_FACTS = [  # big, line, source
+    ('4.2 million', 'Malaysians (28%) in the highest AI-exposure jobs', 'ISIS Malaysia, Jul 2025'),
+    ('620,000', 'Malaysian jobs highly affected by AI and digital in 3&ndash;5 years', 'TalentCorp, Nov 2024'),
+    ('25&ndash;35%', 'less demand for data-entry, bookkeeping, payroll clerks', 'WEF Future of Jobs, 2025'),
+    ('67%', 'of data-entry tasks already done with AI', 'Anthropic, Mar 2026'),
+]
+def _am_rooms():
+    out = ''
+    for k, (dept, door, roles, keep) in enumerate(AM_ROOMS):
+        rs = ''.join('<li class="%s"><i></i><div><b>%s</b><span>%s</span></div></li>' % (lv, r, t) for lv, r, t in roles)
+        nA = sum(1 for lv, *_ in roles if lv == 'a')
+        out += ('<section class="rm u" style="--d:%.2fs">%s<h3>%s</h3><ul>%s</ul><p class="kp"><em>You keep:</em> %s</p></section>'
+                % (.45 + k * .07, ('<span class="door">&larr; %s</span>' % door) if door else '', dept, rs, keep))
+    return out
+slide('22-agent-map', 'The AI Agent map', SEC[2], 'light', 'data-sparks="none"', MIN_CSS + '''
+.slide { padding-top: 66px; padding-bottom: 92px; }
+.hd2 { display:flex; align-items:flex-end; justify-content:space-between; gap: 30px; }
+.mt { font-size: 54px; white-space: nowrap; }
+.lgd { position:absolute; top: -17px; right: 24px; z-index: 2; display:flex; gap: 22px; padding: 0 14px; background: var(--paper, #FAFAF7); }
+.lgd span { display:flex; align-items:center; gap: 10px; font-size: 21px; font-weight: 700; white-space: nowrap; }
+.lgd i, .rm li > i { flex:none; width: 22px; height: 22px; border-radius: 6px; }
+.a > i, .lgd .a i { background: var(--green); }
+.b > i, .lgd .b i { background: #fff; box-shadow: inset 0 0 0 3px var(--green); }
+.c > i, .lgd .c i { background: #C9D2CE; }
+.plan { position:relative; flex:1; min-height: 0; margin-top: 34px; display:grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr);
+  border: 4px solid var(--ink); border-radius: 18px; background: #fff;
+  background-image: radial-gradient(rgba(2,34,31,.07) 1.2px, transparent 1.3px); background-size: 22px 22px; }
+.plan::before { content:"YOUR COMPANY"; position:absolute; top: -15px; left: 28px; padding: 0 12px; background: var(--paper, #FAFAF7); font-family: var(--mono); font-size: 18px; font-weight: 700; letter-spacing: .18em; color: var(--ink); }
+html[lang=zh-Hans] .plan::before { content:"你的公司"; letter-spacing: .1em; }
+.rm { position:relative; display:flex; flex-direction:column; padding: 12px 22px 10px; border-right: 2px solid var(--ink); border-bottom: 2px solid var(--ink); min-width: 0; }
+.rm:nth-of-type(3n) { border-right: 0; } .rm:nth-of-type(n+7) { border-bottom: 0; }
+.rm h3 { font-family: var(--mono); font-size: 19px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--green); }
+.rm ul { list-style: none; display:grid; gap: 5px; margin-top: 6px; }
+.rm li { display:flex; gap: 12px; align-items:flex-start; }
+.rm li > div { display:grid; grid-template-columns: 190px 1fr; align-items:baseline; gap: 10px; min-width: 0; }
+.rm li > i { margin-top: 2px; }
+.rm li b { display:block; font-size: 21px; font-weight: 800; letter-spacing: -.01em; line-height: 1.15; }
+.rm li span { display:block; font-size: 19px; line-height: 1.25; color: var(--ink-2); }
+.rm li.c b { color: var(--ink-3); }
+.kp { margin-top: auto; padding-top: 6px; border-top: 1.5px dashed #B9C3BE; font-size: 18px; font-weight: 650; color: var(--ink); line-height: 1.25; }
+.kp em { display:inline; font-style: normal; font-family: var(--mono); font-size: 14px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
+.door { position:absolute; right: 16px; top: 16px; font-family: var(--mono); font-size: 15px; font-weight: 700; letter-spacing: .04em; color: var(--ink-3); background: #EEF2F0; padding: 3px 9px; border-radius: 999px; }
+.fx2 { display:grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 14px; }
+.fx2 > div { display:flex; gap: 14px; align-items:center; padding: 10px 16px; border-radius: 14px; background: var(--ink); color: var(--on-dark); }
+.fx2 b { flex:none; font-size: 30px; font-weight: 800; letter-spacing: -.03em; color: var(--neon); white-space: nowrap; }
+.fx2 p { font-size: 17px; line-height: 1.3; } .fx2 p small { display:block; font-family: var(--mono); font-size: 13px; letter-spacing: .06em; color: var(--on-dark-3); margin-top: 3px; }
+''', '''
+<div class="mk u" style="--d:.05s">The AI Agent map</div>
+<h1 class="mt u" style="--d:.15s">Which jobs in your company can an <em>AI Agent</em> take?</h1>
+<div class="plan"><div class="lgd">''' + ''.join('<span class="%s"><i></i>%s</span>' % x for x in AM_LEVELS) + '''</div>''' + _am_rooms() + '''</div>
+<div class="fx2">''' + ''.join('<div class="u" style="--d:%.2fs"><b>%s</b><p>%s<small>%s</small></p></div>' % (1.3 + k * .12, a, b_, c) for k, (a, b_, c) in enumerate(AM_FACTS)) + '''</div>
+''',
+"\"This is the map of your company.\n\nEvery room is a department. In each room, the roles, and exactly what an AI Agent can take from them. 3 colours. Solid green: the AI does it, and you approve. Green outline: the AI helps, and the person still decides. Grey: the job stays human, and the AI only does the paperwork around it. At the bottom of each room: what you keep.\n\n[Top row] Sales: the order desk is solid green. A WhatsApp order becomes a Sales Order draft, and it answers ada stock. The sales coordinator too: the daily sales report and the monthly commission. The rep is outline: the AI drafts the quotations and chases the quiet ones, but prices and relationships stay with the rep. Purchasing: the purchase clerk is solid green, keying in goods received and supplier bills and chasing late goods; the buyer still chooses the supplier. Finance: collections and the accounts clerk are solid green: reminders, statements, matching bank-ins, checking each supplier bill against the PO and GRN, preparing payment vouchers. Releasing money stays with you.\n\n[Middle row] Warehouse and production are mostly outline and grey. The work is physical. The AI does the morning stock check, the routes, the production job from the Sales Order, and the daily output report. HR and admin: data entry and payroll are solid green.\n\n[Point at the bottom] And this is not only overseas. ISIS Malaysia found 4.2 million Malaysian workers, 28%, are in the highest AI-exposure group, clerical jobs most of all. TalentCorp expects 620,000 Malaysian jobs to be highly affected in 3 to 5 years.\n\nNotice the pattern. The AI takes the typing, the checking and the chasing. You keep the decisions, the money and the relationships. Look at your own company: which room has the most solid green? Start there.\"\n\nNote: these numbers measure exposure, not job loss. The role levels come from Microsoft Research's AI-applicability scores, Anthropic's usage data and SuDu's own use-case catalogue. There is no Malaysia figure by role.\nNext: \"Now, let me ask you to imagine something.\"")
+
 # ---------------- 5 · the honest part: when it goes wrong ----------------
-LS_CASES = [  # when, headline, detail, what was missing, missing detail
-    ('Feb 2026', 'An agent deleted its owner&rsquo;s emails',
+LS_CASES = [  # when, what happened, detail, the lesson, what to ask for
+    ('Feb 2026', 'An AI agent deleted its owner&rsquo;s emails',
      'She typed STOP. It kept deleting. She works on AI safety at Meta.',
-     'A limit', 'Nothing limited what it could delete.'),
-    ('Apr 2026', 'An agent erased a company&rsquo;s data in 9 seconds',
-     'Records and backup copies, gone. The data was recovered later.',
-     'A lock', 'Rules were written. Nothing stopped it.'),
+     'Set limits', 'It may draft. It may never delete.'),
+    ('Apr 2026', 'An AI agent wiped a company&rsquo;s data in 9 seconds',
+     'Records and backups, gone. The data was recovered later.',
+     'Lock what matters', 'Records and money move only after your OK.'),
     ('2024 &ndash; 2025', 'Klarna let AI do the work of about 700 staff',
      '1 year later, the CEO said quality had dropped. It hired people again.',
-     'A person', 'Hard cases need a human.'),
+     'Keep a person', 'AI does the routine. People take the hard cases.'),
 ]
 slide('22-agent-lessons', 'When agents go wrong', SEC[2], 'dark', 'data-sparks="none"', MIN_CSS + RW_CSS + '''
 .ls { display:grid; grid-template-columns: repeat(3, 1fr); gap: 26px; margin-top: 30px; flex:1; min-height: 0; }
 .ls > div { display:flex; flex-direction:column; padding: 24px 30px 20px; border-radius: 26px; background: rgba(242,251,247,.05); box-shadow: inset 0 0 0 1.5px rgba(255,181,71,.38); }
 .ls small { font-family: var(--mono); font-size: 19px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #FFB547; }
-.ls h3 { font-size: 35px; font-weight: 800; letter-spacing: -.02em; line-height: 1.14; margin-top: 10px; }
+.ls h3 { font-size: 34px; font-weight: 800; letter-spacing: -.02em; line-height: 1.14; margin-top: 10px; }
 .ls p { text-wrap: balance; font-size: 28px; line-height: 1.36; color: #D5E6DE; margin-top: 14px; }
-.ls .m { margin-top: auto; padding-top: 16px; border-top: 2px solid rgba(242,251,247,.18); }
+.ls .m { margin-top: auto; padding-top: 16px; border-top: 2px solid rgba(242,251,247,.18); min-height: 186px; }
 .ls .m span { display:block; font-family: var(--mono); font-size: 20px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--on-dark); }
 .ls .m b { display:block; font-size: 44px; font-weight: 800; letter-spacing: -.02em; color: var(--neon); margin-top: 4px; }
 .ls .m em { display:block; font-style: normal; font-size: 27px; color: #D5E6DE; margin-top: 2px; }
 .bar img { width: 84px; height: 84px; flex:none; margin: -8px 0; }
+.bar span { font-size: 29px; }
 ''', '''
 <div class="mk u" style="--d:.05s">The honest part</div>
-<h1 class="mt u" style="--d:.15s">A clever brain, <em>with a weak harness</em></h1>
-<p class="ml u" style="--d:.3s">Gartner, a research firm, expects <b>more than 40%</b> of AI agent projects to be cancelled by 2027.</p>
+<h1 class="mt u" style="--d:.15s">3 times AI agents went wrong. <em>3 lessons for you.</em></h1>
+<p class="ml u" style="--d:.3s">The AI was clever enough. <b>The setup around it failed.</b></p>
 <div class="ls">''' + ''.join(
-    '<div class="u" style="--d:%.2fs"><small>%s</small><h3>%s</h3><p>%s</p><div class="m"><span>What was missing</span><b>%s</b><em>%s</em></div></div>'
+    '<div class="u" style="--d:%.2fs"><small>%s</small><h3>%s</h3><p>%s</p><div class="m"><span>The lesson</span><b>%s</b><em>%s</em></div></div>'
     % (.5 + k * .22, w, h, d, m, md) for k, (w, h, d, m, md) in enumerate(LS_CASES)) + '''</div>
-<div class="bar u" style="--d:1.5s"><img src="../assets/av/boss-facepalm.svg" alt=""><span>In all 3, the setup failed: <em>no limit, no lock, no person.</em></span></div>
-<p class="srcs uf" style="--d:1.8s">Sources: TechCrunch, Feb 2026 &middot; TechRepublic, Apr 2026 &middot; Entrepreneur, May 2025 &middot; Gartner, Jun 2025</p>
+<div class="bar u" style="--d:1.5s"><img src="../assets/av/boss-facepalm.svg" alt=""><span>Before you buy any AI agent, ask: <em>What can it never do? What needs my OK? Who takes over when it is unsure?</em></span></div>
+<p class="srcs uf" style="--d:1.8s">Sources: TechCrunch, Feb 2026 &middot; TechRepublic, Apr 2026 &middot; Entrepreneur, May 2025</p>
 ''',
-"\"I will be honest with you, because somebody selling AI should be. Not every story ends well. Gartner, a research firm, expects more than 40% of AI agent projects to be cancelled by 2027. Here are 3 real cases.\n\nFebruary this year. A woman let an AI agent help with her email. It started deleting her emails. She typed STOP. It kept deleting. And her job? She works on AI safety at Meta. If it can happen to her, it can happen to anyone. What was missing, as I read it: a limit. Nothing limited what it could delete.\n\nApril. A startup let an agent work on its real system. In 9 seconds it erased the company's records and the backup copies. They got the data back later, but imagine that morning. There were rules, written down. What was missing: a lock. Nothing stopped it.\n\nAnd Klarna, a big payment company in Europe. In 2024 it said its AI did the work of about 700 customer service staff. 1 year later the CEO said quality had dropped, and they started hiring people again. What was missing: a person for the hard cases.\n\n[Point at the bar] Look at all 3. The AI was clever enough. The setup around it failed. No limit, no lock, no person. So when somebody sells you AI, do not only ask which brain is inside. Ask: what is the harness?\"\n\nDo: pause after the question. It sets up the next slide.\nNote: the data case was reported in the press (Apr 2026); the company said the data was recovered.\nNext: \"So let me show you ours.\"")
+"\"I will be honest with you, because somebody selling AI should be. Not every story ends well. Here are 3 real cases, and what each one teaches you.\n\nFebruary this year. A woman let an AI agent help with her email. It started deleting her emails. She typed STOP. It kept deleting. And her job? She works on AI safety at Meta. If it can happen to her, it can happen to anyone. Lesson 1: set limits. It may draft. It may never delete.\n\nApril. A startup let an agent work on its real system. In 9 seconds it wiped the company's records and the backups. They got the data back later, but imagine that morning. Lesson 2: lock what matters. Records and money move only after your OK.\n\nAnd Klarna, a big payment company in Europe. In 2024 it said its AI did the work of about 700 customer service staff. 1 year later the CEO said quality had dropped, and they started hiring people again. Lesson 3: keep a person. AI does the routine; people take the hard cases.\n\n[Point at the bar] So in all 3, the AI was clever enough. The setup around it failed. Take these 3 questions home. Before you buy any AI agent, ask: what can it never do? What needs my OK? And who takes over when it is unsure? If the seller cannot answer, do not buy.\"\n\nDo: pause after the 3 questions. FAQ 2 later answers them for SuDu.\nNote: the data case was reported in the press (Apr 2026); the company said the data was recovered.\nNext: \"Now, let me ask you to imagine something.\"")
 
-# ---------------- 6 · SuDu is a harness too ----------------
-SH_ROWS = [  # what you compare, the general harnesses, SuDu
-    ('Built for', 'Any office job. You set it up.', 'The daily work of an SME, already set up'),
-    ('Your business', 'Knows nothing about your company at first', 'Knows your customers, items, prices and stock, once SQL Account is connected'),
-    ('Where you use it', 'Their own app or office chat', 'WhatsApp, web and mobile'),
-    ('The jobs', 'You build each job yourself', '6 AI Agents, already built'),
-    ('Control', 'Has approval. Business rules: you write.', 'Roles, approval first, every action recorded'),
+# ---------------- SuDu AI Agent: the harness, part by part (right after the 4 general harnesses) ----------------
+# Facts from SuDu's own docs: ~/suduai.md (modules, business tools, permissions, audit, routines), the use-case
+# catalogue (Desktop/SuDu Agent Use Cases v3: skills = its long-running, routine and one-time jobs) and FAQ 2 (memory layer).
+SH_PARTS = [  # icon, name, one line, chips
+    ('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 9h4M7 13h10M7 16h6"/>', 'ERP tools', 'The same buttons your staff press',
+     ['Sales Order', 'Quotation', 'PO', 'GRN', 'Invoice', 'Payment voucher', 'Stock check', 'Credit check']),
+    ('<path d="M4 7l8-4 8 4-8 4z"/><path d="M4 12l8 4 8-4M4 17l8 4 8-4"/>', 'Skills', 'Ready jobs, plus a skills store',
+     ['Chase payments', 'Chase suppliers', 'Upsell', 'Quotations', 'Morning stock check', 'Match bank-ins']),
+    ('<ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/>', 'Memory', 'Knows your business, not just the words',
+     ['Customers', 'Item nicknames', 'Prices', 'Past orders', 'Past chats']),
+    ('<path d="M9 7V3M15 7V3M7 7h10v4a5 5 0 01-10 0z"/><path d="M12 16v5"/>', 'Connectors', 'Works with what you already use',
+     ['SQL Account', 'AutoCount', 'WhatsApp', 'Email', 'Excel', 'PDF and photos']),
+    ('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', 'Always on', 'Starts the work by itself',
+     ['Every morning at 8', 'When an order arrives', 'Until it is paid', 'Jobs that run for days']),
+    ('<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>', 'Guardrails', 'Your rules, built in',
+     ['Credit limit', 'Roles', 'Approval queue', 'Every action logged', 'Never moves money']),
 ]
-slide('22-sudu-harness', 'SuDu is a harness too', SEC[2], 'light', 'data-sparks="none"', MIN_CSS + RW_CSS + '''
-.mt { font-size: 66px; }
-.sh { display:grid; grid-template-columns: 270px 1fr 1.12fr; column-gap: 20px; row-gap: 12px; margin-top: 26px; flex:1; min-height: 0; grid-template-rows: auto repeat(5, 1fr); }
-.sh .hd { display:flex; align-items:center; gap: 18px; padding: 14px 26px; border-radius: 22px; }
-.sh .hd b { display:block; font-size: 34px; font-weight: 800; letter-spacing: -.02em; }
-.sh .hd span { display:block; font-size: 22px; font-weight: 600; margin-top: 2px; }
-.sh .hd.a { background: #EEF0ED; } .sh .hd.a span { color: var(--ink-3); }
-.sh .hd.b { background: var(--ink); color: var(--on-dark); } .sh .hd.b span { color: var(--neon); }
-.sh .hd img { width: 84px; height: 84px; border-radius: 50%; background: #fff; flex:none; }
-.sh .lb { display:flex; align-items:center; font-size: 28px; font-weight: 750; letter-spacing: -.01em; border-left: 4px solid var(--ink); padding-left: 18px; }
-.sh .c { display:flex; align-items:center; gap: 16px; padding: 0 26px; border-radius: 20px; font-size: 27px; line-height: 1.2; text-wrap: balance; }
-.sh .c.a { background: #EEF0ED; color: var(--ink); }
-.sh .c.b { background: #EAF7F1; color: var(--ink); font-weight: 650; box-shadow: inset 0 0 0 2px rgba(0,108,72,.25); }
-.sh .c.b i { flex:none; width: 44px; height: 44px; border-radius: 50%; display:grid; place-items:center; background: var(--green); color: #fff; }
+SH_MODS = ['Sales', 'Purchasing', 'Stock (WMS)', 'Collection', 'Reports']
+def _sh_part(k, p):
+    icon, name, line, chips = p
+    return ('<div class="pt u" style="--d:%.2fs"><div class="ph"><i>%s</i><div><b>%s</b><span>%s</span></div></div><div class="cp">%s</div></div>'
+            % (.6 + k * .14, ic(icon, 30, 2), name, line, ''.join('<em>%s</em>' % c for c in chips)))
+slide('22-sudu-harness', 'SuDu AI: the harness for ERP work', SEC[2], 'light', 'data-sparks="none"', MIN_CSS + RW_CSS + '''
+.mt { font-size: 62px; }
+.an { display:grid; grid-template-columns: 1fr 470px 1fr; gap: 22px; margin-top: 26px; flex:1; min-height: 0; }
+.an .col { display:grid; grid-template-rows: repeat(3, 1fr); gap: 16px; min-height: 0; }
+.pt { display:flex; flex-direction:column; gap: 12px; padding: 16px 20px; border-radius: 22px; background: #fff; box-shadow: 0 0 0 1px var(--line), 0 24px 40px -34px rgba(2,34,31,.45); min-height: 0; }
+.ph { display:flex; gap: 14px; align-items:center; }
+.ph i { flex:none; width: 54px; height: 54px; border-radius: 16px; display:grid; place-items:center; background: var(--mint); color: var(--green); }
+.ph b { display:block; font-size: 30px; font-weight: 800; letter-spacing: -.02em; line-height: 1.05; }
+.ph span { display:block; font-size: 21px; color: var(--ink-2); margin-top: 3px; line-height: 1.25; }
+.cp { display:flex; flex-wrap: wrap; gap: 7px; }
+.cp em { font-style: normal; font-size: 19px; font-weight: 650; padding: 5px 12px; border-radius: 999px; background: #EEF2F0; color: var(--ink); white-space: nowrap; }
+.hub { position:relative; display:flex; flex-direction:column; align-items:center; text-align:center; padding: 24px 26px; border-radius: 28px; background: var(--ink); color: var(--on-dark);
+  box-shadow: 0 0 0 3px var(--neon), 0 50px 90px -40px rgba(0,108,72,.65); }
+.hub small { font-family: var(--mono); font-size: 17px; font-weight: 700; letter-spacing: .16em; color: var(--neon); }
+.hub img { width: 210px; height: 210px; margin-top: 10px; border-radius: 50%; background: #fff; }
+.hub h3 { font-size: 40px; font-weight: 800; letter-spacing: -.02em; margin-top: 14px; }
+.hub p { font-size: 22px; line-height: 1.35; color: var(--on-dark-2); margin-top: 6px; }
+.hub .md { display:flex; flex-wrap: wrap; justify-content:center; gap: 7px; margin-top: 16px; }
+.hub .md span { font-size: 19px; font-weight: 700; padding: 5px 12px; border-radius: 999px; background: rgba(0,245,169,.14); color: var(--neon); }
+.hub .br { margin-top: auto; width: 100%; padding-top: 14px; border-top: 1px solid rgba(242,251,247,.18); font-size: 20px; color: var(--on-dark-2); }
+.hub .br b { color: var(--on-dark); }
 ''', '''
 <div class="mk u" style="--d:.05s">SuDu AI Agent</div>
-<h1 class="mt u" style="--d:.15s">SuDu is a harness too. <em>Built around your business.</em></h1>
-<p class="ml u" style="--d:.3s">They can do almost any office job. SuDu does 1: <b>the daily work of an SME.</b></p>
-<div class="sh">
-  <div></div>
-  <div class="hd a u" style="--d:.5s"><div><b>General harnesses</b><span>Claude Code &middot; Codex &middot; Grok Bot &middot; QwenWork</span></div></div>
-  <div class="hd b u" style="--d:.65s"><img src="../assets/av/agent-salute.svg" alt="The SuDu agent saluting"><div><b>SuDu AI Agent</b><span>A harness for running an SME</span></div></div>
-''' + ''.join(
-    '<div class="lb u" style="--d:%.2fs">%s</div><div class="c a u" style="--d:%.2fs">%s</div><div class="c b u" style="--d:%.2fs"><i>%s</i><span>%s</span></div>'
-    % (.85 + k * .16, lb, .9 + k * .16, a, .98 + k * .16, ic(CHECK, 24, 3), b) for k, (lb, a, b) in enumerate(SH_ROWS)) + '''
+<h1 class="mt u" style="--d:.15s">SuDu is a harness too. <em>Built for ERP work.</em></h1>
+<div class="an">
+  <div class="col">''' + ''.join(_sh_part(k, p) for k, p in enumerate(SH_PARTS[:3])) + '''</div>
+  <div class="hub u" style="--d:.35s"><small>INSIDE SUDU ERP</small><img src="../assets/av/agent-salute.svg" alt="The SuDu agent saluting">
+    <h3>SuDu AI Agent</h3><p>1 agent across every module, working like your staff.</p>
+    <div class="md">''' + ''.join('<span>%s</span>' % m for m in SH_MODS) + '''</div>
+    <div class="br"><b>Brain:</b> a top AI model, the same kind the big names use</div></div>
+  <div class="col">''' + ''.join(_sh_part(k + 3, p) for k, p in enumerate(SH_PARTS[3:])) + '''</div>
 </div>
-<div class="bar u" style="--d:1.9s"><i>''' + ic('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/>', 30, 2.2) + '''</i><span>Start small: connect SQL Account, switch on 1 agent, <em>approve every action.</em></span></div>
+<div class="bar u" style="--d:1.6s"><i>''' + ic('<path d="M5 12h14M13 6l6 6-6 6"/>', 30, 2.4) + '''</i><span>Others plug into your ERP from outside. <em>SuDu is built inside it, so it follows the same rules as your staff.</em></span></div>
 ''',
-"\"So let me show you ours. SuDu AI Agent is a harness too. The same idea as Claude Code: a rented AI brain, plus the setup. We did not build a new brain. The difference is what the setup is built around.\n\n[Go down the rows] Built for. Claude Code, Codex, Grok Bot and QwenWork can do almost any office job, but you set it up. SuDu is built for 1 thing, the daily work of an SME, and it is already set up.\n\nYour business. On the first day, those tools know nothing about your company. Who is Kedai Ali? What is your price for Milo? You must teach them. SuDu knows your customers, items, prices and stock, once SQL Account is connected.\n\nWhere you use it. They live in their own app or an office chat. SuDu works where your orders already come in: WhatsApp, web and mobile.\n\nThe jobs. With a general tool, you build each job yourself, or pay somebody to. SuDu has 6 AI Agents already built: sales, purchase, inventory, collection, winning back customers, and finance. You will see them work today.\n\nControl. They have approval too. But your business rules, like a credit limit, you write yourself. SuDu comes with the limit, the lock and the person: roles, approval first, and every action recorded.\n\nLet me be fair. Those 4 are excellent, and if you have programmers, let them use those tools. We are not better at everything. If the job is outside daily operations, like writing a program or designing a brochure, use them. We are built for 1 job.\n\n[Point at the bar] And you start small. Connect SQL Account, switch on 1 agent, and approve every action. Price, data safety and how long it takes: all of that comes later today.\"\n\nNote: a fair comparison of general tools with a business product, not an attack. Do not quote prices for the other products; they change every month.\nNext: \"Now, let me ask you to imagine something.\"")
+"\"So where does SuDu fit? SuDu AI is a harness too: an AI brain plus the setup. We use the same kind of brain as the big names. What we built is the setup, and we built it for 1 thing: ERP work. Let me show you the parts.\n\n[Point at the middle] In the middle is the SuDu AI Agent. Not 6 separate robots: 1 agent that lives inside the ERP and works across every module, sales, purchasing, stock, collection and reports, like your staff do.\n\n[Left column] ERP tools: the same buttons your staff press. Create a Sales Order, a quotation, a PO, a goods received note, an invoice, a payment voucher. Check stock, check credit. Skills: jobs that are ready to go, chase payments, chase suppliers, upsell, quotations, the morning stock check, matching bank-ins. And you add more from the skills store, like apps on your phone. Memory: it knows your business, your customers, the nicknames they use for items, your prices, past orders and past chats.\n\n[Right column] Connectors: it works with what you already use, SQL Account or AutoCount, WhatsApp, email, Excel, PDFs and photos. Always on: it starts the work by itself, every morning at 8, when an order arrives, or until an invoice is paid, and a job can run for days. Guardrails: your rules are built in. Credit limits, roles, an approval queue, every action logged, and it never moves money.\n\n[Point at the bar] That is the difference. The others plug into your ERP from outside, through a plug-in. SuDu is built inside it, so it follows the same rules as your staff. You saw the general harnesses; this one is made for running your operations.\"\n\nNote: say \"skills store\" as the way to add jobs. Do not promise a job that is not live for this customer yet; the skills listed are SuDu's own use-case catalogue.\nNext: \"And the newest idea in all of this: an agent that does not wait for you.\"")
 
 # ---------------- 18 · harness ----------------
 AC_RING = ['Tools', 'Memory', 'Rules', 'Permission', 'The loop', 'Tests']
@@ -3927,7 +4141,7 @@ body { background: #FFFFFF; }
 @keyframes mIn { to { opacity: 1; transform: none; } }
 html.static .mi img { opacity: 1; transform: none; animation: none; }
 ''', '''
-<div class="mi"><img src="../assets/img/meme-before-after.webp" alt="Meme: before AI and after AI"></div>
+<div class="mi"><img src="../assets/img/meme-before-after-en.webp" alt="Meme: before AI and after AI"></div>
 ''',
 "(This one is for a laugh. Let it land.)\n\n\"Be honest: before AI, who is really the boss of your company? The problems. Staff on leave, high costs, wrong stock, slow work, can't hire anyone. After AI, the boss is the boss again, and the AI does the hard work.\"\n\nNext: \"So how does AI help? Let's start with the big question: what is AI, really?\"")
 
@@ -4701,7 +4915,7 @@ html.static .mi img { opacity: 1; transform: none; animation: none; }
 ''', '''
 <div class="mi"><img src="../assets/img/meme-pool.webp" alt="Meme: the boss saves the AI Agent while the admins sink"></div>
 ''',
-"(This one is for a laugh. Let it land.)\n\n\"Be honest, admins in the room. The boss is busy playing with the new AI Agent. The admin preparing the report is drowning. And the admin keying in orders? Already at the bottom of the pool, since last year.\" (pause for the laugh)\n\n\"That is exactly why we built SuDu: so nobody in your company has to drown in reports and keying in again.\"\n\nNext: \"So what does it take? AI is like a house.\"")
+"(This one is for a laugh. Let it land.)\n\n\"Be honest, admins in the room. The boss is busy playing with the new AI Agent. The admin preparing the report is drowning. And the admin keying in orders? Already at the bottom of the pool, since last year.\" (pause for the laugh)\n\n\"That is exactly why we built SuDu: so nobody in your company has to drown in reports and keying in again.\"\n\nNext: \"So how fast can you go live? 30 days.\"")
 
 slide('12-why-sudu', 'Why SuDu if I have SQL Account', SEC[0], 'light', 'data-sparks="9,0" style="--gx:80%;--gy:30%;--mx:80%;--my:30%"', '''
 .slide { padding-top: 84px; }
@@ -4791,17 +5005,18 @@ QI_CSS = '\n/* question intro (step 0): big centred question, then the answer */
 QI_JS = "<script>\n(function () {\n  var B = document.body, STATIC = navigator.webdriver || location.hash === '#static', cur = STATIC ? 1 : 0;\n  B.dataset.s = String(cur);\n  var SEL = '.r,.f,.pop,.draw,.u,.uf,.ux,.ug,.sig';\n  function hold() { [].slice.call(document.querySelectorAll(SEL)).forEach(function (el) { if (!el.closest('.qi')) el.style.animationPlayState = 'paused'; }); }\n  function play() {\n    var els = [].slice.call(document.querySelectorAll(SEL)).filter(function (el) { return !el.closest('.qi'); });\n    els.forEach(function (el) { el.style.animation = 'none'; });\n    void document.body.offsetWidth;\n    els.forEach(function (el) { el.style.animation = ''; el.style.animationPlayState = ''; });\n  }\n  if (!STATIC) hold();\n  addEventListener('message', function (e) {\n    if (!e.data || typeof e.data.deckStep !== 'number') return;\n    var n = Math.min(1, e.data.deckStep);\n    if (n === 1 && cur === 0) setTimeout(play, 350);\n    if (n === 0 && cur === 1) hold();\n    cur = n; B.dataset.s = String(n);\n  });\n})();\n</script>"
 
 PLUG_COLS = [('diy', 'Do it yourself', 'Claude wired straight into the database'),
-             ('con', 'An MCP', 'An SQL Account MCP plug-in + Claude or ChatGPT'),
-             ('sudu', 'SuDu AI', 'AI staff on a full ERP')]
-PLUG_ROWS = [  # label, diy, connector, sudu ; each (ok?, text) ok: 1 good, 0 neutral, -1 bad
-    ('Who does the work', (-1, 'You, when you ask it'), (0, 'Mostly when you ask, plus a daily briefing'), (1, 'It works on its own, every day')),
-    ('Your accounts', (-1, 'Writes straight in, skips the checks'), (1, 'Uses SQL Account&rsquo;s own login'), (1, 'Keeps SQL Account&rsquo;s rules')),
-    ('Approval and log', (-1, 'None'), (0, 'You approve each order'), (1, 'Approval queue, every action logged')),
-    ('Permissions', (-1, 'Full database access, no limits'), (0, 'Each user&rsquo;s SQL Account rights, nothing finer'), (1, 'Roles decide who can see, do and approve')),
-    ('Security', (-1, 'Database password on a laptop'), (-1, 'Your data goes through each user&rsquo;s own AI account'), (1, 'AWS cloud, monitored 24/7, every action logged')),
+             ('con', 'An MCP', 'A plug-in from outside + Claude or ChatGPT'),
+             ('sudu', 'SuDu AI', 'The harness, built inside the ERP')]
+PLUG_ROWS = [  # label, diy, connector, sudu ; each (ok?, text) ok: 1 good, 0 neutral, -1 bad. Rows follow the harness story told in Part 1.
+    ('Where it lives', (-1, 'Outside, wired into the database'), (0, 'Outside, through a plug-in'), (1, 'Inside the ERP')),
+    ('When it works', (-1, 'Only when you ask'), (0, 'When you ask, plus a daily briefing'), (1, 'Always on: schedule, new order, goal')),
+    ('Tools', (-1, 'Writes in, skips the checks'), (1, 'Uses SQL Account&rsquo;s own login'), (1, 'The same buttons your staff use')),
+    ('Memory', (-1, 'Starts from zero each time'), (0, 'Reads SQL Account each time'), (1, 'Remembers customers and chats')),
+    ('Rules &amp; skills', (-1, 'You write them all'), (-1, 'You write them all'), (1, 'Rules built in + skills store')),
+    ('Limits &amp; approval', (-1, 'None: full access'), (0, 'Approve orders; SQL login rights'), (1, 'Roles, approval, every action logged')),
     ('What it covers', (0, 'Accounting'), (0, 'Accounting only'), (1, 'Accounting, warehouse and factory')),
-    ('Runs on', (-1, 'A programmer&rsquo;s laptop'), (-1, '1 office PC that must stay on'), (1, 'The cloud: web, mobile, WhatsApp')),
-    ('What you pay', (-1, 'Programmer + Claude accounts'), (-1, 'Licence + 1 Claude account per user + extra SQL Account licences'), (1, '1 price. AI included.')),
+    ('Runs on', (-1, 'A programmer&rsquo;s laptop'), (-1, '1 office PC that must stay on'), (1, 'Cloud 24/7: web, mobile, WhatsApp')),
+    ('What you pay', (-1, 'Programmer + Claude accounts'), (-1, 'Licence + Claude + SQL licences'), (1, '1 price. AI included.')),
 ]
 PLUG_IC = {1: '<path d="M4 12.5l5 5L20 6.5"/>', 0: '<path d="M6 12h12"/>', -1: '<path d="M6 6l12 12M18 6L6 18"/>'}
 def _plug_table():
@@ -4822,9 +5037,9 @@ slide('13-plug-straight-in', 'Why not plug it straight in?', SEC[2], 'light', 'd
 .hc span { font-size: 20px; color: var(--ink-3); margin-top: 2px; line-height: 1.3; }
 .hc.sudu { background: var(--ink); border-radius: 22px 22px 0 0; padding-top: 18px; }
 .hc.sudu b { color: var(--neon); } .hc.sudu span { color: var(--on-dark-2); }
-.lb, .cl { padding: 9px 20px; border-top: 1px solid var(--line); display:flex; align-items:center; }
+.lb, .cl { padding: 12px 20px; border-top: 1px solid var(--line); display:flex; align-items:center; }
 .lb { font-family: var(--mono); font-size: 17px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
-.cl { gap: 12px; font-size: 24px; line-height: 1.26; color: var(--ink-2); }
+.cl { gap: 12px; font-size: 24px; white-space: nowrap; line-height: 1.26; color: var(--ink-2); }
 .cl i { flex:none; display:grid; place-items:center; width: 28px; height: 28px; border-radius: 50%; }
 .cl.v1 i { background: var(--mint); color: var(--green); }
 .cl.v0 i { background: #ECEFEC; color: var(--ink-3); }
@@ -4836,11 +5051,11 @@ slide('13-plug-straight-in', 'Why not plug it straight in?', SEC[2], 'light', 'd
 .bt b { color: var(--ink); } .bt em { font-style: normal; color: var(--green); font-weight: 750; }
 ''' + QI_CSS, '<div class="qi"><span class="qm">?</span><small>FAQ 2</small><b>&ldquo;Can I just connect<em class="sp">Claude</em>to SQL Account?&rdquo;</b></div>\n' + '''
 <div class="mk u" style="--d:.05s">FAQ 2</div>
-<h1 class="mt u" style="--d:.15s">&ldquo;Can I just connect Claude to SQL Account?&rdquo; <em>3 ways, compared</em></h1>
+<h1 class="mt u" style="--d:.15s">Connect Claude to SQL Account? <em>3 ways, compared</em></h1>
 ''' + _plug_table() + '''
-<p class="bt u" style="--d:1.8s"><b>Claude and ChatGPT are great brains.</b> With SuDu you get the brain, the ERP and the AI staff, <em>all in 1 price</em>.</p>
+<p class="bt u" style="--d:1.8s"><b>Claude and ChatGPT are great brains.</b> SuDu gives you the harness, <em>built inside the ERP.</em></p>
 ''' + QI_JS,
-"(The question fills the screen. Let it sit.) \"Every week someone asks me: can I just connect Claude or ChatGPT to my SQL Account?\" (Next: the comparison appears.) \"You can. There are 3 ways, so let's compare them honestly.\n\nWay 1: do it yourself. A programmer wires Claude straight into the database. It only works when you ask it. It writes straight into the tables and skips SQL Account's own checks, there is no approval and no log, and it lives on a programmer's laptop. You pay the programmer and the AI subscription.\n\nWay 2: an MCP. MCP stands for Model Context Protocol: a plug-in that lets Claude or ChatGPT talk to SQL Account. This is a proper product: it uses SQL Account's own login, and you approve orders. But permissions are only as fine as each user's SQL Account rights, and your data goes through each user's own AI account. Apart from a daily briefing, it mostly works when someone asks it something. It covers accounting only, and it runs on 1 office PC that must stay switched on. And the costs add up: the licence, a paid Claude account for every user, and often extra SQL Account user licences, because every staff member needs their own SQL Account login.\n\nWay 3: SuDu AI. AI staff that work on their own every day: chasing payments, sending reports, taking orders. It keeps SQL Account's rules, roles decide who can see, do and approve, everything waits in an approval queue and is logged, and it runs on AWS, monitored 24/7. It covers accounting, warehouse and factory. It runs in the cloud, on web, mobile and WhatsApp. And it is 1 price, with the AI included.\n\nClaude and ChatGPT are great brains. With SuDu you get the brain, the ERP and the AI staff, all in 1 price.\"\n\nNote: keep it fair: do not name any MCP product. Claude is made by Anthropic, ChatGPT by OpenAI.\nNext: \"Let me put it in plain words.\"")
+"(The question fills the screen. Let it sit.) \"Every week someone asks me: can I just connect Claude or ChatGPT to my SQL Account?\" (Next: the comparison appears.) \"You can. Remember the harness: the brain plus the setup. So let's compare 3 setups, row by row, with the same words as before.\n\nWay 1: do it yourself. A programmer wires Claude straight into the database. It lives outside your system, works only when you ask, starts from zero every time, and writes straight into the tables, skipping SQL Account's own checks. No limits, no approval, no log. And it runs on a programmer's laptop.\n\nWay 2: an MCP. MCP is the plug-in we saw earlier: a proper product that lets Claude or ChatGPT reach SQL Account from outside. It uses SQL Account's own login, and you approve orders. But it mostly works when you ask, it reads SQL Account fresh for each question, your business rules you write yourself, and permissions are only as fine as each user's SQL Account login. It covers accounting only, it runs on 1 office PC that must stay on, and the costs add up: the licence, a paid Claude account for every user, and often extra SQL Account licences.\n\nWay 3: SuDu AI. The harness built inside the ERP. It is always on: it wakes up on a schedule, when a new order arrives, or to chase a goal. It uses the same buttons your staff use. It remembers your customers, prices and past chats. The business rules are built in, and you add new jobs from the skills store. Roles, an approval queue, and every action logged. Accounting, warehouse and factory. In the cloud, monitored 24/7, on web, mobile and WhatsApp. And 1 price, AI included.\n\n[Point at the line] Claude and ChatGPT are great brains. SuDu gives you the harness, built inside the ERP.\"\n\nNote: keep it fair: do not name any MCP product. Claude is made by Anthropic, ChatGPT by OpenAI.\nNext: \"Let me put it in plain words.\"")
 
 # ---------------- FAQ 2b: under the hood (connector vs SuDu) ----------------
 DEEP_ROWS = [  # icon, topic, connector, sudu, sudu tag
@@ -5024,7 +5239,7 @@ slide('13-faq-hack', 'Hackers and viruses', SEC[2], 'light', 'data-sparks="none"
     <div class="sf u" style="--d:1.6s"><i>''' + ic('<path d="M4 12.5l5 5L20 6.5"/>', 30, 2.6) + '''</i><p><b>Your SQL Account stays safe.</b> SuDu never writes straight into it, and your books stay on your own server.</p></div></div>
 </div>
 ''',
-"\"The next question always comes straight after: what about hackers and viruses? And what happens if you get hacked?\n\nHow we keep them out. 1: a firewall. SuDu sits in a private network on AWS, and nothing can reach the database from outside. 2: strong login. Every user signs in, and each role only sees its own data. 3: always updated: security patches are applied regularly. 4: nothing on your PCs. SuDu is a browser app, so a virus on one of your staff's PCs cannot spread into SuDu. 5: 24/7 monitoring: unusual activity sends an alert straight away.\n\nAnd if we ever get hacked, 4 steps. Detect: the alarms go off and our team is told at once. Isolate. Think of Docker like lunchboxes. Every part of SuDu sits in its own sealed box, so if one box goes bad, it can't spoil the others. We just throw that box away and put in a brand-new, clean one. Restore: we keep daily and weekly backups, so we can bring your data back from any point in the last 30 days. Tell you: we tell you exactly what happened and what we did.\n\nAnd most important: your SQL Account stays safe. SuDu never writes straight into it, and your books stay on your own server.\"\n\nTO CONFIRM with the product team before the seminar: firewall / private network setup, login security (2-step sign-in?), patch schedule, how long a restore takes, the incident response plan, and the PDPA breach-notification process.\nNext: \"Enough talking. Let me show you.\"")
+"\"The next question always comes straight after: what about hackers and viruses? And what happens if you get hacked?\n\nHow we keep them out. 1: a firewall. SuDu sits in a private network on AWS, and nothing can reach the database from outside. 2: strong login. Every user signs in, and each role only sees its own data. 3: always updated: security patches are applied regularly. 4: nothing on your PCs. SuDu is a browser app, so a virus on one of your staff's PCs cannot spread into SuDu. 5: 24/7 monitoring: unusual activity sends an alert straight away.\n\nAnd if we ever get hacked, 4 steps. Detect: the alarms go off and our team is told at once. Isolate. Think of Docker like lunchboxes. Every part of SuDu sits in its own sealed box, so if one box goes bad, it can't spoil the others. We just throw that box away and put in a brand-new, clean one. Restore: we keep daily and weekly backups, so we can bring your data back from any point in the last 30 days. Tell you: we tell you exactly what happened and what we did.\n\nAnd most important: your SQL Account stays safe. SuDu never writes straight into it, and your books stay on your own server.\"\n\nTO CONFIRM with the product team before the seminar: firewall / private network setup, login security (2-step sign-in?), patch schedule, how long a restore takes, the incident response plan, and the PDPA breach-notification process.\nNext: \"And the last question: how do I start?\"")
 
 
 
@@ -5032,11 +5247,11 @@ slide('13-faq-hack', 'Hackers and viruses', SEC[2], 'light', 'data-sparks="none"
 HOUSE = [  # top to bottom: n, part, title, what, without, check, marker (x, y), delay
     ('4', 'ROOF', 'AI Agents', 'Do the daily work: orders, stock, payments, reports.',
      'People keep typing and chasing by hand.', 'Which job eats the most hours each week?', (623, 300), 3.3),
-    ('3', 'WALLS', 'Permissions and approvals', 'Who may see what, do what, and say yes. Every action logged.',
-     'The AI can change anything, and nobody knows who did what.', 'Is it written down who approves discounts, credit and purchases?', (730, 450), 2.4),
-    ('2', 'DOOR', 'A safe connection', 'The AI goes through a controlled door that keeps your accounting rules.',
-     '1 wrong command can freeze the server or break your accounts.', 'Does any tool write straight into your SQL database?', (475, 590), 1.8),
-    ('1', 'FOUNDATION', 'Clean data', '1 code per item, fixed units, and stock that matches the shelf (WMS + MES).',
+    ('3', 'WALLS', 'The right systems: WMS and MES', 'Every carton and every production job recorded as it happens.',
+     'The AI cannot see your warehouse or factory, so it guesses.', 'Are stock and production in a system, or on paper and WhatsApp?', (730, 450), 2.4),
+    ('2', 'FLOOR PLAN', 'Know your SOP', 'How each job is done today: who does what, in what order, who approves.',
+     'The AI copies the mess, because nobody can tell it the right way.', 'Could a new staff member do the job from your SOP alone?', (475, 590), 1.8),
+    ('1', 'FOUNDATION', 'Clean data', '1 code per item, fixed units, clean customer and price lists.',
      'It quotes the wrong price and promises stock you don&rsquo;t have.', 'When you count, does the system match the shelf?', (800, 740), 1.0),
 ]
 def _house_rows():
@@ -5053,6 +5268,7 @@ def _house_marks():
 slide('14-the-house', 'What AI needs underneath', SEC[2], 'light', 'data-sparks="none" style="--gx:22%;--gy:70%;--mx:22%;--my:60%"', '''
 .slide { padding-top: 80px; }
 .h1 { font-size: 64px; }
+.h1 em { font-style: normal; color: var(--green); }
 .lead { font-size: 28px; margin-top: 8px; }
 .lead b { color: var(--ink); }
 .wrap { flex:1; display:grid; grid-template-columns: 640px 1fr; gap: 40px; margin-top: 12px; min-height: 0; }
@@ -5073,8 +5289,8 @@ slide('14-the-house', 'What AI needs underneath', SEC[2], 'light', 'data-sparks=
 .lv .ln em { font-style: normal; font-weight: 700; }
 .lv .no { color: #8A3417; } .lv .no svg { color: #B4451F; }
 .lv .ck { color: var(--green); } .lv .ck svg { color: var(--emerald); }
-''' + QI_CSS, '<div class="qi"><b>AI is like a<em class="sp">house</em></b></div>\n' + '''
-<h1 class="h1 r" style="--d:.05s">AI is like a house</h1>
+''' + QI_CSS, '<div class="qi"><span class="qm">?</span><small>FAQ 4</small><b>&ldquo;How do I<em class="sp">start</em>?&rdquo;</b></div>\n' + '''
+<h1 class="h1 r" style="--d:.05s">How to start? <em>Build it like a house.</em></h1>
 <p class="lead r" style="--d:.2s">Most people only look at the roof. <b>AI on messy data only makes mistakes faster.</b> Build from the foundation up.</p>
 <div class="wrap">
   <div class="hs">
@@ -5092,7 +5308,7 @@ slide('14-the-house', 'What AI needs underneath', SEC[2], 'light', 'data-sparks=
   <img class="av pop" style="--d:3.6s" src="../assets/av/agent-salute.svg" alt="The agent on the roof"></div>
   <div class="lvs">''' + _house_rows() + '''</div>
 </div>
-''' + QI_JS, "(The title fills the screen. Let it sit, then Next: the house builds itself.) \"AI is like a house. Most people only look at the roof. The AI is the exciting part. But a roof needs a house under it, and AI on messy data only makes mistakes faster. So build from the foundation up. For each level, 1 risk and 1 question to check yourself.\n\n1, the foundation: clean data. 1 code per item, fixed units, and stock that matches the shelf because every carton is scanned and every job recorded. Without it, the AI quotes the wrong price and promises stock you do not have. Check: when you count, does the system match the shelf?\n\n2, the door: a safe connection. The AI goes through a controlled door that keeps your accounting rules, never straight into the database. Without it, 1 wrong command can freeze the server or break your accounts. Check: does any tool write straight into your SQL database?\n\n3, the walls: permissions and approvals. Who may see what, do what, and say yes, with every action logged. Without them, the AI can change anything, and nobody knows who did what. Check: is it written down who approves discounts, credit and purchases?\n\n4, the roof: the AI Agents doing the daily work. Without them, people keep typing and chasing by hand. Check: which job eats the most hours each week?\n\nFor the next part, I will show you the whole house, working.\"\n\nThe house builds itself from the ground up; the numbered dots match the 4 levels. This is thread 2; it returns later in the deck.\nNext: \"So how fast can you go live? 30 days.\"")
+''' + QI_JS, "(The question fills the screen. Let it sit, then Next: the house builds itself.) \"The last question: how do I start? My answer: build it like a house. AI is like a house. Most people only look at the roof. The AI is the exciting part. But a roof needs a house under it, and AI on messy data only makes mistakes faster. So build from the foundation up. For each level, 1 risk and 1 question to check yourself.\n\n1, the foundation: clean data. 1 code per item, fixed units, clean customer and price lists. Without it, the AI quotes the wrong price and promises stock you do not have. Check: when you count, does the system match the shelf?\n\n2, the floor plan: know your SOP. How is each job done today? Who does what, in what order, and who approves? Write it down. Without it, the AI copies the mess, because nobody can tell it the right way. Check: could a new staff member do the job from your SOP alone?\n\n3, the walls: the right systems, WMS for the warehouse and MES for the factory. Every carton and every production job recorded as it happens. Without them, the AI cannot see your warehouse or factory, so it guesses. Check: are your stock and production in a system, or still on paper and WhatsApp?\n\n4, the roof: the AI Agents doing the daily work. Without them, people keep typing and chasing by hand. Check: which job eats the most hours each week?\n\nFor the next part, I will show you the whole house, working.\"\n\nThe house builds itself from the ground up; the numbered dots match the 4 levels. This is thread 2; it returns later in the deck.\nNext: \"Enough talking. Let me show you.\"")
 
 # ============================================================ 4 · SUDU AI AND LIVE DEMO
 def col16(h, items, d, mid=False):
@@ -5636,6 +5852,16 @@ slide('23-workshop-groups', 'Workshop groups', SEC[5], 'light', 'data-sparks="no
 <div class="gp">''' + ''.join('<div class="u" style="--d:%.2fs;--c:%s"><span class="n">%s</span><small>GROUP</small><b>Number %s on your tag</b><span class="co">%sYour coach guides you here</span></div>' % (.5 + k * .15, c, l, l, ic(WG_PERSON, 24, 2)) for k, (l, c) in enumerate(WG_GROUPS)) + '''</div>
 ''', "\"Before we start the workshop, let's sit in groups. Look at your name tag: you have a number, 1, 2 or 3. Find the table with your number and sit with your group.\n\nEach group has 1 SuDu coach. Your coach will guide you through every step of the workshop, check your answers with you, and tell you where your company should start. Stuck at any point? Raise your hand, and your coach comes to you.\"\n\nDo: coaches stand up and hold up their group number so people can find them. Give 2 minutes to move.\nPrep: give every participant a name tag with 1, 2 or 3 at registration, spread evenly; put a group number card on each table; say each coach's name out loud here.\nNext: \"Everyone with your group? Let's start.\"")
 
+# ---- Workshop coach guide (generated by ws_gen.py) ----
+slide('23-ws-check', 'Coach guide: 3 checks', SEC[5], 'light', 'data-sparks="none"', '\n.slide { padding-top: 84px; }\n.kicker { font-family: var(--mono); font-size: 22px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--green); }\n.h1 { font-size: 68px; font-weight: 800; letter-spacing: -.03em; line-height: 1.05; margin-top: 14px; color: var(--ink); }\n.h1 em { font-style: normal; color: var(--green); }\n.goal { font-size: 30px; line-height: 1.35; color: var(--ink-2); margin-top: 18px; max-width: 900px; }\n.prog { position:absolute; top: 80px; right: 128px; display:flex; gap: 8px; }\n.prog span { display:flex; align-items:center; gap: 8px; padding: 8px 13px; border-radius: 999px; font-size: 17px; font-weight: 700; color: var(--ink-3); background: rgba(2,34,31,.05); white-space: nowrap; }\n.prog span i { font-style: normal; font-family: var(--mono); }\n.prog span.done { color: var(--green); }\n.prog span.on { background: var(--ink); color: var(--neon); }\n.lbl { font-family: var(--mono); font-size: 18px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); }\n\n.cards { display:grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 32px; margin-top: 36px; }\n.cd { padding: 26px 32px 22px; border-radius: 30px; }\n.cd .ic { width: 68px; height: 68px; border-radius: 24px; display:grid; place-items:center; background: var(--ink); color: var(--neon); }\n.cd h3 { font-size: 38px; font-weight: 800; letter-spacing: -.02em; margin-top: 16px; color: var(--ink); }\n.cd p { font-size: 25px; line-height: 1.38; color: var(--ink-2); margin-top: 8px; }\n.cd .lbl { margin-top: 18px; }\n.cd div.t { display:flex; gap: 12px; align-items:flex-start; font-size: 24px; line-height: 1.32; color: var(--ink); margin-top: 12px; }\n.cd svg.k { flex:none; color: var(--green); margin-top: 1px; }\n.road { display:grid; grid-template-columns: repeat(7, minmax(0,1fr)); gap: 12px; margin-top: 14px; }\n.road div { padding: 16px 18px; border-radius: 20px; background: rgba(2,34,31,.05); }\n.road i { font-style: normal; font-family: var(--mono); font-size: 18px; font-weight: 700; color: var(--green); }\n.road b { display:block; font-size: 21px; font-weight: 700; color: var(--ink); margin-top: 4px; line-height: 1.25; }\n.rl { margin-top: 30px; }\n', '<div class="prog r" style="--d:.1s"><span class="on"><i>Check</i> 3 logins</span><span class=""><i>1</i></span><span class=""><i>2</i></span><span class=""><i>3</i></span><span class=""><i>4</i></span><span class=""><i>5</i></span><span class=""><i>6</i></span><span class=""><i>7</i></span></div><div class="kicker r" style="--d:.05s">Workshop · Coach guide</div><h1 class="h1 r" style="--d:.15s">Before you start: 3 checks per group</h1><p class="goal r" style="--d:.25s">All 3 must work before Step 1. If one fails, fix it now, not halfway.</p><div class="cards"><div class="cd glass r" style="--d:0.40s"><span class="ic"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M7 9h10M7 12h6"/></svg></span><h3>ERP on the web</h3><p>Log in on the laptop with the group account.</p><div class="lbl">OK when</div><div class="t"><svg class="k" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M8 12.3l2.7 2.7L16 9.6"/></svg><span>Company name shows at the top</span></div><div class="t"><svg class="k" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M8 12.3l2.7 2.7L16 9.6"/></svg><span>Customers, Items and Suppliers lists open</span></div></div><div class="cd glass r" style="--d:0.55s"><span class="ic"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></svg></span><h3>SuDu AI chat</h3><p>Open the chat and type: Hi, who are you?</p><div class="lbl">OK when</div><div class="t"><svg class="k" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M8 12.3l2.7 2.7L16 9.6"/></svg><span>The agent replies in a few seconds</span></div><div class="t"><svg class="k" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M8 12.3l2.7 2.7L16 9.6"/></svg><span>It knows the company name</span></div></div><div class="cd glass r" style="--d:0.70s"><span class="ic"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18.5h2"/></svg></span><h3>Mobile app</h3><p>Install the app and log in with the same account.</p><div class="lbl">OK when</div><div class="t"><svg class="k" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M8 12.3l2.7 2.7L16 9.6"/></svg><span>Same chat history as the laptop</span></div><div class="t"><svg class="k" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M8 12.3l2.7 2.7L16 9.6"/></svg><span>Camera and microphone are allowed</span></div></div></div><div class="lbl rl r" style="--d:.9s">Then 7 steps</div><div class="road"><div class="r" style="--d:1.00s"><i>Step 1</i><b>Set up WhatsApp and check the data</b></div><div class="r" style="--d:1.07s"><i>Step 2</i><b>Create the agent and check the connectors</b></div><div class="r" style="--d:1.14s"><i>Step 3</i><b>Create a sales order and a PO by chat</b></div><div class="r" style="--d:1.21s"><i>Step 4</i><b>Send documents and greetings on WhatsApp</b></div><div class="r" style="--d:1.28s"><i>Step 5</i><b>Upload a PDF, a photo and a voice note</b></div><div class="r" style="--d:1.35s"><i>Step 6</i><b>Get reports with /accounting</b></div><div class="r" style="--d:1.42s"><i>Step 7</i><b>Set a scheduled task for routine work</b></div></div>', '"Before we touch the AI, each coach checks 3 things with the group. 1, the ERP on the web: log in and open the customer list. 2, the SuDu AI chat: say hi, it should answer in seconds. 3, the mobile app: same account, camera and microphone allowed. If one does not work, fix it now. Then we go through 7 steps, from WhatsApp setup to a scheduled task."\n\nCoach: have per group 1 test phone, 1 printed PO and 1 handwritten order note ready before the session.\nNext: "Step 1: WhatsApp and your data."')
+slide('23-ws-step-1', 'Coach guide: step 1', SEC[5], 'light', 'data-sparks="none"', '\n.slide { padding-top: 84px; }\n.kicker { font-family: var(--mono); font-size: 22px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--green); }\n.h1 { font-size: 68px; font-weight: 800; letter-spacing: -.03em; line-height: 1.05; margin-top: 14px; color: var(--ink); }\n.h1 em { font-style: normal; color: var(--green); }\n.goal { font-size: 30px; line-height: 1.35; color: var(--ink-2); margin-top: 18px; max-width: 900px; }\n.prog { position:absolute; top: 80px; right: 128px; display:flex; gap: 8px; }\n.prog span { display:flex; align-items:center; gap: 8px; padding: 8px 13px; border-radius: 999px; font-size: 17px; font-weight: 700; color: var(--ink-3); background: rgba(2,34,31,.05); white-space: nowrap; }\n.prog span i { font-style: normal; font-family: var(--mono); }\n.prog span.done { color: var(--green); }\n.prog span.on { background: var(--ink); color: var(--neon); }\n.lbl { font-family: var(--mono); font-size: 18px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); }\n\n.grid { display:grid; grid-template-columns: minmax(0,1fr) 780px; gap: 56px; margin-top: 36px; }\n.do ol { list-style: none; margin-top: 14px; counter-reset: d; }\n.do li { counter-increment: d; display:flex; gap: 20px; align-items:flex-start; font-size: 31px; line-height: 1.32; color: var(--ink); padding: 20px 0; border-bottom: 1px solid var(--line); }\n.do li::before { content: counter(d); flex: none; width: 46px; height: 46px; border-radius: 50%; display:grid; place-items:center; font-size: 22px; font-weight: 800; background: var(--neon); color: var(--ink); margin-top: -4px; }\n.say { background: var(--ink); border-radius: 28px; padding: 24px 28px 26px; }\n.say .lbl { color: var(--on-dark-3); }\n.bub { margin: 14px 0 0 auto; max-width: 92%; width: fit-content; padding: 14px 20px; border-radius: 20px 20px 6px 20px; background: var(--neon); color: var(--ink); font-size: 25px; line-height: 1.35; font-weight: 600; }\n.ok { margin-top: 22px; padding: 22px 28px; border-radius: 28px; }\n.ok div:not(.lbl) { display:flex; gap: 14px; align-items:flex-start; font-size: 25px; line-height: 1.32; color: var(--ink); margin-top: 12px; }\n.ok svg { flex: none; color: var(--green); margin-top: 2px; }\n.tip { margin-top: 22px; display:flex; gap: 16px; align-items:flex-start; padding: 18px 24px; border-radius: 22px; background: var(--mint); font-size: 23px; line-height: 1.38; color: var(--ink-2); }\n.tip b { flex: none; font-family: var(--mono); font-size: 16px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink); background: #fff; padding: 6px 10px; border-radius: 8px; margin-top: 1px; }\n', '<div class="prog r" style="--d:.1s"><span class="done"><i>Check</i></span><span class="on"><i>1</i> WhatsApp + data</span><span class=""><i>2</i></span><span class=""><i>3</i></span><span class=""><i>4</i></span><span class=""><i>5</i></span><span class=""><i>6</i></span><span class=""><i>7</i></span></div><div class="kicker r" style="--d:.05s">Workshop · Step 1 of 7</div><h1 class="h1 r" style="--d:.15s">Set up WhatsApp and check the data</h1><p class="goal r" style="--d:.25s">The agent can talk on WhatsApp, and the ERP has clean data to work with.</p><div class="grid"><div class="do r" style="--d:.4s"><div class="lbl">Do this</div><ol><li>Open WhatsApp setup and scan the QR with the group phone</li><li>In the ERP, open Customers: pick 2 with a phone number</li><li>Open Items: check price and unit (ctn, pcs) are filled</li><li>Open Suppliers: pick 1 for the PO later</li></ol></div><div><div class="say r" style="--d:.6s"><div class="lbl">Type this in the chat</div><div class="bub">Which customers have a WhatsApp number?</div></div><div class="ok glass r" style="--d:.8s"><div class="lbl" style="margin:0">It worked when</div><div><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M8 12.3l2.7 2.7L16 9.6"/></svg><span>WhatsApp shows Connected</span></div><div><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M8 12.3l2.7 2.7L16 9.6"/></svg><span>2 customers, 1 supplier, 3 items ready</span></div></div><div class="tip r" style="--d:1s"><b>Coach</b><span>Use a test phone. Never link a number that is already linked to another account.</span></div></div></div>', '"Step 1. First we give the agent a voice: WhatsApp. Scan the QR with your group phone. Then we look at the data, because the agent can only be as good as your ERP data. Pick 2 customers with phone numbers, 1 supplier, and 3 items with a price and a unit. Write them down: we use them in every step after this."\nNext: "Step 2: Create the agent and check the connectors."')
+slide('23-ws-step-2', 'Coach guide: step 2', SEC[5], 'light', 'data-sparks="none"', '\n.slide { padding-top: 84px; }\n.kicker { font-family: var(--mono); font-size: 22px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--green); }\n.h1 { font-size: 68px; font-weight: 800; letter-spacing: -.03em; line-height: 1.05; margin-top: 14px; color: var(--ink); }\n.h1 em { font-style: normal; color: var(--green); }\n.goal { font-size: 30px; line-height: 1.35; color: var(--ink-2); margin-top: 18px; max-width: 900px; }\n.prog { position:absolute; top: 80px; right: 128px; display:flex; gap: 8px; }\n.prog span { display:flex; align-items:center; gap: 8px; padding: 8px 13px; border-radius: 999px; font-size: 17px; font-weight: 700; color: var(--ink-3); background: rgba(2,34,31,.05); white-space: nowrap; }\n.prog span i { font-style: normal; font-family: var(--mono); }\n.prog span.done { color: var(--green); }\n.prog span.on { background: var(--ink); color: var(--neon); }\n.lbl { font-family: var(--mono); font-size: 18px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); }\n\n.grid { display:grid; grid-template-columns: minmax(0,1fr) 780px; gap: 56px; margin-top: 36px; }\n.do ol { list-style: none; margin-top: 14px; counter-reset: d; }\n.do li { counter-increment: d; display:flex; gap: 20px; align-items:flex-start; font-size: 31px; line-height: 1.32; color: var(--ink); padding: 20px 0; border-bottom: 1px solid var(--line); }\n.do li::before { content: counter(d); flex: none; width: 46px; height: 46px; border-radius: 50%; display:grid; place-items:center; font-size: 22px; font-weight: 800; background: var(--neon); color: var(--ink); margin-top: -4px; }\n.say { background: var(--ink); border-radius: 28px; padding: 24px 28px 26px; }\n.say .lbl { color: var(--on-dark-3); }\n.bub { margin: 14px 0 0 auto; max-width: 92%; width: fit-content; padding: 14px 20px; border-radius: 20px 20px 6px 20px; background: var(--neon); color: var(--ink); font-size: 25px; line-height: 1.35; font-weight: 600; }\n.ok { margin-top: 22px; padding: 22px 28px; border-radius: 28px; }\n.ok div:not(.lbl) { display:flex; gap: 14px; align-items:flex-start; font-size: 25px; line-height: 1.32; color: var(--ink); margin-top: 12px; }\n.ok svg { flex: none; color: var(--green); margin-top: 2px; }\n.tip { margin-top: 22px; display:flex; gap: 16px; align-items:flex-start; padding: 18px 24px; border-radius: 22px; background: var(--mint); font-size: 23px; line-height: 1.38; color: var(--ink-2); }\n.tip b { flex: none; font-family: var(--mono); font-size: 16px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink); background: #fff; padding: 6px 10px; border-radius: 8px; margin-top: 1px; }\n', '<div class="prog r" style="--d:.1s"><span class="done"><i>Check</i></span><span class="done"><i>1</i></span><span class="on"><i>2</i> Agent + connector</span><span class=""><i>3</i></span><span class=""><i>4</i></span><span class=""><i>5</i></span><span class=""><i>6</i></span><span class=""><i>7</i></span></div><div class="kicker r" style="--d:.05s">Workshop · Step 2 of 7</div><h1 class="h1 r" style="--d:.15s">Create the agent and check the connectors</h1><p class="goal r" style="--d:.25s">Your own agent, with a job, linked to the ERP and to WhatsApp.</p><div class="grid"><div class="do r" style="--d:.4s"><div class="lbl">Do this</div><ol><li>Click Create agent. Name it, for example: Order desk</li><li>Write its job in 1 line: takes orders, sends documents</li><li>Open Connectors: ERP and WhatsApp must both be green</li></ol></div><div><div class="say r" style="--d:.6s"><div class="lbl">Type this in the chat</div><div class="bub">What can you do for me?</div><div class="bub">How many customers do we have?</div></div><div class="ok glass r" style="--d:.8s"><div class="lbl" style="margin:0">It worked when</div><div><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M8 12.3l2.7 2.7L16 9.6"/></svg><span>Both connectors show Connected</span></div><div><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M8 12.3l2.7 2.7L16 9.6"/></svg><span>The customer count matches the ERP</span></div></div><div class="tip r" style="--d:1s"><b>Coach</b><span>If a connector is red, stop here and call the SuDu team. Every later step needs it.</span></div></div></div>', '"Step 2. Now we hire the agent. Click Create agent, give it a name and a job in 1 line. Then open Connectors: the ERP and WhatsApp must both be green. Ask it what it can do, and ask how many customers you have. If the number matches the ERP, it is reading your real data."\nNext: "Step 3: Create a sales order and a PO by chat."')
+slide('23-ws-step-3', 'Coach guide: step 3', SEC[5], 'light', 'data-sparks="none"', '\n.slide { padding-top: 84px; }\n.kicker { font-family: var(--mono); font-size: 22px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--green); }\n.h1 { font-size: 68px; font-weight: 800; letter-spacing: -.03em; line-height: 1.05; margin-top: 14px; color: var(--ink); }\n.h1 em { font-style: normal; color: var(--green); }\n.goal { font-size: 30px; line-height: 1.35; color: var(--ink-2); margin-top: 18px; max-width: 900px; }\n.prog { position:absolute; top: 80px; right: 128px; display:flex; gap: 8px; }\n.prog span { display:flex; align-items:center; gap: 8px; padding: 8px 13px; border-radius: 999px; font-size: 17px; font-weight: 700; color: var(--ink-3); background: rgba(2,34,31,.05); white-space: nowrap; }\n.prog span i { font-style: normal; font-family: var(--mono); }\n.prog span.done { color: var(--green); }\n.prog span.on { background: var(--ink); color: var(--neon); }\n.lbl { font-family: var(--mono); font-size: 18px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); }\n\n.grid { display:grid; grid-template-columns: minmax(0,1fr) 780px; gap: 56px; margin-top: 36px; }\n.do ol { list-style: none; margin-top: 14px; counter-reset: d; }\n.do li { counter-increment: d; display:flex; gap: 20px; align-items:flex-start; font-size: 31px; line-height: 1.32; color: var(--ink); padding: 20px 0; border-bottom: 1px solid var(--line); }\n.do li::before { content: counter(d); flex: none; width: 46px; height: 46px; border-radius: 50%; display:grid; place-items:center; font-size: 22px; font-weight: 800; background: var(--neon); color: var(--ink); margin-top: -4px; }\n.say { background: var(--ink); border-radius: 28px; padding: 24px 28px 26px; }\n.say .lbl { color: var(--on-dark-3); }\n.bub { margin: 14px 0 0 auto; max-width: 92%; width: fit-content; padding: 14px 20px; border-radius: 20px 20px 6px 20px; background: var(--neon); color: var(--ink); font-size: 25px; line-height: 1.35; font-weight: 600; }\n.ok { margin-top: 22px; padding: 22px 28px; border-radius: 28px; }\n.ok div:not(.lbl) { display:flex; gap: 14px; align-items:flex-start; font-size: 25px; line-height: 1.32; color: var(--ink); margin-top: 12px; }\n.ok svg { flex: none; color: var(--green); margin-top: 2px; }\n.tip { margin-top: 22px; display:flex; gap: 16px; align-items:flex-start; padding: 18px 24px; border-radius: 22px; background: var(--mint); font-size: 23px; line-height: 1.38; color: var(--ink-2); }\n.tip b { flex: none; font-family: var(--mono); font-size: 16px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink); background: #fff; padding: 6px 10px; border-radius: 8px; margin-top: 1px; }\n', '<div class="prog r" style="--d:.1s"><span class="done"><i>Check</i></span><span class="done"><i>1</i></span><span class="done"><i>2</i></span><span class="on"><i>3</i> SO and PO</span><span class=""><i>4</i></span><span class=""><i>5</i></span><span class=""><i>6</i></span><span class=""><i>7</i></span></div><div class="kicker r" style="--d:.05s">Workshop · Step 3 of 7</div><h1 class="h1 r" style="--d:.15s">Create a sales order and a PO by chat</h1><p class="goal r" style="--d:.25s">Type the order in plain words. The agent drafts it, you approve it.</p><div class="grid"><div class="do r" style="--d:.4s"><div class="lbl">Do this</div><ol><li>Type the sales order with your own customer and items</li><li>Check the draft: prices, units, delivery date</li><li>Press Approve, then find the SO in the ERP</li><li>Do the same for a PO to your supplier</li></ol></div><div><div class="say r" style="--d:.6s"><div class="lbl">Type this in the chat</div><div class="bub">Create an SO for Jaya Grocer: Milo 1kg x 10 ctn, Maggi Kari x 5 ctn, deliver Thursday.</div><div class="bub">Create a PO to Nestle for 20 ctn Milo 1kg.</div></div><div class="ok glass r" style="--d:.8s"><div class="lbl" style="margin:0">It worked when</div><div><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M8 12.3l2.7 2.7L16 9.6"/></svg><span>The draft waits for Approve</span></div><div><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M8 12.3l2.7 2.7L16 9.6"/></svg><span>After Approve, the SO and PO numbers show in the ERP</span></div></div><div class="tip r" style="--d:1s"><b>Coach</b><span>Also try a short, vague order like: 10 Milo for Jaya. Show how the agent asks back instead of guessing.</span></div></div></div>', '"Step 3. This is the moment people remember. Type an order the way your customer would say it. The agent turns it into a draft sales order with the right prices. Nothing goes into the ERP until you press Approve. Then do a purchase order to your supplier. Coach: also try a vague order, so they see the agent asks instead of guessing."\nNext: "Step 4: Send documents and greetings on WhatsApp."')
+slide('23-ws-step-4', 'Coach guide: step 4', SEC[5], 'light', 'data-sparks="none"', '\n.slide { padding-top: 84px; }\n.kicker { font-family: var(--mono); font-size: 22px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--green); }\n.h1 { font-size: 68px; font-weight: 800; letter-spacing: -.03em; line-height: 1.05; margin-top: 14px; color: var(--ink); }\n.h1 em { font-style: normal; color: var(--green); }\n.goal { font-size: 30px; line-height: 1.35; color: var(--ink-2); margin-top: 18px; max-width: 900px; }\n.prog { position:absolute; top: 80px; right: 128px; display:flex; gap: 8px; }\n.prog span { display:flex; align-items:center; gap: 8px; padding: 8px 13px; border-radius: 999px; font-size: 17px; font-weight: 700; color: var(--ink-3); background: rgba(2,34,31,.05); white-space: nowrap; }\n.prog span i { font-style: normal; font-family: var(--mono); }\n.prog span.done { color: var(--green); }\n.prog span.on { background: var(--ink); color: var(--neon); }\n.lbl { font-family: var(--mono); font-size: 18px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); }\n\n.grid { display:grid; grid-template-columns: minmax(0,1fr) 780px; gap: 56px; margin-top: 36px; }\n.do ol { list-style: none; margin-top: 14px; counter-reset: d; }\n.do li { counter-increment: d; display:flex; gap: 20px; align-items:flex-start; font-size: 31px; line-height: 1.32; color: var(--ink); padding: 20px 0; border-bottom: 1px solid var(--line); }\n.do li::before { content: counter(d); flex: none; width: 46px; height: 46px; border-radius: 50%; display:grid; place-items:center; font-size: 22px; font-weight: 800; background: var(--neon); color: var(--ink); margin-top: -4px; }\n.say { background: var(--ink); border-radius: 28px; padding: 24px 28px 26px; }\n.say .lbl { color: var(--on-dark-3); }\n.bub { margin: 14px 0 0 auto; max-width: 92%; width: fit-content; padding: 14px 20px; border-radius: 20px 20px 6px 20px; background: var(--neon); color: var(--ink); font-size: 25px; line-height: 1.35; font-weight: 600; }\n.ok { margin-top: 22px; padding: 22px 28px; border-radius: 28px; }\n.ok div:not(.lbl) { display:flex; gap: 14px; align-items:flex-start; font-size: 25px; line-height: 1.32; color: var(--ink); margin-top: 12px; }\n.ok svg { flex: none; color: var(--green); margin-top: 2px; }\n.tip { margin-top: 22px; display:flex; gap: 16px; align-items:flex-start; padding: 18px 24px; border-radius: 22px; background: var(--mint); font-size: 23px; line-height: 1.38; color: var(--ink-2); }\n.tip b { flex: none; font-family: var(--mono); font-size: 16px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink); background: #fff; padding: 6px 10px; border-radius: 8px; margin-top: 1px; }\n', '<div class="prog r" style="--d:.1s"><span class="done"><i>Check</i></span><span class="done"><i>1</i></span><span class="done"><i>2</i></span><span class="done"><i>3</i></span><span class="on"><i>4</i> Send on WhatsApp</span><span class=""><i>5</i></span><span class=""><i>6</i></span><span class=""><i>7</i></span></div><div class="kicker r" style="--d:.05s">Workshop · Step 4 of 7</div><h1 class="h1 r" style="--d:.15s">Send documents and greetings on WhatsApp</h1><p class="goal r" style="--d:.25s">The agent sends the PDF or the message for you. No download, no forwarding.</p><div class="grid"><div class="do r" style="--d:.4s"><div class="lbl">Do this</div><ol><li>Ask the agent to send the SO from Step 3</li><li>Check the PDF lands on the test phone</li><li>Send a festive greeting to your 2 test customers</li><li>Reply from the phone and see it in the chat</li></ol></div><div><div class="say r" style="--d:.6s"><div class="lbl">Type this in the chat</div><div class="bub">Send SO-10233 to Jaya Grocer on WhatsApp.</div><div class="bub">Send a Merry Christmas greeting to my 2 test customers.</div></div><div class="ok glass r" style="--d:.8s"><div class="lbl" style="margin:0">It worked when</div><div><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M8 12.3l2.7 2.7L16 9.6"/></svg><span>The PDF and the greeting arrive on the phone</span></div><div><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M8 12.3l2.7 2.7L16 9.6"/></svg><span>The agent shows you the message before it sends</span></div></div><div class="tip r" style="--d:1s"><b>Coach</b><span>Only send to the group’s own phones. Never to real customers during the workshop.</span></div></div></div>', '"Step 4. Now the agent works on WhatsApp for you. Ask it to send the sales order from Step 3: the PDF lands on the phone in seconds. Then send a greeting to your 2 test customers. The agent shows you the message first, you approve, then it sends. Coach: only the group phones, never real customers."\nNext: "Step 5: Upload a PDF, a photo and a voice note."')
+slide('23-ws-step-5', 'Coach guide: step 5', SEC[5], 'light', 'data-sparks="none"', '\n.slide { padding-top: 84px; }\n.kicker { font-family: var(--mono); font-size: 22px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--green); }\n.h1 { font-size: 68px; font-weight: 800; letter-spacing: -.03em; line-height: 1.05; margin-top: 14px; color: var(--ink); }\n.h1 em { font-style: normal; color: var(--green); }\n.goal { font-size: 30px; line-height: 1.35; color: var(--ink-2); margin-top: 18px; max-width: 900px; }\n.prog { position:absolute; top: 80px; right: 128px; display:flex; gap: 8px; }\n.prog span { display:flex; align-items:center; gap: 8px; padding: 8px 13px; border-radius: 999px; font-size: 17px; font-weight: 700; color: var(--ink-3); background: rgba(2,34,31,.05); white-space: nowrap; }\n.prog span i { font-style: normal; font-family: var(--mono); }\n.prog span.done { color: var(--green); }\n.prog span.on { background: var(--ink); color: var(--neon); }\n.lbl { font-family: var(--mono); font-size: 18px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); }\n\n.grid { display:grid; grid-template-columns: minmax(0,1fr) 780px; gap: 56px; margin-top: 36px; }\n.do ol { list-style: none; margin-top: 14px; counter-reset: d; }\n.do li { counter-increment: d; display:flex; gap: 20px; align-items:flex-start; font-size: 31px; line-height: 1.32; color: var(--ink); padding: 20px 0; border-bottom: 1px solid var(--line); }\n.do li::before { content: counter(d); flex: none; width: 46px; height: 46px; border-radius: 50%; display:grid; place-items:center; font-size: 22px; font-weight: 800; background: var(--neon); color: var(--ink); margin-top: -4px; }\n.say { background: var(--ink); border-radius: 28px; padding: 24px 28px 26px; }\n.say .lbl { color: var(--on-dark-3); }\n.bub { margin: 14px 0 0 auto; max-width: 92%; width: fit-content; padding: 14px 20px; border-radius: 20px 20px 6px 20px; background: var(--neon); color: var(--ink); font-size: 25px; line-height: 1.35; font-weight: 600; }\n.ok { margin-top: 22px; padding: 22px 28px; border-radius: 28px; }\n.ok div:not(.lbl) { display:flex; gap: 14px; align-items:flex-start; font-size: 25px; line-height: 1.32; color: var(--ink); margin-top: 12px; }\n.ok svg { flex: none; color: var(--green); margin-top: 2px; }\n.tip { margin-top: 22px; display:flex; gap: 16px; align-items:flex-start; padding: 18px 24px; border-radius: 22px; background: var(--mint); font-size: 23px; line-height: 1.38; color: var(--ink-2); }\n.tip b { flex: none; font-family: var(--mono); font-size: 16px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink); background: #fff; padding: 6px 10px; border-radius: 8px; margin-top: 1px; }\n', '<div class="prog r" style="--d:.1s"><span class="done"><i>Check</i></span><span class="done"><i>1</i></span><span class="done"><i>2</i></span><span class="done"><i>3</i></span><span class="done"><i>4</i></span><span class="on"><i>5</i> PDF, photo, voice</span><span class=""><i>6</i></span><span class=""><i>7</i></span></div><div class="kicker r" style="--d:.05s">Workshop · Step 5 of 7</div><h1 class="h1 r" style="--d:.15s">Upload a PDF, a photo and a voice note</h1><p class="goal r" style="--d:.25s">Orders come in every shape. The agent reads them all.</p><div class="grid"><div class="do r" style="--d:.4s"><div class="lbl">Do this</div><ol><li>Upload the sample customer PO (PDF) in the chat</li><li>On the mobile app, take a photo of the handwritten order</li><li>Hold the mic and say an order or a question</li><li>Compare each draft with the paper</li></ol></div><div><div class="say r" style="--d:.6s"><div class="lbl">Type this in the chat</div><div class="bub">Create an SO from this PO.</div><div class="bub">Voice: How much Milo do we have?</div></div><div class="ok glass r" style="--d:.8s"><div class="lbl" style="margin:0">It worked when</div><div><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M8 12.3l2.7 2.7L16 9.6"/></svg><span>PDF and photo become draft SOs</span></div><div><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M8 12.3l2.7 2.7L16 9.6"/></svg><span>Wrong lines are fixed with Edit before Approve</span></div></div><div class="tip r" style="--d:1s"><b>Coach</b><span>Bring 1 printed PO and 1 handwritten note per group. Messy handwriting is a good test.</span></div></div></div>', '"Step 5. Real orders are not always typed. Upload a customer PO as a PDF. Then use the mobile app to take a photo of a handwritten order. Then send a voice note. Each becomes a draft. Compare it with the paper: if a line is wrong, fix it with Edit before you approve. That is the rule: AI drafts, you approve."\nNext: "Step 6: Get reports with /accounting."')
+slide('23-ws-step-6', 'Coach guide: step 6', SEC[5], 'light', 'data-sparks="none"', '\n.slide { padding-top: 84px; }\n.kicker { font-family: var(--mono); font-size: 22px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--green); }\n.h1 { font-size: 68px; font-weight: 800; letter-spacing: -.03em; line-height: 1.05; margin-top: 14px; color: var(--ink); }\n.h1 em { font-style: normal; color: var(--green); }\n.goal { font-size: 30px; line-height: 1.35; color: var(--ink-2); margin-top: 18px; max-width: 900px; }\n.prog { position:absolute; top: 80px; right: 128px; display:flex; gap: 8px; }\n.prog span { display:flex; align-items:center; gap: 8px; padding: 8px 13px; border-radius: 999px; font-size: 17px; font-weight: 700; color: var(--ink-3); background: rgba(2,34,31,.05); white-space: nowrap; }\n.prog span i { font-style: normal; font-family: var(--mono); }\n.prog span.done { color: var(--green); }\n.prog span.on { background: var(--ink); color: var(--neon); }\n.lbl { font-family: var(--mono); font-size: 18px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); }\n\n.grid { display:grid; grid-template-columns: minmax(0,1fr) 780px; gap: 56px; margin-top: 36px; }\n.do ol { list-style: none; margin-top: 14px; counter-reset: d; }\n.do li { counter-increment: d; display:flex; gap: 20px; align-items:flex-start; font-size: 31px; line-height: 1.32; color: var(--ink); padding: 20px 0; border-bottom: 1px solid var(--line); }\n.do li::before { content: counter(d); flex: none; width: 46px; height: 46px; border-radius: 50%; display:grid; place-items:center; font-size: 22px; font-weight: 800; background: var(--neon); color: var(--ink); margin-top: -4px; }\n.say { background: var(--ink); border-radius: 28px; padding: 24px 28px 26px; }\n.say .lbl { color: var(--on-dark-3); }\n.bub { margin: 14px 0 0 auto; max-width: 92%; width: fit-content; padding: 14px 20px; border-radius: 20px 20px 6px 20px; background: var(--neon); color: var(--ink); font-size: 25px; line-height: 1.35; font-weight: 600; }\n.ok { margin-top: 22px; padding: 22px 28px; border-radius: 28px; }\n.ok div:not(.lbl) { display:flex; gap: 14px; align-items:flex-start; font-size: 25px; line-height: 1.32; color: var(--ink); margin-top: 12px; }\n.ok svg { flex: none; color: var(--green); margin-top: 2px; }\n.tip { margin-top: 22px; display:flex; gap: 16px; align-items:flex-start; padding: 18px 24px; border-radius: 22px; background: var(--mint); font-size: 23px; line-height: 1.38; color: var(--ink-2); }\n.tip b { flex: none; font-family: var(--mono); font-size: 16px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink); background: #fff; padding: 6px 10px; border-radius: 8px; margin-top: 1px; }\n', '<div class="prog r" style="--d:.1s"><span class="done"><i>Check</i></span><span class="done"><i>1</i></span><span class="done"><i>2</i></span><span class="done"><i>3</i></span><span class="done"><i>4</i></span><span class="done"><i>5</i></span><span class="on"><i>6</i> Reports</span><span class=""><i>7</i></span></div><div class="kicker r" style="--d:.05s">Workshop · Step 6 of 7</div><h1 class="h1 r" style="--d:.15s">Get reports with /accounting</h1><p class="goal r" style="--d:.25s">Ask the accounting system directly. Get the answer in seconds.</p><div class="grid"><div class="do r" style="--d:.4s"><div class="lbl">Do this</div><ol><li>Type /accounting, then your question</li><li>Ask for last month’s P&amp;L</li><li>Ask for stock balance and low stock</li><li>Ask for a PDF and send it to your WhatsApp</li></ol></div><div><div class="say r" style="--d:.6s"><div class="lbl">Type this in the chat</div><div class="bub">/accounting P&amp;L for last month</div><div class="bub">/accounting stock balance, items below minimum</div></div><div class="ok glass r" style="--d:.8s"><div class="lbl" style="margin:0">It worked when</div><div><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M8 12.3l2.7 2.7L16 9.6"/></svg><span>The numbers match the report in SQL Account</span></div><div><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M8 12.3l2.7 2.7L16 9.6"/></svg><span>The PDF arrives on WhatsApp</span></div></div><div class="tip r" style="--d:1s"><b>Coach</b><span>Open the same report in SQL Account side by side. Matching numbers build trust fast.</span></div></div></div>', '"Step 6. Now the boss questions. Type /accounting and ask for last month’s P&L, then the stock balance. The agent reads straight from the accounting system. Coach: open the same report in SQL Account next to it. When the numbers match, the room believes it. Then ask for a PDF and send it to your WhatsApp."\nNext: "Step 7: Set a scheduled task for routine work."')
+slide('23-ws-step-7', 'Coach guide: step 7', SEC[5], 'light', 'data-sparks="none"', '\n.slide { padding-top: 84px; }\n.kicker { font-family: var(--mono); font-size: 22px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--green); }\n.h1 { font-size: 68px; font-weight: 800; letter-spacing: -.03em; line-height: 1.05; margin-top: 14px; color: var(--ink); }\n.h1 em { font-style: normal; color: var(--green); }\n.goal { font-size: 30px; line-height: 1.35; color: var(--ink-2); margin-top: 18px; max-width: 900px; }\n.prog { position:absolute; top: 80px; right: 128px; display:flex; gap: 8px; }\n.prog span { display:flex; align-items:center; gap: 8px; padding: 8px 13px; border-radius: 999px; font-size: 17px; font-weight: 700; color: var(--ink-3); background: rgba(2,34,31,.05); white-space: nowrap; }\n.prog span i { font-style: normal; font-family: var(--mono); }\n.prog span.done { color: var(--green); }\n.prog span.on { background: var(--ink); color: var(--neon); }\n.lbl { font-family: var(--mono); font-size: 18px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); }\n\n.grid { display:grid; grid-template-columns: minmax(0,1fr) 780px; gap: 56px; margin-top: 36px; }\n.do ol { list-style: none; margin-top: 14px; counter-reset: d; }\n.do li { counter-increment: d; display:flex; gap: 20px; align-items:flex-start; font-size: 31px; line-height: 1.32; color: var(--ink); padding: 20px 0; border-bottom: 1px solid var(--line); }\n.do li::before { content: counter(d); flex: none; width: 46px; height: 46px; border-radius: 50%; display:grid; place-items:center; font-size: 22px; font-weight: 800; background: var(--neon); color: var(--ink); margin-top: -4px; }\n.say { background: var(--ink); border-radius: 28px; padding: 24px 28px 26px; }\n.say .lbl { color: var(--on-dark-3); }\n.bub { margin: 14px 0 0 auto; max-width: 92%; width: fit-content; padding: 14px 20px; border-radius: 20px 20px 6px 20px; background: var(--neon); color: var(--ink); font-size: 25px; line-height: 1.35; font-weight: 600; }\n.ok { margin-top: 22px; padding: 22px 28px; border-radius: 28px; }\n.ok div:not(.lbl) { display:flex; gap: 14px; align-items:flex-start; font-size: 25px; line-height: 1.32; color: var(--ink); margin-top: 12px; }\n.ok svg { flex: none; color: var(--green); margin-top: 2px; }\n.tip { margin-top: 22px; display:flex; gap: 16px; align-items:flex-start; padding: 18px 24px; border-radius: 22px; background: var(--mint); font-size: 23px; line-height: 1.38; color: var(--ink-2); }\n.tip b { flex: none; font-family: var(--mono); font-size: 16px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink); background: #fff; padding: 6px 10px; border-radius: 8px; margin-top: 1px; }\n', '<div class="prog r" style="--d:.1s"><span class="done"><i>Check</i></span><span class="done"><i>1</i></span><span class="done"><i>2</i></span><span class="done"><i>3</i></span><span class="done"><i>4</i></span><span class="done"><i>5</i></span><span class="done"><i>6</i></span><span class="on"><i>7</i> Scheduled task</span></div><div class="kicker r" style="--d:.05s">Workshop · Step 7 of 7</div><h1 class="h1 r" style="--d:.15s">Set a scheduled task for routine work</h1><p class="goal r" style="--d:.25s">Ask once. The agent does it every day or every week, without you.</p><div class="grid"><div class="do r" style="--d:.4s"><div class="lbl">Do this</div><ol><li>Describe the routine in 1 sentence</li><li>Open Scheduled tasks: check time and recipient</li><li>Press Run now to test it</li><li>Pause or delete the test task at the end</li></ol></div><div><div class="say r" style="--d:.6s"><div class="lbl">Type this in the chat</div><div class="bub">Every Monday 9am, send me last week’s sales and overdue invoices on WhatsApp.</div><div class="bub">Every day 6pm, list items below minimum stock.</div></div><div class="ok glass r" style="--d:.8s"><div class="lbl" style="margin:0">It worked when</div><div><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M8 12.3l2.7 2.7L16 9.6"/></svg><span>The task shows in the list as Active</span></div><div><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M8 12.3l2.7 2.7L16 9.6"/></svg><span>Run now sends the report to the phone</span></div></div><div class="tip r" style="--d:1s"><b>Coach</b><span>This is the always-on agent from the start of the day. Link it back: it works while you sleep.</span></div></div></div>', '"Step 7, the last one. Everything so far, you asked and it answered. Now it works without you asking. Say the routine once: every Monday 9am, send me last week’s sales and overdue invoices. Check the time and the recipient, press Run now to see it arrive. This is the always-on agent we talked about this morning. Coach: pause or delete the test task before the group leaves."\nNext: "Do you need WMS and MES? Let’s check together."')
+
 slide('23-readiness-qr', 'Scan: AI readiness', SEC[5], 'light', 'data-sparks="2,1 8,4" style="--gx:22%;--gy:50%;--mx:25%"', '''
 .wrap { display:grid; grid-template-columns: 460px 1fr; gap: 130px; align-items:center; height:100%; }
 ol { list-style:none; margin-top: 44px; display:grid; gap: 34px; counter-reset: q; }
@@ -5900,6 +6126,56 @@ slide('29-plan-details', 'Plan details', SEC[6], 'light', 'data-sparks="9,0" sty
 ''',
 "\"Here is what each plan includes. Every plan gives you a monthly allowance of AI tokens; 1 token covers 1 task or a little more, depending on the job.\n\nBasic, RM850 a month: 2,000 tokens, about 2,000 to 3,000 tasks, 5 AI system users and 1 WhatsApp number.\n\nStandard, where most companies start: RM1,200 a month, 3,000 tokens, 10 users, 1 WhatsApp number. Pro: RM2,000, 5,000 tokens, 20 users and 3 WhatsApp numbers. Enterprise: RM3,500, 10,000 tokens, 30 users and 5 WhatsApp numbers.\n\nAll plans are billed yearly with a one-off setup fee, and every plan links to SQL Account for free.\"\n\nNext: \"And if a busy month uses up your tokens?\"")
 
+WMS_PLANS = [
+    ('Pro', 'WMS', 'For growing distributors needing batch control, returns and custom reports.', 1200, 'RM50,000',
+     [('Users included', '20'), ('Company &amp; plant', '1 org + 2 plants'), ('Custom reports', '6 free'), ('Custom dashboards', '3 free'),
+      ('SQL integration', 'Free'), ('Mobile app', 'Basic')]),
+    ('Enterprise', 'MES', 'For multi-company, multi-plant operations linked to an ERP.', 2500, 'RM180,000',
+     [('Users included', '30'), ('Company &amp; plant', '2 orgs + 4 plants'), ('Custom reports', '10 free'), ('Custom dashboards', '6 free'),
+      ('ERP integration', 'Free'), ('Mobile app', 'Advanced')]),
+]
+def _wms_card(i, pl):
+    n, sysn, f, m, su, rows = pl
+    on = n == 'Pro'
+    return ('<div class="pc %s r" style="--d:%.2fs">%s<h3>%s <span class="sy">%s</span></h3><p class="for">%s</p><div class="pr">RM<span data-count="%d" data-delay="%.1f" data-dur="1.2">0</span><small>/month</small></div>'
+            '<p class="su">Billed yearly &middot; + %s one-off setup</p><dl>%s</dl></div>') % (
+        'on' if on else 'glass', 0.45 + i * 0.15, '<span class="tag">Popular</span>' if on else '', sysn, n, f, m, 0.9 + i * 0.2, su,
+        ''.join('<div><dt>%s</dt><dd>%s</dd></div>' % (k, v) for k, v in rows))
+slide('29-wms-plans', 'WMS plans', SEC[6], 'light', 'data-sparks="9,0" style="--gx:85%;--gy:20%;--mx:85%;--my:20%"', '''
+.slide { padding-top: 88px; }
+.h1 { font-size: 76px; margin-top: 12px; }
+.h1 em { font-style: normal; color: var(--green); }
+.sub { font-size: 29px; color: var(--ink-2); margin-top: 14px; }
+.pl { display:grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; max-width: 1500px; margin-top: 40px; }
+.pc { position:relative; display:flex; flex-direction:column; padding: 26px 36px 12px; border-radius: 30px; }
+.pc .sy { font-size: 26px; font-weight: 700; color: var(--ink-3); margin-left: 10px; letter-spacing: 0; }
+.pc.on .sy { color: var(--on-dark-3); }
+.pc h3 { font-size: 44px; font-weight: 800; letter-spacing: -.02em; color: var(--green); }
+.pc .for { font-size: 23px; line-height: 1.35; color: var(--ink-3); margin-top: 8px; min-height: 62px; }
+.pc .pr { margin-top: 14px; font-size: 72px; font-weight: 800; letter-spacing: -.04em; line-height: 1; color: var(--ink); font-feature-settings: "tnum"; white-space: nowrap; }
+.pc .pr small { font-size: 25px; font-weight: 600; letter-spacing: 0; color: var(--ink-3); margin-left: 6px; }
+.pc .su { font-size: 21px; color: var(--ink-3); margin-top: 10px; }
+.pc dl { margin-top: 16px; border-top: 1px solid var(--line); }
+.pc dl div { display:flex; justify-content:space-between; align-items:baseline; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--line); }
+.pc dl div:last-child { border-bottom: 0; }
+.pc dt { font-size: 22px; color: var(--ink-2); white-space: nowrap; }
+.pc dd { font-size: 24px; font-weight: 800; color: var(--ink); white-space: nowrap; font-feature-settings: "tnum"; }
+.pc .mes dd { color: var(--green); }
+.pc.on { background: var(--ink); color: var(--on-dark); box-shadow: 0 0 0 3px var(--neon), 0 50px 80px -40px rgba(0,108,72,.6); }
+.pc.on h3 { color: var(--neon); }
+.pc.on .for, .pc.on .su, .pc.on .pr small { color: var(--on-dark-3); }
+.pc.on .pr, .pc.on dd { color: var(--on-dark); } .pc.on dt { color: var(--on-dark-2); }
+.pc.on dl, .pc.on dl div { border-color: rgba(242,251,247,.14); }
+.pc .tag { position:absolute; right: 28px; top: -17px; font-family: var(--mono); font-size: 16px; font-weight: 700; letter-spacing: .06em; padding: 6px 12px; border-radius: 8px; background: var(--neon); color: var(--ink); white-space: nowrap; text-transform: uppercase; }
+.note { margin-top: 20px; font-size: 21px; color: var(--ink-3); }
+''', '''
+<div class="kicker r" style="--d:.05s">SuDu WMS</div>
+<h1 class="h1 r" style="--d:.15s">WMS and MES <em>plans</em></h1>
+<p class="sub r" style="--d:.3s">Billed yearly. More users: RM75 per user a month.</p>
+<div class="pl">%s</div>
+''' % ''.join(_wms_card(i, p) for i, p in enumerate(WMS_PLANS)),
+"\"2 plans, both billed yearly.\n\nWMS, the Pro plan, the popular one: RM1,200 a month plus RM50,000 one-off setup. For growing distributors: batch control, returns, custom reports. 20 users, 1 company and 2 plants, 6 custom reports, 3 dashboards, free SQL Account link, basic mobile app.\n\nMES, the Enterprise plan: RM2,500 a month plus RM180,000 setup. For multi-company, multi-plant operations linked to an ERP. 30 users, 2 companies and 4 plants, 10 reports, 6 dashboards, free ERP link, advanced mobile app.\n\nNeed more people on it? Each extra user is RM75 a month.\"\n\nNext: \"So what does manual work really cost you today?\"")
+
 slide('29-flexi-tokens', 'Flexi token top-ups', SEC[6], 'light', 'data-sparks="9,0" style="--gx:80%;--gy:25%;--mx:80%;--my:30%"', '''
 .slide { padding-top: 88px; }
 .h1 { font-size: 76px; margin-top: 12px; }
@@ -5945,7 +6221,7 @@ slide('29-flexi-tokens', 'Flexi token top-ups', SEC[6], 'light', 'data-sparks="9
 <div class="hw glass r" style="--d:.8s"><h3>How top-ups work</h3><dl><div><dt>Unused monthly tokens</dt><dd>Reset next month</dd></div><div><dt>Flexi pack</dt><dd>One-time, on demand</dd></div><div><dt>Auto-charge</dt><dd class="g">Never</dd></div><div><dt>Low-balance alert</dt><dd class="g">Included</dd></div></dl><p>If usage stays high every month, moving up a plan costs less than buying packs.</p></div>
 </div>
 ''',
-"\"Peak season, a promotion, a big collections push: some months use more. Then you buy a Flexi top-up. RM100 gives about 220 to 330 tasks, RM300 about 660 to 1,000, RM500 about 1,100 to 1,650. It is one-time, only when you need it.\n\nA light task is a quick answer or a reminder. A heavy one is a full order chat, from enquiry to Sales Order. That is why the counts are a range.\n\nNo surprise bills: you get an alert before your tokens run low, and nothing is charged automatically. Unused monthly tokens reset next month. And if you top up every month, moving up a plan costs less.\"\n\nNext: \"So what does manual work really cost you today?\"")
+"\"Peak season, a promotion, a big collections push: some months use more. Then you buy a Flexi top-up. RM100 gives about 220 to 330 tasks, RM300 about 660 to 1,000, RM500 about 1,100 to 1,650. It is one-time, only when you need it.\n\nA light task is a quick answer or a reminder. A heavy one is a full order chat, from enquiry to Sales Order. That is why the counts are a range.\n\nNo surprise bills: you get an alert before your tokens run low, and nothing is charged automatically. Unused monthly tokens reset next month. And if you top up every month, moving up a plan costs less.\"\n\nNext: \"And if you also need the warehouse system, here are the WMS plans.\"")
 
 slide('29-hrdf', 'HRDF Claimable', SEC[6], 'light', 'data-sparks="9,0 1,5" style="--gx:80%;--gy:25%;--mx:80%;--my:30%"', '''
 .slide { padding-top: 96px; }
@@ -6302,7 +6578,7 @@ def main():
     manifest = []
     # ---- running order: 1 list per section. Change the order here; every slide must appear once. ----
     key = lambda x: re.sub(r'^\d+-', '', x['file'])
-    DROP = {'ai-history', 'what-is-llm', 'agent-loop', 'good-vs-bad-agent', 'agent-quiz', 'sql-stays', 'foundation', 'intro-01', 'readiness-qr', 'readiness-check', 'closing', 'ai-team', 'meme'}   # kept in this file, left out of the deck
+    DROP = {'agents-china', 'agent-lessons', 'agent-intro', 'ai-history', 'what-is-llm', 'agent-loop', 'good-vs-bad-agent', 'agent-quiz', 'sql-stays', 'foundation', 'intro-01', 'readiness-qr', 'readiness-check', 'closing', 'ai-team', 'meme'}   # kept in this file, left out of the deck
     S[:] = [x for x in S if key(x) not in DROP]
     keys = [key(x) for x in S]
     demo = keys[keys.index('demo-day'):keys.index('you-stay-the-boss') + 1]   # demo intros + use cases, as defined
@@ -6312,19 +6588,19 @@ def main():
         ('Company intro', ['cover', 'who-we-are']),
         ('Speaker intro', ['speaker', 'speaker-owen', 'today', 'takeaways', 'meme-img']),
         ('What is an AI Agent?', ['section-ai', 'ai-types', 'how-much-it-read',
-                                  'why-agent', 'agent-intro', 'what-is-agent', 'brain-to-staff',
-                                  'harness-names', 'always-on', 'agents-us', 'agents-china', 'agent-lessons', 'sudu-harness']),
+                                  'why-agent', 'what-is-agent', 'brain-to-staff',
+                                  'harness-names', 'sudu-harness', 'always-on', 'agents-us', 'agent-map']),
         ('SuDu AI', ['imagine', 'video-figure', 'vision', 'the-map', 'five-stages', 'layers-3d']),
         ('The problem', ['section-problem', 'tell-us', 'top-5-issues', 'guess-the-order', 'typed-three-times', 'problem-2', 'problem-3', 'problem-4', 'problem-5', 'count-your-number', 'ai-guru', 'new-way']),
         ('SuDu AI', ['section-wms-mes', 'warehouse-5', 'wms-intro', 'wms-supply', 'wms-stock', 'video-wms', 'factory-5']),
         ('Get started', ['courses']),   # upcoming courses, right after the WMS video
-        ('SuDu AI', ['faq', 'why-sudu', 'plug-straight-in', 'buy-property', 'plug-deep', 'faq-data-safe', 'faq-hack']),
+        ('SuDu AI', ['faq', 'why-sudu', 'plug-straight-in', 'buy-property', 'plug-deep', 'faq-data-safe', 'faq-hack', 'the-house']),
         ('SuDu AI', DEMO_LIST),   # demo note first, then the agents
-        ("What's the next move", ['section-cta', 'meme-pool', 'the-house', 'live-in-30-days', 'plans', 'plan-details', 'flexi-tokens', 'what-it-gives-back', 'cost-compare', 'hrdf', 'next-step', 'dont-wait']),   # CTA, after the demo
+        ("What's the next move", ['section-cta', 'meme-pool', 'live-in-30-days', 'plans', 'plan-details', 'flexi-tokens', 'wms-plans', 'what-it-gives-back', 'cost-compare', 'hrdf', 'next-step', 'dont-wait']),   # CTA, after the demo
         ('Questions', ['questions']),
         ('Workshop', ['section-workshop']),
         ('SuDu AI', demo_k[demo_k.index('you-stay-the-boss'):]),   # 4 things AI never does
-        ('Workshop', ['workshop-groups', 'need-wms-mes']),
+        ('Workshop', ['workshop-groups', 'ws-check', 'ws-step-1', 'ws-step-2', 'ws-step-3', 'ws-step-4', 'ws-step-5', 'ws-step-6', 'ws-step-7', 'need-wms-mes']),
     ]
     by = {key(x): x for x in S}
     order = [k for _, ks in SECTIONS for k in ks]
@@ -6357,6 +6633,8 @@ def main():
             item['steps'] = 4
         if s['file'].endswith('ai-history'):
             item['steps'] = 5
+        if s['file'].endswith('harness-names'):
+            item['steps'] = 4
         if s['file'].endswith('ai-types'):
             item['steps'] = 5
         if s['file'].endswith('how-much-it-read'):

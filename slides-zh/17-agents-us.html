@@ -2,7 +2,7 @@
 <html lang="zh-Hans">
 <head>
 <meta charset="utf-8">
-<title>AI Agent 实例：美国 · 聘请你的第一个 AI Agent</title>
+<title>AI Agent 实例：真实公司 · 聘请你的第一个 AI Agent</title>
 <link rel="stylesheet" href="../shared/deck.css">
 <style>
 body.light { background: #FAFAF7; } body.light .bg { display: none; }
@@ -45,14 +45,15 @@ body.dark .srcs { color: var(--on-dark-2); }
 .bar i { flex:none; width: 56px; height: 56px; border-radius: 50%; display:grid; place-items:center; background: rgba(0,245,169,.14); color: var(--neon); }
 body.dark .bar { background: rgba(0,245,169,.10); box-shadow: inset 0 0 0 1.5px rgba(0,245,169,.35); }
 
-.uc { display:grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 30px; flex:1; min-height: 0; }
-.uc > div { display:flex; flex-direction:column; padding: 26px 28px 24px; border-radius: 26px; background: #fff; box-shadow: 0 0 0 1px var(--line), 0 30px 50px -40px rgba(2,34,31,.45); }
-.uc .n { font-size: 78px; font-weight: 800; letter-spacing: -.04em; line-height: 1; color: var(--green); white-space: nowrap; }
-.uc .nu { font-size: 28px; font-weight: 650; color: var(--ink); margin-top: 8px; }
-.uc p { text-wrap: balance; font-size: 29px; line-height: 1.36; color: var(--ink-2); margin-top: 20px; }
-.uc .who { margin-top: auto; padding-top: 16px; border-top: 3px solid var(--ink); }
-.uc .who b { display:block; font-size: 32px; font-weight: 800; letter-spacing: -.02em; }
-.uc .who small { display:block; font-family: var(--mono); font-size: 20px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--green); margin-top: 4px; }
+.uc { display:grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: 1fr 1fr; gap: 18px; margin-top: 24px; flex:1; min-height: 0; }
+.uc > div { display:flex; flex-direction:column; padding: 18px 24px 16px; border-radius: 22px; background: #fff; box-shadow: 0 0 0 1px var(--line), 0 24px 40px -34px rgba(2,34,31,.45); min-height: 0; }
+.uc .tp { display:flex; align-items:center; justify-content:space-between; gap: 12px; height: 52px; }
+.uc .tp img { display:block; width: auto; max-width: 260px; object-fit: contain; }
+.uc .tp small { font-family: var(--mono); font-size: 17px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--green); white-space: nowrap; }
+.uc .n { font-size: 54px; font-weight: 800; letter-spacing: -.035em; line-height: 1; color: var(--green); white-space: nowrap; margin-top: 12px; }
+.uc .nu { font-size: 24px; font-weight: 700; color: var(--ink); margin-top: 6px; }
+.uc p { font-size: 22px; line-height: 1.32; color: var(--ink-2); margin-top: auto; padding-top: 10px; border-top: 1px solid var(--line); }
+.bar { margin-top: 16px; padding: 14px 26px; font-size: 28px; }
 </style>
 <style>:root{--sans:"Figtree","PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;--mono:"JetBrains Mono","PingFang SC","Noto Sans SC","Microsoft YaHei",monospace}html[lang=zh-Hans] body{word-break:normal;line-break:strict}</style><style>/* Chinese-only tweaks */
 h1.display { font-size: 126px; }
@@ -60,12 +61,11 @@ h1.display { font-size: 126px; }
 </head>
 <body class="light" data-section="什么是 AI Agent？" data-sparks="none">
 <main class="slide">
-<div class="mk u" style="--d:.05s">AI Agent 实例 · 美国</div>
-<h1 class="mt u" style="--d:.15s">在美国，AI Agent 已经在做 <em>办公室工作</em></h1>
-<p class="ml u" style="--d:.3s">报价、收款、客服： <b>就是你办公室每天在做的工作。</b></p>
-<div class="uc"><div class="u" style="--d:0.50s"><div class="n">32 秒</div><div class="nu">发出 1 份报价</div><p>AI Agent 读客户的 Email，然后回复价格。</p><div class="who"><b>C.H. Robinson</b><small>运输公司</small></div></div><div class="u" style="--d:0.68s"><div class="n">4 天</div><div class="nu">更快收到钱</div><p>AI Agent 跟进未付的 Invoice。用它的小企业，平均快 4 天。</p><div class="who"><b>Intuit QuickBooks</b><small>会计软件</small></div></div><div class="u" style="--d:0.86s"><div class="n">63%</div><div class="nu">不用员工就答完</div><p>AI Agent 在大约 1 年里，接了 260 万个客户问题。</p><div class="who"><b>Salesforce</b><small>客服</small></div></div><div class="u" style="--d:1.04s"><div class="n">24 小时</div><div class="nu">以前要 2 到 3 天</div><p>市场部先用 AI 自己检查内容，再交给律师。</p><div class="who"><b>Anthropic</b><small>法务团队</small></div></div></div>
-<div class="bar u" style="--d:1.4s"><i><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8h10M7 12h7"/><path d="M4 4h16v13H9l-5 4z"/></svg></i><span>Shopify 给每位经理的规定：要请人之前， <em>先证明 AI 做不了这份工作。</em></span></div>
-<p class="srcs uf" style="--d:1.7s">来源：C.H. Robinson 2026/3 · Intuit 2026/10 · Salesforce 2026/1 · Anthropic 2025/12 · Shopify CEO 内部信 2025/4</p>
+<div class="mk u" style="--d:.05s">AI Agent 实例 · 美国、新加坡、欧洲、日本、中国</div>
+<h1 class="mt u" style="--d:.15s">真实公司已经用 AI Agent 做 <em>办公室工作</em></h1>
+<div class="uc"><div class="u" style="--d:0.40s"><div class="tp"><img src="../assets/logos/chrobinson.svg" style="height:36px" alt="C.H. Robinson"><small>美国 · 货运</small></div><div class="n">32 秒</div><div class="nu">发出 1 份报价</div><p>AI Agent 回复询价，每天还输入 5,500 张订单。</p></div><div class="u" style="--d:0.52s"><div class="tp"><img src="../assets/logos/dbs.svg" style="height:40px" alt="DBS Bank"><small>新加坡 · 银行</small></div><div class="n">10 个有 9 个</div><div class="nu">问题不用打电话就解决</div><p>它的 AI 助理日夜服务 1000 万+ 客户。</p></div><div class="u" style="--d:0.64s"><div class="tp"><img src="../assets/logos/lemvigh-muller.png" style="height:52px" alt="Lemvigh-Müller"><small>丹麦 · 批发商</small></div><div class="n">100,000+</div><div class="nu">份供应商确认单已核对</div><p>建材经销商。AI Agent 把每一份跟 PO 核对。</p></div><div class="u" style="--d:0.76s"><div class="tp"><img src="../assets/logos/panasonic.svg" style="height:26px" alt="Panasonic Connect"><small>日本 · 电子</small></div><div class="n">788,000 小时</div><div class="nu">1 年省下的办公室工时</div><p>11,800 名员工的文书和后勤工作。</p></div><div class="u" style="--d:0.88s"><div class="tp"><img src="../assets/logos/midea.png" style="height:40px" alt="美的"><small>中国 · 家电制造</small></div><div class="n">15 分钟 → 30 秒</div><div class="nu">首件质检</div><p>14 个 AI Agent 在荆州洗衣机工厂上岗。</p></div><div class="u" style="--d:1.00s"><div class="tp"><img src="../assets/logos/pingan.png" style="height:30px" alt="中国平安"><small>中国 · 保险、银行</small></div><div class="n">80%+</div><div class="nu">客服工作由 AI Agent 完成</div><p>难题交给人，其余交给 AI。</p></div></div>
+<div class="bar u" style="--d:1.3s"><i><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8h10M7 12h7"/><path d="M4 4h16v13H9l-5 4z"/></svg></i><span>Shopify 给每位经理的规定：要请人之前， <em>先证明 AI 做不了这份工作。</em></span></div>
+<p class="srcs uf" style="--d:1.6s">来源：C.H. Robinson 2025 · DBS 2026 · SAP 谈 Lemvigh-Müller 2026 · Panasonic 2026 · 美的、平安：中国媒体 2026 · Shopify 2025</p>
 </main>
 <script src="../shared/deck.js"></script>
 </body>

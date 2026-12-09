@@ -111,6 +111,9 @@ SHELL_UI = [('<title>Hire Your First AI Agent · SuDu AI', '<title>聘请你的�
             ('▶ Present', '▶ 开始演示'), ('⊞ Overview', '⊞ 总览'), ('<html lang="en">', '<html lang="zh-Hans">')]
 
 
+IMG_ZH = [('meme-before-after-en.webp', 'meme-before-after.webp')]
+
+
 def build_zh(manifest, shell):
     tr = Tr()
     notes = load('zh-notes.json', {})
@@ -125,6 +128,8 @@ def build_zh(manifest, shell):
         sid = name[:-5]
         key = re.sub(r'^\d+-', '', sid)
         src = open(os.path.join(HERE, it['file'])).read()
+        for en_img, zh_img in IMG_ZH:                     # pictures with words baked in: the Mandarin deck uses the original
+            src = src.replace(en_img, zh_img)
         open(os.path.join(out_dir, name), 'w').write(tr.page(src, key))
         z = dict(it, file='slides-zh/' + name)
         z['label'] = tr.get(it['label'], key) or it['label']

@@ -16,8 +16,8 @@ OUT = 'slides-mosca'
 ORDER = [
     ('Company intro', ['cover']),
     ('SuDu AI', ['imagine', 'video-figure', 'vision', 'the-map', 'five-stages', 'layers-3d']),
-    ('The problem', ['section-problem', 'top-5-issues', 'guess-the-order', 'typed-three-times', 'problem-2', 'problem-3', 'problem-4', 'problem-5', 'count-your-number', 'ai-guru', 'new-way']),
-    ('SuDu AI', ['faq', 'why-sudu', 'plug-straight-in', 'buy-property', 'plug-deep', 'faq-data-safe', 'faq-hack']),
+    ('The problem', ['section-problem', 'top-5-issues']),
+    ('SuDu AI', ['faq', 'faq-data-safe', 'faq-hack']),
     ('SuDu AI', 'DEMO'),   # section page, demo note, then the 6 AI Agents (same as the seminar)
     ('SuDu AI', ['meme-pool', 'the-house', 'you-stay-the-boss']),
     ('Questions', ['questions']),
@@ -38,7 +38,8 @@ EDITS = {
                    'One: the top 5 issues we hear most. Two: how each one starts, with real cases. Three: what it costs you."\n\nNext: "Here are the 5 problems we hear in almost every company we visit."')]},
     'top-5-issues': {
         'notes': [('"While your answers come in, here are the five problems', '"Here are the five problems'),
-                  ('Do: let the hands go up; it is the same point the poll will make with data.\nNote: issue 5 is our suggestion; swap it for the room\'s top answer if the poll shows something else.\n', '')]},
+                  ('Do: let the hands go up; it is the same point the poll will make with data.\nNote: issue 5 is our suggestion; swap it for the room\'s top answer if the poll shows something else.\n', ''),
+                  ('Next: "Let me show you how problem number one starts."', 'Next: "Before I show you the AI Agents, 3 questions you will probably ask."')]},
     'count-your-number': {
         'html': [('3 steps. Here is an example. Then do yours.', '3 steps. Here is an example.')],
         'html_re': [(r'<div class="foot2 r".*?</div></div>', '')],
@@ -53,15 +54,22 @@ EDITS = {
         'notes': [('TO CONFIRM with the product team before the seminar:', 'TO CONFIRM with the product team before the meeting:')]},
     'faq-hack': {
         'notes': [('TO CONFIRM with the product team before the seminar:', 'TO CONFIRM with the product team before the meeting:')]},
-    'faq': {
-        'notes': [('the 3 questions I get asked the most, at every seminar.', 'the 3 questions I get asked the most.')]},
+    'faq': {   # Mosca shows 3 FAQs; the main deck's FAQ 4 (the house) sits elsewhere in Mosca
+        'html': [('<div class="u" style="--d:1.70s"><span class="qm">?</span><small>FAQ 4</small><b>&ldquo;How do I<br>start?&rdquo;</b></div>', '')],
+        'css': [('.fq { display:grid; grid-template-columns: repeat(4, 1fr); gap: 30px; margin-top: 100px; width: 1664px; }', '.fq { display:grid; grid-template-columns: repeat(3, 520px); gap: 40px; margin-top: 100px; }')],
+        'notes': [('the 4 questions I get asked the most, at every seminar.', 'the 3 questions I get asked the most.'),
+                  (' Four: how do I start?', ''),
+                  ('Next: "Question 1."', 'Next: "Is our data safe?"')]},
     'uc-16': {
         'notes': [('Next: "So that is the whole team at work. So what is your next move?"',
                    'Next: "So that is the whole team at work. Now, be honest with me."')]},
     'meme-pool': {
         'notes': [('"Be honest, admins in the room.', '"Be honest.')]},
-    'the-house': {
-        'notes': [('Next: "So how fast can you go live? 30 days."', 'Next: "And 4 things the AI never does without you."')]},
+    'the-house': {   # the main deck uses this page as FAQ 4; Mosca keeps it as "AI is like a house"
+        'html': [('<div class="qi"><span class="qm">?</span><small>FAQ 4</small><b>&ldquo;How do I<em class="sp">start</em>?&rdquo;</b></div>', '<div class="qi"><b>AI is like a<em class="sp">house</em></b></div>'),
+                 ('<h1 class="h1 r" style="--d:.05s">How to start? <em>Build it like a house.</em></h1>', '<h1 class="h1 r" style="--d:.05s">AI is like a house</h1>')],
+        'notes': [('(The question fills the screen. Let it sit, then Next: the house builds itself.) "The last question: how do I start? My answer: build it like a house. AI is like a house.', '(The title fills the screen. Let it sit, then Next: the house builds itself.) "AI is like a house.'),
+                  ('Next: "Enough talking. Let me show you."', 'Next: "And 4 things the AI never does without you."')]},
     'you-stay-the-boss': {
         'notes': [('Now, would this work in your company? Let\'s find out."\n\nNext: "Now, let\'s get into your groups."',
                    'Now, how would this work at Mosca?"\n\nNext: "What would you like to ask?"')]},

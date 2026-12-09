@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Coach guide: step 5 · Hire Your First AI Agent</title>
+<link rel="stylesheet" href="../shared/deck.css">
+<style>
+.slide { padding-top: 84px; }
+.kicker { font-family: var(--mono); font-size: 22px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--green); }
+.h1 { font-size: 68px; font-weight: 800; letter-spacing: -.03em; line-height: 1.05; margin-top: 14px; color: var(--ink); }
+.h1 em { font-style: normal; color: var(--green); }
+.goal { font-size: 30px; line-height: 1.35; color: var(--ink-2); margin-top: 18px; max-width: 900px; }
+.prog { position:absolute; top: 80px; right: 128px; display:flex; gap: 8px; }
+.prog span { display:flex; align-items:center; gap: 8px; padding: 8px 13px; border-radius: 999px; font-size: 17px; font-weight: 700; color: var(--ink-3); background: rgba(2,34,31,.05); white-space: nowrap; }
+.prog span i { font-style: normal; font-family: var(--mono); }
+.prog span.done { color: var(--green); }
+.prog span.on { background: var(--ink); color: var(--neon); }
+.lbl { font-family: var(--mono); font-size: 18px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); }
+
+.grid { display:grid; grid-template-columns: minmax(0,1fr) 780px; gap: 56px; margin-top: 36px; }
+.do ol { list-style: none; margin-top: 14px; counter-reset: d; }
+.do li { counter-increment: d; display:flex; gap: 20px; align-items:flex-start; font-size: 31px; line-height: 1.32; color: var(--ink); padding: 20px 0; border-bottom: 1px solid var(--line); }
+.do li::before { content: counter(d); flex: none; width: 46px; height: 46px; border-radius: 50%; display:grid; place-items:center; font-size: 22px; font-weight: 800; background: var(--neon); color: var(--ink); margin-top: -4px; }
+.say { background: var(--ink); border-radius: 28px; padding: 24px 28px 26px; }
+.say .lbl { color: var(--on-dark-3); }
+.bub { margin: 14px 0 0 auto; max-width: 92%; width: fit-content; padding: 14px 20px; border-radius: 20px 20px 6px 20px; background: var(--neon); color: var(--ink); font-size: 25px; line-height: 1.35; font-weight: 600; }
+.ok { margin-top: 22px; padding: 22px 28px; border-radius: 28px; }
+.ok div:not(.lbl) { display:flex; gap: 14px; align-items:flex-start; font-size: 25px; line-height: 1.32; color: var(--ink); margin-top: 12px; }
+.ok svg { flex: none; color: var(--green); margin-top: 2px; }
+.tip { margin-top: 22px; display:flex; gap: 16px; align-items:flex-start; padding: 18px 24px; border-radius: 22px; background: var(--mint); font-size: 23px; line-height: 1.38; color: var(--ink-2); }
+.tip b { flex: none; font-family: var(--mono); font-size: 16px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink); background: #fff; padding: 6px 10px; border-radius: 8px; margin-top: 1px; }
+</style>
+</head>
+<body class="light" data-section="Workshop" data-sparks="none">
+<main class="slide">
+<div class="prog r" style="--d:.1s"><span class="done"><i>Check</i></span><span class="done"><i>1</i></span><span class="done"><i>2</i></span><span class="done"><i>3</i></span><span class="done"><i>4</i></span><span class="on"><i>5</i> PDF, photo, voice</span><span class=""><i>6</i></span><span class=""><i>7</i></span></div><div class="kicker r" style="--d:.05s">Workshop · Step 5 of 7</div><h1 class="h1 r" style="--d:.15s">Upload a PDF, a photo and a voice note</h1><p class="goal r" style="--d:.25s">Orders come in every shape. The agent reads them all.</p><div class="grid"><div class="do r" style="--d:.4s"><div class="lbl">Do this</div><ol><li>Upload the sample customer PO (PDF) in the chat</li><li>On the mobile app, take a photo of the handwritten order</li><li>Hold the mic and say an order or a question</li><li>Compare each draft with the paper</li></ol></div><div><div class="say r" style="--d:.6s"><div class="lbl">Type this in the chat</div><div class="bub">Create an SO from this PO.</div><div class="bub">Voice: How much Milo do we have?</div></div><div class="ok glass r" style="--d:.8s"><div class="lbl" style="margin:0">It worked when</div><div><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M8 12.3l2.7 2.7L16 9.6"/></svg><span>PDF and photo become draft SOs</span></div><div><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M8 12.3l2.7 2.7L16 9.6"/></svg><span>Wrong lines are fixed with Edit before Approve</span></div></div><div class="tip r" style="--d:1s"><b>Coach</b><span>Bring 1 printed PO and 1 handwritten note per group. Messy handwriting is a good test.</span></div></div></div>
+</main>
+<script src="../shared/deck.js"></script>
+</body>
+</html>
