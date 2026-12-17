@@ -25,8 +25,7 @@ ORDER = [
 
 EDITS = {
     'cover': {
-        'html': [('AI seminar for SQL Account users', 'Specially for Mosca'),
-                 ('<p class="meta mono r" style="--d:.8s">18/11/2026 &amp; 19/11/2026<br>Esoft Alor Setar &nbsp;·&nbsp; 10:30 am to 3:30 pm</p>', '')],
+        'html': [('AI seminar for SQL Account users', 'Specially for Mosca')],
         'notes': [('Nothing. The MC welcomes the room and hands over in one sentence. Straight to slide 2.',
                    'Welcome the Mosca management team and thank them for their time. Then straight to slide 2.')]},
     'section-problem': {
@@ -50,6 +49,8 @@ EDITS = {
         'notes': [('This is where most companies in this room are today.', 'This is where most companies are today.')]},
     'video-wms': {
         'html': [('Video: SuDu WMS &middot; seminar preview', 'Video: SuDu WMS &middot; preview')]},
+    'video-figure': {   # Mosca has no Physical AI pages: the video leads straight to the vision
+        'notes': [('Next: "So what did you just watch? It has a name: Physical AI."', 'Next: "That is where the world is going. And that is exactly what SuDu is building."')]},
     'faq-data-safe': {
         'notes': [('TO CONFIRM with the product team before the seminar:', 'TO CONFIRM with the product team before the meeting:')]},
     'faq-hack': {

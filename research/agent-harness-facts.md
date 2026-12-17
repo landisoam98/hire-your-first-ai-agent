@@ -66,3 +66,21 @@ Levels: AI does it, you approve · AI helps, you decide · stays human. Role lev
 - WEF Future of Jobs 2025: 25–35% less demand expected for cashiers, data-entry clerks, accounting/bookkeeping/payroll clerks, secretaries.
 - Anthropic labour-market report (5 Mar 2026): data entry keyers 67% observed task coverage; customer service reps #2 most exposed; no broad rise in unemployment, slower hiring of young workers.
 - Also: TalentCorp (Nov 2024) 620,000 jobs (18%) of 3.5M in 10 sectors highly impacted in 3–5 years; ILO WP140 (May 2025) clerical most exposed; Stanford "Canaries" (Aug 2025/2026) 22–25-year-olds in exposed jobs 13–19% below peers.
+
+## Physical AI pages (4 pages after the F.03 video), researched 17 Dec 2026
+Pages: physical-ai, physical-ai-ladder, physical-ai-work, physical-ai-you. Company-reported unless IFR. Re-check before each seminar.
+- Quote: "The ChatGPT moment for robotics is here." Jensen Huang, Nvidia press release, 5 Jan 2026 (nvidianews.nvidia.com). On stage he said "nearly here" (Fortune).
+- IFR World Robotics 2026 (Sep 2026): 603,307 industrial robots installed in 2025 (+11%), 5.08 million in operation, China 354,226 (ifr.org, "Five million robots now operate in factories globally").
+- IFR service robots (30 Sep 2026): about 7,000 full-size humanoids sold in 2025, most still need teleoperation; 34.2 million consumer robots (+37%).
+- IFR executive summary 2026: general-purpose physical AI "not yet industry-grade"; most humanoids are prototypes or pilots.
+- Amazon: 1 million robots, 300+ facilities (aboutamazon.com, 30 Jun 2025). No newer official count.
+- Waymo: 500,000 paid rides a week, 10 US cities, about 3,000 cars (TechCrunch, 27 Mar 2026). The "1 million a week" figure is a target, not confirmed.
+- Figure 02 at BMW: 11 months, 90,000+ parts loaded, 1,250+ hours (figure.ai/news/production-at-bmw, 19 Nov 2025). The video on the deck shows the newer F.03.
+- Unitree R1: from US$4,900 before tax and shipping (unitree.com/R1, read Dec 2026).
+- Singapore: Grab + WeRide Punggol autonomous shuttle opened to the public 31 Mar 2026, safety operators on board.
+- Malaysia: first Level 4 driverless delivery van trial on public roads, about 22 km in Cyberjaya, 6 months from 20 Oct 2026 (zelostech.ai).
+- Beijing robot half-marathon, 19 Apr 2026: winner 50:26; only about 40% ran autonomously (PBS).
+- Malaysia Automation Capital Allowance: 200% on the first RM10 million, to 2027; 609 projects approved (MITI reply in Parliament, Malay Mail 28 Oct 2025). Do not give tax advice on stage.
+- Not verified, so "Already flying over Malaysian padi fields" carries no number: there is no official count of farm drones in Malaysia.
+- Do not use: Malaysia robot density figures; Tesla Optimus unit counts; "1X NEO is shipping to homes"; China humanoid shipment totals; Morgan Stanley / Goldman forecasts; Xiaomi "dark factory" claims; Meituan / Zipline / Wing delivery totals; Pos Malaysia sorting robots (agreement only).
+- Page physical-ai-touch (reading vs touching): Figure 03 fingertip tactile sensors detect forces "as small as three grams of pressure" (figure.ai/news/introducing-figure-03, 9 Oct 2025, company-reported). The rain / wet carton / mango rows are illustrations, not measured results.

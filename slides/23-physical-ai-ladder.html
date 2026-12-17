@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Physical AI: you have met it · Hire Your First AI Agent</title>
+<link rel="stylesheet" href="../shared/deck.css">
+<style>
+body.light { background: #FAFAF7; } body.light .bg { display: none; }
+body.dark { background: #03201C; } body.dark .bg .spark { display: none; }
+.slide { padding-top: 92px; }
+.mk { font-family: var(--mono); font-size: 20px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--green); }
+body.dark .mk { color: var(--neon); }
+.mt { font-size: 78px; font-weight: 750; letter-spacing: -.035em; line-height: 1.04; margin-top: 16px; max-width: 1560px; text-wrap: balance; }
+.mt em { font-style: normal; color: var(--green); } body.dark .mt em { color: var(--neon); }
+.ml { font-size: 34px; line-height: 1.42; color: var(--ink-2); margin-top: 22px; max-width: 1320px; text-wrap: pretty; }
+body.dark .ml { color: var(--on-dark-2); }
+.ml b { color: var(--ink); font-weight: 650; } body.dark .ml b { color: var(--on-dark); }
+.m3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 60px; margin-top: auto; margin-bottom: 64px; }
+.m3 > div { border-top: 3px solid var(--ink); padding-top: 22px; }
+body.dark .m3 > div { border-color: var(--neon); }
+.m3 b { display: block; font-size: 38px; font-weight: 750; letter-spacing: -.02em; line-height: 1.15; }
+.m3 p { font-size: 27px; line-height: 1.42; color: var(--ink-2); margin-top: 10px; }
+body.dark .m3 p { color: var(--on-dark-2); }
+.mn { font-size: 180px; font-weight: 800; letter-spacing: -.05em; line-height: .9; }
+.mn small { font-size: .32em; letter-spacing: -.02em; color: var(--green); } body.dark .mn small { color: var(--neon); }
+.mq { display: inline-block; font-size: 32px; font-weight: 600; padding: 18px 28px; border-radius: 6px 26px 26px 26px; background: #fff; box-shadow: 0 0 0 1px var(--line), 0 24px 40px -30px rgba(2,34,31,.45); }
+.mnote { font-size: 23px; color: var(--ink-3); } body.dark .mnote { color: var(--on-dark-3); }
+/* motion: soft rise, staggered with --d */
+.u { opacity: 0; transform: translateY(26px); animation: mUp .95s cubic-bezier(.2,.7,.2,1) forwards; animation-delay: var(--d, 0s); }
+.uf { opacity: 0; animation: mFade 1.1s ease forwards; animation-delay: var(--d, 0s); }
+.ux { opacity: 0; transform: translateX(-30px); animation: mUp .95s cubic-bezier(.2,.7,.2,1) forwards; animation-delay: var(--d, 0s); }
+.ug { transform-origin: left; transform: scaleX(0); animation: mGrow 1.4s cubic-bezier(.65,0,.25,1) forwards; animation-delay: var(--d, 0s); }
+@keyframes mUp { to { opacity: 1; transform: none; } }
+@keyframes mFade { to { opacity: 1; } }
+@keyframes mGrow { to { transform: none; } }
+html.static .u, html.static .uf, html.static .ux { opacity: 1; transform: none; animation: none; }
+html.static .ug { transform: none; animation: none; }
+
+.srcs { font-family: var(--mono); font-size: 19px; letter-spacing: .02em; color: var(--ink-2); margin-top: 16px; }
+body.dark .srcs { color: var(--on-dark-3); }
+
+.ld { display:grid; grid-template-columns: repeat(5, 1fr); gap: 18px; align-items:end; margin-top: 26px; height: 520px; }
+.ld > div { display:flex; flex-direction:column; padding: 24px 24px 22px; border-radius: 24px; background: #fff; box-shadow: 0 0 0 1px var(--line), 0 24px 40px -34px rgba(2,34,31,.45); }
+.ld > div:nth-child(1) { height: 352px; } .ld > div:nth-child(2) { height: 394px; } .ld > div:nth-child(3) { height: 436px; }
+.ld > div:nth-child(4) { height: 478px; } .ld > div:nth-child(5) { height: 520px; background: var(--ink); box-shadow: 0 0 0 2px var(--neon), 0 30px 50px -30px rgba(0,245,169,.5); }
+.ld i { flex:none; width: 68px; height: 68px; border-radius: 20px; display:grid; place-items:center; background: var(--mint); color: var(--green); }
+.ld > div:nth-child(5) i { background: rgba(0,245,169,.16); color: var(--neon); }
+.ld small { font-family: var(--mono); font-size: 18px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); margin-top: 18px; }
+.ld h3 { font-size: 33px; font-weight: 800; letter-spacing: -.025em; line-height: 1.1; margin-top: 4px; color: var(--ink); }
+.ld p { font-size: 24px; line-height: 1.32; color: var(--ink-2); margin-top: 10px; }
+.ld em { font-style: normal; display:block; margin-top: auto; padding-top: 12px; border-top: 1px solid var(--line); font-size: 22px; font-weight: 700; line-height: 1.28; color: var(--green); }
+.ld > div:nth-child(5) small { color: var(--on-dark-3); } .ld > div:nth-child(5) h3 { color: var(--on-dark); }
+.ld > div:nth-child(5) p { color: var(--on-dark-2); } .ld > div:nth-child(5) em { color: var(--neon); border-color: rgba(242,251,247,.18); }
+.ax { display:flex; align-items:center; gap: 22px; margin-top: 20px; font-size: 25px; font-weight: 700; color: var(--ink); }
+.ax u { flex:1; height: 4px; border-radius: 4px; background: linear-gradient(90deg, rgba(0,109,74,.2), var(--green)); text-decoration: none; }
+.ax span:last-child { color: var(--green); }
+</style>
+</head>
+<body class="light" data-section="SuDu AI" data-sparks="none">
+<main class="slide">
+<div class="mk u" style="--d:.05s">Physical AI &middot; around you</div>
+<h1 class="mt u" style="--d:.15s">You have <em>already met it</em></h1>
+<p class="ml u" style="--d:.3s">5 machines, from easy to hard. The more open the place, the harder the job.</p>
+<div class="ld"><div class="u" style="--d:0.55s"><i><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2.6"/><path d="M12 3.5v2.5"/></svg></i><small>1 home</small><h3>Robot vacuum</h3><p>It learns your floor and cleans it.</p><em>34.2 million home robots sold in 2025</em></div><div class="u" style="--d:0.71s"><i><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7l10 10M17 7L7 17"/><circle cx="5" cy="5" r="2.6"/><circle cx="19" cy="5" r="2.6"/><circle cx="5" cy="19" r="2.6"/><circle cx="19" cy="19" r="2.6"/></svg></i><small>1 field</small><h3>Farm drone</h3><p>It flies a planned route and sprays the crop.</p><em>Already flying over Malaysian padi fields</em></div><div class="u" style="--d:0.87s"><i><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3.5" width="12" height="9" rx="1.5"/><path d="M4 15.5h16v2.5H4z"/><circle cx="8" cy="20.3" r="1.3"/><circle cx="16" cy="20.3" r="1.3"/></svg></i><small>1 warehouse</small><h3>Warehouse robot</h3><p>It carries the shelf to the packer.</p><em>Amazon runs 1 million of them</em></div><div class="u" style="--d:1.03s"><i><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13l2-5.5A2 2 0 0 1 6.9 6h10.2a2 2 0 0 1 1.9 1.5L21 13v5h-3v-2H6v2H3z"/><path d="M7 13h.01M17 13h.01"/></svg></i><small>1 city</small><h3>Robotaxi</h3><p>It drives on real roads, with real traffic.</p><em>Waymo runs in 10 US cities</em></div><div class="u" style="--d:1.19s"><i><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.3" r="2.2"/><path d="M8.5 9h7v6h-7zM8.5 10l-3 4.5M15.5 10l3 4.5M10.3 15v6M13.7 15v6"/></svg></i><small>Any place</small><h3>Humanoid robot</h3><p>Shaped like us, to work where we work.</p><em>About 7,000 sold worldwide in 2025</em></div></div>
+<div class="ax uf" style="--d:1.6s"><span>Easy: 1 job, 1 place</span><u></u><span>Hard: any job, any place</span></div>
+<p class="srcs uf" style="--d:1.8s">Sources: IFR World Robotics, Sep 2026 &middot; Amazon, Jun 2025 &middot; Waymo, Mar 2026</p>
+</main>
+<script src="../shared/deck.js"></script>
+</body>
+</html>

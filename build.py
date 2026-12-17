@@ -92,7 +92,6 @@ slide('01-cover', 'Cover', SEC[0], 'dark bare', 'data-sparks="6,1 9,2 8,5 5,4" s
 .wrap { display:grid; grid-template-columns: 1fr 760px; align-items:center; height:100%; }
 .display { font-size: 150px; margin: 26px 0 40px; }
 .lead { max-width: 900px; }
-.meta { margin-top: 56px; font-size: 26px; line-height: 1.6; color: var(--on-dark-2); letter-spacing: .02em; }
 .partner { position:absolute; left:128px; bottom:64px; display:flex; align-items:center; gap:28px; color: var(--on-dark-3); font-size: 24px; }
 .partner img { height: 40px; } .partner img.sql { height: 30px; }
 .hero { position:relative; width:760px; height:760px; display:grid; place-items:center; }
@@ -107,7 +106,6 @@ slide('01-cover', 'Cover', SEC[0], 'dark bare', 'data-sparks="6,1 9,2 8,5 5,4" s
     <div class="kicker r" style="--d:.2s;font-size:26px">AI seminar for SQL Account users</div>
     <h1 class="display r" style="--d:.35s">Hire Your First <span class="sig" style="--sd:1.3s">AI Agent</span></h1>
     <p class="lead r" style="--d:.6s">What AI needs, what it does, and where your company should start.</p>
-    <p class="meta mono r" style="--d:.8s">18/11/2026 &amp; 19/11/2026<br>Esoft Alor Setar &nbsp;·&nbsp; 10:30 am to 3:30 pm</p>
   </div>
   <div class="hero">
     <svg class="orbit" viewBox="0 0 760 760" fill="none">
@@ -2036,8 +2034,222 @@ body .deck-foot, body .foot { display:none !important; }
 })();
 </script>
 ''',
-"(The video plays: about 1 minute, Figure AI's F.03 robot working on the BMW factory floor. Let it run. Do not talk over it.)\n\n\"That is not a movie. That is a real robot, in a real car factory, today.\"\n\nDo: click the video to pause or play. If it starts with no sound, click it once to turn the sound on.\nNext: \"That is where the world is going. And that is exactly what SuDu is building.\"")
+"(The video plays: about 1 minute, Figure AI's F.03 robot working on the BMW factory floor. Let it run. Do not talk over it.)\n\n\"That is not a movie. That is a real robot, in a real car factory, today.\"\n\nDo: click the video to pause or play. If it starts with no sound, click it once to turn the sound on.\nNext: \"So what did you just watch? It has a name: Physical AI.\"")
 
+
+# ============================================================ PHYSICAL AI (4 pages, right after the F.03 video)
+# Facts: research/agent-harness-facts.md "Physical AI" (researched 17 Dec 2026). Company-reported unless IFR.
+PA_CSS = '''
+.srcs { font-family: var(--mono); font-size: 19px; letter-spacing: .02em; color: var(--ink-2); margin-top: 16px; }
+body.dark .srcs { color: var(--on-dark-3); }
+'''
+PA_ICON = dict(
+    screen='<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',
+    robot='<rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 5v3M9 13h.01M15 13h.01M9.5 16h5"/><circle cx="12" cy="3.6" r="1.2"/>',
+    eye='<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+    chip='<rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/>',
+    arm='<path d="M4 20h9M8 20v-5l5-6 4 3"/><circle cx="8" cy="15" r="1.3"/><circle cx="13" cy="9" r="1.3"/><path d="M17 12l3.2-1M17 12l1.2 3"/>',
+    vacuum='<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2.6"/><path d="M12 3.5v2.5"/>',
+    drone='<path d="M7 7l10 10M17 7L7 17"/><circle cx="5" cy="5" r="2.6"/><circle cx="19" cy="5" r="2.6"/><circle cx="5" cy="19" r="2.6"/><circle cx="19" cy="19" r="2.6"/>',
+    cart='<rect x="6" y="3.5" width="12" height="9" rx="1.5"/><path d="M4 15.5h16v2.5H4z"/><circle cx="8" cy="20.3" r="1.3"/><circle cx="16" cy="20.3" r="1.3"/>',
+    car='<path d="M3 13l2-5.5A2 2 0 0 1 6.9 6h10.2a2 2 0 0 1 1.9 1.5L21 13v5h-3v-2H6v2H3z"/><path d="M7 13h.01M17 13h.01"/>',
+    human='<circle cx="12" cy="4.3" r="2.2"/><path d="M8.5 9h7v6h-7zM8.5 10l-3 4.5M15.5 10l3 4.5M10.3 15v6M13.7 15v6"/>',
+)
+
+# ---------------- 1 · what is Physical AI ----------------
+slide('14-physical-ai', 'What is Physical AI?', SEC[3], 'dark', 'data-sparks="none"', MIN_CSS + PA_CSS + '''
+.vs { display:grid; grid-template-columns: 1fr 1fr; gap: 26px; margin-top: 34px; }
+.vs > div { position:relative; padding: 34px 40px 38px; border-radius: 28px; background: rgba(242,251,247,.045); box-shadow: inset 0 0 0 1px rgba(242,251,247,.16); }
+.vs > div.on { background: rgba(0,245,169,.09); box-shadow: inset 0 0 0 2px rgba(0,245,169,.6), 0 0 70px rgba(0,245,169,.14); }
+.vs .hd { display:flex; align-items:center; gap: 18px; }
+.vs .hd i { flex:none; width: 84px; height: 84px; border-radius: 24px; display:grid; place-items:center; background: rgba(242,251,247,.08); color: var(--on-dark-2); }
+.vs .on .hd i { background: var(--neon); color: var(--ink); }
+.vs small { display:block; font-family: var(--mono); font-size: 20px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--on-dark-3); }
+.vs .on small { color: var(--neon); }
+.vs h3 { font-size: 54px; font-weight: 780; letter-spacing: -.025em; line-height: 1.1; color: var(--on-dark); margin-top: 2px; }
+.vs p { font-size: 31px; line-height: 1.4; color: var(--on-dark-2); margin-top: 24px; }
+.vs p span { display:block; margin-top: 10px; }
+.vs p b { color: var(--on-dark); font-weight: 650; }
+.lp { display:grid; grid-template-columns: 1fr 56px 1fr 56px 1fr; align-items:center; margin-top: 30px; }
+.lp > div { display:flex; align-items:center; gap: 20px; padding: 26px 28px; border-radius: 22px; background: rgba(242,251,247,.045); box-shadow: inset 0 0 0 1px rgba(242,251,247,.14); }
+.lp > div i { flex:none; width: 68px; height: 68px; border-radius: 50%; display:grid; place-items:center; background: rgba(0,245,169,.14); color: var(--neon); }
+.lp b { display:block; font-size: 34px; font-weight: 750; color: var(--on-dark); line-height: 1.15; }
+.lp span { display:block; font-size: 26px; color: var(--on-dark-2); line-height: 1.3; margin-top: 2px; }
+.lp > em { display:grid; place-items:center; color: var(--neon); font-style: normal; }
+.qt { margin-top: 34px; font-size: 31px; color: var(--on-dark-2); }
+.qt b { color: var(--on-dark); font-weight: 650; }
+''', '''
+<div class="mk u" style="--d:.05s">Physical AI</div>
+<h1 class="mt u" style="--d:.15s">Physical AI: AI gets a <em>body</em></h1>
+<div class="vs">
+  <div class="u" style="--d:.45s"><div class="hd"><i>''' + ic(PA_ICON['screen'], 44, 2) + '''</i><div><small>On the screen</small><h3>AI Agent</h3></div></div>
+    <p><b>Works on a screen.</b> It reads, writes and keys in.<span>It turns a WhatsApp order into a Sales Order.</span></p></div>
+  <div class="on u" style="--d:.7s"><div class="hd"><i>''' + ic(PA_ICON['robot'], 44, 2) + '''</i><div><small>On the floor</small><h3>Physical AI</h3></div></div>
+    <p><b>Works in the real world.</b> It sees, moves and carries.<span>It picks the goods off the shelf and loads the lorry.</span></p></div>
+</div>
+<div class="lp">
+  <div class="u" style="--d:1.1s"><i>''' + ic(PA_ICON['eye'], 36, 2.2) + '''</i><div><b>Eyes</b><span>Cameras and sensors see</span></div></div>
+  <em class="uf" style="--d:1.25s">''' + ic('<path d="M5 12h14M13 6l6 6-6 6"/>', 34, 2.4) + '''</em>
+  <div class="u" style="--d:1.4s"><i>''' + ic(PA_ICON['chip'], 36, 2.2) + '''</i><div><b>Brain</b><span>AI decides what to do</span></div></div>
+  <em class="uf" style="--d:1.55s">''' + ic('<path d="M5 12h14M13 6l6 6-6 6"/>', 34, 2.4) + '''</em>
+  <div class="u" style="--d:1.7s"><i>''' + ic(PA_ICON['arm'], 36, 2.2) + '''</i><div><b>Hands and legs</b><span>Motors move and carry</span></div></div>
+</div>
+<p class="qt uf" style="--d:2.1s"><b>&ldquo;The ChatGPT moment for robotics is here.&rdquo;</b> &nbsp;Jensen Huang, CEO of Nvidia, January 2026</p>
+''',
+"\"So what did you just watch? It has a name: Physical AI. And the idea is simple. Physical AI is AI that gets a body.\n\nThe AI Agent we talked about works on a screen. It reads, it writes, it keys in. It turns a WhatsApp order into a Sales Order. But it cannot lift a single carton.\n\nPhysical AI works in the real world. It sees, it moves, it carries. It picks the goods off the shelf and loads the lorry.\n\n[Point at the 3 boxes] How does it work? Like a person. Eyes: cameras and sensors see what is in front of it. Brain: the AI decides what to do. Hands and legs: motors move and carry. See, think, move. Again and again, many times a second.\n\nThe head of Nvidia, the company that makes the chips for AI, said it this January: the ChatGPT moment for robotics is here.\"\n\nNext: \"So what is really different? Think about rain.\"")
+
+# ---------------- 1b · reading about rain vs standing in it ----------------
+PA_TOUCH = [  # situation, AI on the screen, Physical AI
+    ('It is raining', '&ldquo;It is raining. Bring an umbrella.&rdquo;', 'Sees the wet floor and walks slower.'),
+    ('A wet carton', 'Knows the word &ldquo;slippery&rdquo;.', 'Feels it slipping and grips harder.'),
+    ('A ripe mango', 'Can describe a ripe mango.', 'Presses it gently to check.'),
+    ('How it learned', 'By reading text.', 'By seeing, touching and trying.'),
+]
+slide('14-physical-ai-touch', 'Physical AI: read vs touch', SEC[3], 'light', 'data-sparks="none"', MIN_CSS + PA_CSS + '''
+.mt { font-size: 72px; }
+.cmp { display:grid; grid-template-columns: 330px 1fr 1fr; margin-top: 30px; }
+.cmp > div { display:flex; align-items:center; padding: 0 34px; min-height: 104px; font-size: 31px; line-height: 1.3; border-bottom: 1px solid var(--line); }
+.cmp .hd { min-height: 96px; gap: 16px; font-size: 32px; font-weight: 800; letter-spacing: -.02em; border-bottom: 0; }
+.cmp .hd i { flex:none; width: 56px; height: 56px; border-radius: 16px; display:grid; place-items:center; background: var(--mint); color: var(--green); }
+.cmp .k { padding-left: 0; font-weight: 750; color: var(--ink); }
+.cmp .a { color: var(--ink-2); background: #fff; border-left: 1px solid var(--line); }
+.cmp .hd.a { border-radius: 24px 0 0 0; border-top: 1px solid var(--line); color: var(--ink); }
+.cmp .b { background: var(--ink); color: var(--on-dark); font-weight: 600; border-bottom-color: rgba(242,251,247,.14); }
+.cmp .hd.b { border-radius: 0 24px 0 0; color: var(--neon); }
+.cmp .hd.b i { background: var(--neon); color: var(--ink); }
+.cmp .last { border-bottom: 0; }
+.cmp .a.last { border-radius: 0 0 0 24px; border-bottom: 1px solid var(--line); }
+.cmp .b.last { border-radius: 0 0 24px 0; }
+.cmp .k.last { border-bottom: 0; }
+.fb { margin-top: 22px; display:flex; align-items:center; gap: 22px; padding: 16px 28px; border-radius: 22px; background: var(--mint); font-size: 29px; line-height: 1.3; color: var(--ink); }
+.fb i { flex:none; width: 54px; height: 54px; border-radius: 50%; display:grid; place-items:center; background: #fff; color: var(--green); }
+.fb em { font-style: normal; font-weight: 800; color: var(--green); }
+''', '''
+<div class="mk u" style="--d:.05s">Physical AI &middot; knowing vs doing</div>
+<h1 class="mt u" style="--d:.15s">One read about rain. <em>The other stands in it.</em></h1>
+<div class="cmp">
+  <div class="hd k uf" style="--d:.4s"></div>
+  <div class="hd a u" style="--d:.4s"><i>''' + ic(PA_ICON['screen'], 30, 2.2) + '''</i>AI on the screen</div>
+  <div class="hd b u" style="--d:.55s"><i>''' + ic(PA_ICON['robot'], 30, 2.2) + '''</i>Physical AI</div>''' + ''.join(
+    '<div class="k u%s" style="--d:%.2fs">%s</div><div class="a u%s" style="--d:%.2fs">%s</div><div class="b u%s" style="--d:%.2fs">%s</div>'
+    % (l, .75 + k * .2, s, l, .75 + k * .2, a, l, .85 + k * .2, b)
+    for k, (s, a, b) in enumerate(PA_TOUCH) for l in [' last' if k == len(PA_TOUCH) - 1 else '']) + '''
+</div>
+<div class="fb u" style="--d:1.8s"><i>''' + ic('<path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11m0-1.5a1.5 1.5 0 0 1 3 0V12m0-1a1.5 1.5 0 0 1 3 0v4a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-2.7L3.5 14a1.5 1.5 0 0 1 2.5-1.6L9 15"/>', 30, 2) + '''</i><span>The robot in the video feels a touch as light as <em>3 grams</em> in its fingertips. About 1 paperclip.</span></div>
+<p class="srcs uf" style="--d:2s">Source: Figure, Oct 2025 &middot; company-reported</p>
+''',
+"\"So what is really different? Think about rain.\n\nAsk the AI on your screen about rain. It will tell you: it is raining, bring an umbrella. Correct. But it has never been wet. It learned about rain by reading. It is like a person who has read every book about swimming, and has never been in the water.\n\nPhysical AI is in the water. When it rains, it sees the wet floor and walks slower.\n\n[Point at each row] A wet carton. The AI on the screen knows the word slippery. The robot feels the carton slipping, and grips harder.\n\nA ripe mango. The AI on the screen can describe one. The robot presses it gently to check.\n\nThat is the difference. One learned by reading text. The other learns by seeing, touching and trying.\n\n[Point at the bar] And the touch is real. The robot in the video has sensors in its fingertips. The company says it can feel a touch as light as 3 grams. About the weight of 1 paperclip.\n\nBut be honest about it: a robot does not feel the way we feel. It measures. And touch is still its weakest sense, far behind its eyes.\n\nThe AI on your screen knows about the world. Physical AI has to deal with it.\"\n\nNext: \"It sounds new. But you have already met it.\"")
+
+# ---------------- 2 · you have already met it: the ladder from easy to hard ----------------
+PA_LADDER = [  # icon, where it works, name, line, fact
+    ('vacuum', '1 home', 'Robot vacuum', 'It learns your floor and cleans it.', '34.2 million home robots sold in 2025'),
+    ('drone', '1 field', 'Farm drone', 'It flies a planned route and sprays the crop.', 'Already flying over Malaysian padi fields'),
+    ('cart', '1 warehouse', 'Warehouse robot', 'It carries the shelf to the packer.', 'Amazon runs 1 million of them'),
+    ('car', '1 city', 'Robotaxi', 'It drives on real roads, with real traffic.', 'Waymo runs in 10 US cities'),
+    ('human', 'Any place', 'Humanoid robot', 'Shaped like us, to work where we work.', 'About 7,000 sold worldwide in 2025'),
+]
+slide('14-physical-ai-ladder', 'Physical AI: you have met it', SEC[3], 'light', 'data-sparks="none"', MIN_CSS + PA_CSS + '''
+.ld { display:grid; grid-template-columns: repeat(5, 1fr); gap: 18px; align-items:end; margin-top: 26px; height: 520px; }
+.ld > div { display:flex; flex-direction:column; padding: 24px 24px 22px; border-radius: 24px; background: #fff; box-shadow: 0 0 0 1px var(--line), 0 24px 40px -34px rgba(2,34,31,.45); }
+.ld > div:nth-child(1) { height: 352px; } .ld > div:nth-child(2) { height: 394px; } .ld > div:nth-child(3) { height: 436px; }
+.ld > div:nth-child(4) { height: 478px; } .ld > div:nth-child(5) { height: 520px; background: var(--ink); box-shadow: 0 0 0 2px var(--neon), 0 30px 50px -30px rgba(0,245,169,.5); }
+.ld i { flex:none; width: 68px; height: 68px; border-radius: 20px; display:grid; place-items:center; background: var(--mint); color: var(--green); }
+.ld > div:nth-child(5) i { background: rgba(0,245,169,.16); color: var(--neon); }
+.ld small { font-family: var(--mono); font-size: 18px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); margin-top: 18px; }
+.ld h3 { font-size: 33px; font-weight: 800; letter-spacing: -.025em; line-height: 1.1; margin-top: 4px; color: var(--ink); }
+.ld p { font-size: 24px; line-height: 1.32; color: var(--ink-2); margin-top: 10px; }
+.ld em { font-style: normal; display:block; margin-top: auto; padding-top: 12px; border-top: 1px solid var(--line); font-size: 22px; font-weight: 700; line-height: 1.28; color: var(--green); }
+.ld > div:nth-child(5) small { color: var(--on-dark-3); } .ld > div:nth-child(5) h3 { color: var(--on-dark); }
+.ld > div:nth-child(5) p { color: var(--on-dark-2); } .ld > div:nth-child(5) em { color: var(--neon); border-color: rgba(242,251,247,.18); }
+.ax { display:flex; align-items:center; gap: 22px; margin-top: 20px; font-size: 25px; font-weight: 700; color: var(--ink); }
+.ax u { flex:1; height: 4px; border-radius: 4px; background: linear-gradient(90deg, rgba(0,109,74,.2), var(--green)); text-decoration: none; }
+.ax span:last-child { color: var(--green); }
+''', '''
+<div class="mk u" style="--d:.05s">Physical AI &middot; around you</div>
+<h1 class="mt u" style="--d:.15s">You have <em>already met it</em></h1>
+<p class="ml u" style="--d:.3s">5 machines, from easy to hard. The more open the place, the harder the job.</p>
+<div class="ld">''' + ''.join(
+    '<div class="u" style="--d:%.2fs"><i>%s</i><small>%s</small><h3>%s</h3><p>%s</p><em>%s</em></div>'
+    % (.55 + k * .16, ic(PA_ICON[i], 36, 2), wh, nm, ln, ft) for k, (i, wh, nm, ln, ft) in enumerate(PA_LADDER)) + '''</div>
+<div class="ax uf" style="--d:1.6s"><span>Easy: 1 job, 1 place</span><u></u><span>Hard: any job, any place</span></div>
+<p class="srcs uf" style="--d:1.8s">Sources: IFR World Robotics, Sep 2026 &middot; Amazon, Jun 2025 &middot; Waymo, Mar 2026</p>
+''',
+"\"Physical AI sounds like the future. But you have already met it. Here are 5 machines, from easy to hard.\n\nOne: the robot vacuum. Maybe you have one at home. It learns your floor and cleans it. 1 job, 1 home. More than 34 million home robots like this were sold last year.\n\nTwo: the farm drone. It flies a planned route and sprays the crop. You can see them over the padi fields here in Malaysia.\n\nThree: the warehouse robot. It carries the whole shelf to the packer, so the packer does not walk. Amazon alone runs 1 million of them.\n\nFour: the robotaxi. No driver. It drives on real roads with real traffic. Waymo runs them in 10 cities in the US.\n\nAnd five: the humanoid robot, like the one in the video. It is shaped like us, so it can work where we work: same stairs, same doors, same tools. This one is the newest. Only about 7,000 were sold in the whole world last year.\n\n[Point at the arrow] See the pattern? The more open the place, the harder the job. A vacuum knows 1 room. A humanoid must handle anything.\"\n\nNext: \"So how real is it today? Let me show you the numbers.\"")
+
+# ---------------- 3 · it is already at work, and coming closer ----------------
+PA_CASES = [  # where · what, number, what the number is, detail
+    ('World &middot; factories', '5.08 million', 'robots at work in factories', '603,307 more were installed in 2025. Over half of them in China.'),
+    ('US &middot; car factory', '90,000+', 'car parts loaded by 1 humanoid', 'Figure&rsquo;s robot worked 11 months on the BMW line.'),
+    ('China &middot; humanoid', 'US$4,900', 'starting price of a humanoid robot', 'Unitree R1. Before tax and shipping.'),
+    ('US &middot; robotaxi', '500,000', 'paid driverless rides a week', 'Waymo, with about 3,000 cars in 10 cities.'),
+    ('Singapore &middot; shuttle', 'Mar 2026', 'public driverless shuttle opened', 'Grab and WeRide, in Punggol. A safety operator is still on board.'),
+    ('Malaysia &middot; delivery van', '22 km', 'route of our first driverless van trial', 'Cyberjaya, 6 months from October 2026.'),
+]
+slide('14-physical-ai-work', 'Physical AI at work', SEC[3], 'light', 'data-sparks="none"', MIN_CSS + PA_CSS + '''
+.mt { font-size: 68px; }
+.bar { display:flex; align-items:center; gap: 22px; border-radius: 22px; background: var(--ink); color: var(--on-dark); line-height: 1.3; }
+.bar em { font-style: normal; color: var(--neon); font-weight: 800; }
+.bar i { flex:none; width: 56px; height: 56px; border-radius: 50%; display:grid; place-items:center; background: rgba(0,245,169,.14); color: var(--neon); }
+.uc { display:grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: 1fr 1fr; gap: 18px; margin-top: 24px; flex:1; min-height: 0; }
+.uc > div { display:flex; flex-direction:column; padding: 20px 26px 18px; border-radius: 22px; background: #fff; box-shadow: 0 0 0 1px var(--line), 0 24px 40px -34px rgba(2,34,31,.45); min-height: 0; }
+.uc > div.my { box-shadow: 0 0 0 2px var(--green), 0 24px 40px -34px rgba(2,34,31,.45); }
+.uc small { font-family: var(--mono); font-size: 18px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--green); }
+.uc .n { font-size: 60px; font-weight: 800; letter-spacing: -.035em; line-height: 1; color: var(--green); white-space: nowrap; margin-top: 14px; }
+.uc .nu { font-size: 26px; font-weight: 700; color: var(--ink); margin-top: 8px; }
+.uc p { font-size: 23px; line-height: 1.32; color: var(--ink-2); margin-top: auto; padding-top: 10px; border-top: 1px solid var(--line); }
+.bar { margin-top: 16px; padding: 14px 26px; font-size: 28px; }
+''', '''
+<div class="mk u" style="--d:.05s">Physical AI &middot; at work today</div>
+<h1 class="mt u" style="--d:.15s">Already at work, and <em>coming closer</em></h1>
+<div class="uc">''' + ''.join(
+    '<div class="u%s" style="--d:%.2fs"><small>%s</small><div class="n">%s</div><div class="nu">%s</div><p>%s</p></div>'
+    % (' my' if k == 5 else '', .4 + k * .12, wh, n, nu, d) for k, (wh, n, nu, d) in enumerate(PA_CASES)) + '''</div>
+<div class="bar u" style="--d:1.3s"><i>''' + ic('<path d="M5 21V4h11l-2 4 2 4H5"/>', 30, 2.2) + '''</i><span>Malaysia&rsquo;s Automation Capital Allowance: <em>200% on the first RM10 million</em> you spend on automation, until 2027.</span></div>
+<p class="srcs uf" style="--d:1.6s">Sources: IFR, Sep 2026 &middot; Figure, Nov 2025 &middot; Unitree, Dec 2026 &middot; Waymo, Mar 2026 &middot; Grab and WeRide, Mar 2026 &middot; Zelos, Oct 2026 &middot; MITI, Oct 2025</p>
+''',
+"\"So how real is it? 6 numbers. Most come from the companies themselves, so take them as their own report.\n\nFactories first. More than 5 million robots are at work in factories around the world. 600,000 more were added last year, and over half of those went into China.\n\nThe humanoid. Before the robot in the video, Figure put an earlier robot on the BMW line for 11 months. It loaded more than 90,000 car parts.\n\nThe price. A humanoid robot from Unitree in China now starts at 4,900 US dollars. About the price of a good motorbike. It is a small one, and it will not run your warehouse. But look at the direction of the price.\n\nThe road. Waymo gives 500,000 paid rides a week with no driver, in 10 US cities.\n\nNow closer to us. In Singapore, a driverless shuttle opened to the public in Punggol this March. A safety operator still sits on board.\n\nAnd in Malaysia: our first driverless delivery van trial on public roads started in Cyberjaya this October. A 22 km route, for 6 months.\n\n[Point at the bar] And the government is paying for part of it. The Automation Capital Allowance gives 200% on the first RM10 million you spend on automation, until 2027. Ask your tax agent how it applies to you.\"\n\nDo: do not give tax advice. Point them to their tax agent.\nNext: \"So should you buy a robot tomorrow? Not yet. Here is the honest picture.\"")
+
+# ---------------- 4 · what it means for your company ----------------
+PA_LIMITS = [
+    ('Most humanoid robots still need a person at the remote control.', 'IFR, Sep 2026'),
+    ('Beijing robot half-marathon, April 2026: only about 40% ran on their own.', 'PBS, Apr 2026'),
+    ('A robot that can do any job is not ready for the factory floor yet.', 'IFR World Robotics 2026'),
+]
+PA_STEPS = [  # tag, title, line
+    ('Now', '1 system, clean data', 'Every order, stock count and shelf location in 1 place.'),
+    ('Now', 'AI Agents run the office', 'They take the orders, plan, bill and collect.'),
+    ('Next', 'Robots take jobs from the same system', 'Pick, pack, move and count.'),
+]
+slide('14-physical-ai-you', 'Physical AI: what it means for you', SEC[3], 'dark', 'data-sparks="none"', MIN_CSS + PA_CSS + '''
+.g2 { display:grid; grid-template-columns: 700px 1fr; gap: 56px; margin-top: 40px; align-items:start; }
+.lb { font-family: var(--mono); font-size: 19px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--on-dark-3); }
+.lm .lb { padding: 0 0 6px; border: 0; }
+.lm > div { padding: 24px 0; border-bottom: 1px solid rgba(242,251,247,.14); }
+.lm p { font-size: 32px; line-height: 1.34; color: var(--on-dark); }
+.lm small { display:block; font-family: var(--mono); font-size: 18px; color: var(--on-dark-3); margin-top: 6px; }
+.st { position:relative; margin-top: 18px; }
+.st > div { position:relative; display:flex; align-items:center; gap: 26px; padding: 28px 30px; border-radius: 24px; background: rgba(242,251,247,.05); box-shadow: inset 0 0 0 1px rgba(242,251,247,.16); margin-bottom: 16px; }
+.st > div.nx { background: rgba(0,245,169,.09); box-shadow: inset 0 0 0 2px rgba(0,245,169,.6), 0 0 70px rgba(0,245,169,.12); }
+.st .no { flex:none; width: 62px; height: 62px; border-radius: 50%; display:grid; place-items:center; font-size: 30px; font-weight: 800; background: var(--neon); color: var(--ink); }
+.st b { display:block; font-size: 37px; font-weight: 780; letter-spacing: -.02em; line-height: 1.15; color: var(--on-dark); }
+.st span { display:block; font-size: 27px; line-height: 1.32; color: var(--on-dark-2); margin-top: 4px; }
+.st .tg { margin-left: auto; flex:none; font-family: var(--mono); font-size: 18px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; padding: 8px 14px; border-radius: 999px; color: var(--on-dark-2); box-shadow: inset 0 0 0 1px rgba(242,251,247,.25); }
+.st .nx .tg { background: var(--neon); color: var(--ink); box-shadow: none; }
+.bar { margin-top: 30px; display:flex; align-items:center; justify-content:center; padding: 24px 30px; border-radius: 22px; background: rgba(0,245,169,.10); box-shadow: inset 0 0 0 1.5px rgba(0,245,169,.35); color: var(--on-dark); font-size: 38px; font-weight: 600; line-height: 1.3; }
+.bar em { font-style: normal; color: var(--neon); font-weight: 800; }
+''', '''
+<div class="mk u" style="--d:.05s">Physical AI &middot; for your company</div>
+<h1 class="mt u" style="--d:.15s">Robots follow data. <em>Start with the office.</em></h1>
+<div class="g2">
+  <div class="lm"><div class="lb u" style="--d:.4s">The honest picture today</div>''' + ''.join(
+    '<div class="u" style="--d:%.2fs"><p>%s</p><small>%s</small></div>' % (.55 + k * .15, t, s) for k, (t, s) in enumerate(PA_LIMITS)) + '''</div>
+  <div><div class="lb u" style="--d:.9s">The order to do it in</div><div class="st">''' + ''.join(
+    '<div class="u%s" style="--d:%.2fs"><div class="no">%d</div><div><b>%s</b><span>%s</span></div><div class="tg">%s</div></div>'
+    % (' nx' if tg == 'Next' else '', 1.05 + k * .18, k + 1, t, l, tg) for k, (tg, t, l) in enumerate(PA_STEPS)) + '''</div>
+</div></div>
+<div class="bar u" style="--d:1.75s"><span>A robot cannot pick an order that is <em>still in WhatsApp.</em></span></div>
+''',
+"\"So should you buy a robot tomorrow? Not yet. Here is the honest picture.\n\nMost humanoid robots today still need a person at the remote control. That is from the world robot federation, not from me. In Beijing this April, robots ran a half-marathon. The winner was fast. But only about 40% ran on their own; the rest were steered by people. And a robot that can do any job is not ready for the factory floor yet. 1 job, 1 place: yes. Any job: not yet.\n\nSo what do you do with this? [Point at the 3 steps] Do it in this order.\n\nOne: 1 system with clean data. Every order, every stock count, every shelf location in 1 place.\n\nTwo: AI Agents run the office. They take the orders, plan, bill and collect. This is ready today. This is what you will see in the demo.\n\nThree: robots take their jobs from the same system. Pick, pack, move, count.\n\nWhy this order? Because a robot follows data. It has to know what to pick, where it is, and where it goes. A robot cannot pick an order that is still in WhatsApp.\n\nSo the company that gets its data and its AI Agents right today is the company that is ready when the robots get cheap.\"\n\nNext: \"That is where the world is going. And that is exactly what SuDu is building.\"")
 
 # ---------------- section page: frequently asked questions (before FAQ 1 and FAQ 2) ----------------
 FQ = [('I already have SQL Account.', 'Why do I still need SuDu AI?'), ('Can I just connect Claude or Codex', 'straight to SQL Account?'), ('Is our data', 'safe with you?'), ('How do I', 'start?')]
@@ -6590,7 +6802,7 @@ def main():
         ('What is an AI Agent?', ['section-ai', 'ai-types', 'how-much-it-read',
                                   'why-agent', 'what-is-agent', 'brain-to-staff',
                                   'harness-names', 'sudu-harness', 'always-on', 'agents-us', 'agent-map']),
-        ('SuDu AI', ['imagine', 'video-figure', 'vision', 'the-map', 'five-stages', 'layers-3d']),
+        ('SuDu AI', ['imagine', 'video-figure', 'physical-ai', 'physical-ai-touch', 'physical-ai-ladder', 'physical-ai-work', 'physical-ai-you', 'vision', 'the-map', 'five-stages', 'layers-3d']),
         ('The problem', ['section-problem', 'tell-us', 'top-5-issues', 'guess-the-order', 'typed-three-times', 'problem-2', 'problem-3', 'problem-4', 'problem-5', 'count-your-number', 'ai-guru', 'new-way']),
         ('SuDu AI', ['section-wms-mes', 'warehouse-5', 'wms-intro', 'wms-supply', 'wms-stock', 'video-wms', 'factory-5']),
         ('Get started', ['courses']),   # upcoming courses, right after the WMS video
