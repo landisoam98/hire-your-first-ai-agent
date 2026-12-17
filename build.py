@@ -3948,83 +3948,134 @@ slide('22-agents-china', 'Agents at work: China', SEC[2], 'light', 'data-sparks=
 # Levels: a = AI does it, a person approves · b = AI helps, a person decides · c = stays human (AI only does the paperwork).
 # Role levels: research/agent-harness-facts.md "Role map" (Microsoft Research AI-applicability scores, ILO, Anthropic, WEF, Gartner)
 # plus SuDu's own use-case catalogue (Desktop/SuDu Agent Use Cases v3). Exposure is not job loss.
-AM_ROOMS = [  # (department, entry arrow or '', [(level, role, exactly what the agent takes)], what you keep)
-    ('Sales', 'Customers', [('a', 'Order desk', 'WhatsApp order &rarr; Sales Order draft. Answers &ldquo;ada stock?&rdquo;'),
-                            ('b', 'Sales rep', 'Drafts quotations, chases quiet quotes, upsell list'),
-                            ('a', 'Sales coordinator', 'Daily sales report, monthly commission')], 'Prices below floor, deals, relationships'),
-    ('Purchasing', 'Suppliers', [('b', 'Buyer', 'Reorder list, compares supplier quotes, drafts PO'),
-                                 ('a', 'Purchase clerk', 'Keys in GRN and supplier bills, chases late goods')], 'Choosing suppliers, issuing POs'),
-    ('Finance &amp; accounts', '', [('a', 'Collections', 'Overdue reminders, statements, records payments'),
-                                    ('a', 'Accounts clerk', 'Matches bank-ins, checks bills vs PO and GRN'),
-                                    ('b', 'Accountant', 'Month-end close drafts, SST checks')], 'Releasing money, credit, sign-off'),
-    ('Warehouse &amp; delivery', '', [('b', 'Storekeeper', 'Morning stock check, reorder alerts, count lists'),
-                                      ('b', 'Logistics', 'Tomorrow&rsquo;s routes, signed-DO follow-up'),
-                                      ('c', 'Picker, driver', 'Physical work. AI sends pick lists, DO reminders')], 'Picking, counting, driving'),
-    ('Production &amp; QC', '', [('b', 'Planner', 'Sales Order &rarr; production job, material shortages'),
-                                 ('c', 'Operator, QC', 'Machine work. AI writes the daily output report')], 'Running machines, QC release'),
-    ('HR &amp; admin', '', [('a', 'Admin clerk', 'Data entry, filing documents, letters'),
-                            ('a', 'Payroll', 'Payslips, EPF, SOCSO, EIS'),
-                            ('b', 'HR exec', 'CV screening, interview scheduling')], 'Hiring, staff issues'),
-    ('Marketing', '', [('a', 'Content', 'Promo messages, captions, product write-ups'),
-                       ('b', 'Marketing exec', 'Promotion lists, campaign results')], 'Brand voice, final OK'),
-    ('Management', '', [('b', 'Managers', 'Daily sales, stock and collection summary'),
-                        ('c', 'Owner', 'Gets a morning briefing. Approves the big things.')], 'Decisions, people, risk'),
-    ('IT', '', [('b', 'IT support', 'Password resets, how-to answers, user accounts')], 'Security, choosing systems'),
+# ---------------- the AI Agent job map: 30 jobs by desk (1 page to photograph) ----------------
+# Jobs come from SuDu's own use-case catalogue (Desktop/SuDu Agent Use Cases v3: UC01-UC31 and the order-desk scenarios).
+# Kind: m = starts from a message · s = runs on a schedule · l = follows up for days until it is done.
+AJ_DESKS = [
+    ('Order desk', [('m', 'Take orders', 'Voice note, photo or text &rarr; Sales Order'),
+                    ('m', '&ldquo;Ada stock? Harga?&rdquo;', 'Checks stock and the customer&rsquo;s price'),
+                    ('m', '&ldquo;Lori mana?&rdquo;', 'Finds the delivery and replies'),
+                    ('m', 'Send documents', 'Invoice, DO or statement on request'),
+                    ('s', 'Standing orders', 'Repeats the weekly order to confirm')]),
+    ('Sales', [('l', 'Prepare quotations', 'Drafts, sends, follows up to yes or no'),
+               ('l', 'Upsell to customers', 'Spots who buys less or dropped an item'),
+               ('m', 'Send promotions', 'Builds the list, turns replies into orders'),
+               ('m', 'Update prices', 'New price for every price group'),
+               ('s', 'Sales report, commission', 'Daily report, monthly commission')]),
+    ('Purchasing', [('s', 'Reorder stock', 'Drafts the reorder when stock runs low'),
+                    ('l', 'Source suppliers', 'Asks suppliers, compares the quotes'),
+                    ('l', 'Chase suppliers', 'Follows up until the goods arrive'),
+                    ('m', 'Key in goods received', 'Checks DO and invoice against the PO'),
+                    ('l', 'Track imports', 'From deposit, through customs, to delivery')]),
+    ('Getting paid', [('l', 'Chase overdue customers', 'Sends the statement, reminds until paid'),
+                      ('m', 'Record payments', 'Reads the bank slip, matches the invoice'),
+                      ('s', 'Check bank statements', 'Matches every bank line each morning'),
+                      ('l', 'Returns, credit notes', 'Collects photos, checks the signed DO'),
+                      ('m', 'Open customer accounts', 'Collects details, proposes a credit limit')]),
+    ('Paying and accounts', [('s', 'Payment vouchers', 'For invoices due, with documents attached'),
+                             ('s', 'Recurring payments', 'Rent, utilities and loans, on their dates'),
+                             ('s', 'Check supplier statements', 'Lists differences, holds duplicates'),
+                             ('m', '&ldquo;Bila nak bayar?&rdquo;', 'Tells the supplier the payment date'),
+                             ('s', 'Close the month', 'Missing invoices, closing stock, cost')]),
+    ('Warehouse and factory', [('s', 'Morning stock check', 'Low-stock alerts, branch transfers'),
+                               ('s', 'Plan deliveries', 'Lorry routes, collects signed DO photos'),
+                               ('s', 'Month-end stock count', 'Checks big differences, drafts adjustments'),
+                               ('s', 'Clear slow stock', 'Lists it, proposes clearance or transfer'),
+                               ('m', 'Orders &rarr; production jobs', 'Checks the BOM and the materials')]),
 ]
-AM_LEVELS = [('a', 'AI does it, you approve'), ('b', 'AI helps, you decide'), ('c', 'Stays human')]
-AM_FACTS = [  # big, line, source
-    ('4.2 million', 'Malaysians (28%) in the highest AI-exposure jobs', 'ISIS Malaysia, Jul 2025'),
-    ('620,000', 'Malaysian jobs highly affected by AI and digital in 3&ndash;5 years', 'TalentCorp, Nov 2024'),
-    ('25&ndash;35%', 'less demand for data-entry, bookkeeping, payroll clerks', 'WEF Future of Jobs, 2025'),
-    ('67%', 'of data-entry tasks already done with AI', 'Anthropic, Mar 2026'),
-]
-def _am_rooms():
-    out = ''
-    for k, (dept, door, roles, keep) in enumerate(AM_ROOMS):
-        rs = ''.join('<li class="%s"><i></i><div><b>%s</b><span>%s</span></div></li>' % (lv, r, t) for lv, r, t in roles)
-        nA = sum(1 for lv, *_ in roles if lv == 'a')
-        out += ('<section class="rm u" style="--d:%.2fs">%s<h3>%s</h3><ul>%s</ul><p class="kp"><em>You keep:</em> %s</p></section>'
-                % (.45 + k * .07, ('<span class="door">&larr; %s</span>' % door) if door else '', dept, rs, keep))
-    return out
-slide('22-agent-map', 'The AI Agent map', SEC[2], 'light', 'data-sparks="none"', MIN_CSS + '''
-.slide { padding-top: 66px; padding-bottom: 92px; }
-.hd2 { display:flex; align-items:flex-end; justify-content:space-between; gap: 30px; }
-.mt { font-size: 54px; white-space: nowrap; }
-.lgd { position:absolute; top: -17px; right: 24px; z-index: 2; display:flex; gap: 22px; padding: 0 14px; background: var(--paper, #FAFAF7); }
-.lgd span { display:flex; align-items:center; gap: 10px; font-size: 21px; font-weight: 700; white-space: nowrap; }
-.lgd i, .rm li > i { flex:none; width: 22px; height: 22px; border-radius: 6px; }
-.a > i, .lgd .a i { background: var(--green); }
-.b > i, .lgd .b i { background: #fff; box-shadow: inset 0 0 0 3px var(--green); }
-.c > i, .lgd .c i { background: #C9D2CE; }
-.plan { position:relative; flex:1; min-height: 0; margin-top: 34px; display:grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr);
-  border: 4px solid var(--ink); border-radius: 18px; background: #fff;
-  background-image: radial-gradient(rgba(2,34,31,.07) 1.2px, transparent 1.3px); background-size: 22px 22px; }
-.plan::before { content:"YOUR COMPANY"; position:absolute; top: -15px; left: 28px; padding: 0 12px; background: var(--paper, #FAFAF7); font-family: var(--mono); font-size: 18px; font-weight: 700; letter-spacing: .18em; color: var(--ink); }
-html[lang=zh-Hans] .plan::before { content:"你的公司"; letter-spacing: .1em; }
-.rm { position:relative; display:flex; flex-direction:column; padding: 12px 22px 10px; border-right: 2px solid var(--ink); border-bottom: 2px solid var(--ink); min-width: 0; }
-.rm:nth-of-type(3n) { border-right: 0; } .rm:nth-of-type(n+7) { border-bottom: 0; }
-.rm h3 { font-family: var(--mono); font-size: 19px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--green); }
-.rm ul { list-style: none; display:grid; gap: 5px; margin-top: 6px; }
-.rm li { display:flex; gap: 12px; align-items:flex-start; }
-.rm li > div { display:grid; grid-template-columns: 190px 1fr; align-items:baseline; gap: 10px; min-width: 0; }
-.rm li > i { margin-top: 2px; }
-.rm li b { display:block; font-size: 21px; font-weight: 800; letter-spacing: -.01em; line-height: 1.15; }
-.rm li span { display:block; font-size: 19px; line-height: 1.25; color: var(--ink-2); }
-.rm li.c b { color: var(--ink-3); }
-.kp { margin-top: auto; padding-top: 6px; border-top: 1.5px dashed #B9C3BE; font-size: 18px; font-weight: 650; color: var(--ink); line-height: 1.25; }
-.kp em { display:inline; font-style: normal; font-family: var(--mono); font-size: 14px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
-.door { position:absolute; right: 16px; top: 16px; font-family: var(--mono); font-size: 15px; font-weight: 700; letter-spacing: .04em; color: var(--ink-3); background: #EEF2F0; padding: 3px 9px; border-radius: 999px; }
-.fx2 { display:grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 14px; }
-.fx2 > div { display:flex; gap: 14px; align-items:center; padding: 10px 16px; border-radius: 14px; background: var(--ink); color: var(--on-dark); }
-.fx2 b { flex:none; font-size: 30px; font-weight: 800; letter-spacing: -.03em; color: var(--neon); white-space: nowrap; }
-.fx2 p { font-size: 17px; line-height: 1.3; } .fx2 p small { display:block; font-family: var(--mono); font-size: 13px; letter-spacing: .06em; color: var(--on-dark-3); margin-top: 3px; }
+AJ_ICON = dict(m='<path d="M4 5h16v11H9l-5 4z"/>', s='<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+               l='<path d="M19.5 9A8 8 0 0 0 5 8M20 4v5h-5M4.5 15A8 8 0 0 0 19 16M4 20v-5h5"/>')
+AJ_KINDS = [('m', 'Starts from a message'), ('s', 'Runs on a schedule'), ('l', 'Follows up for days, until done')]
+def _aj_card(k, desk, jobs):
+    return ('<section class="dk u" style="--d:%.2fs"><h3>%s</h3><ul>%s</ul></section>' % (.4 + k * .1, desk, ''.join(
+        '<li class="%s"><i>%s</i><div><b>%s</b><span>%s</span></div></li>' % (kd, ic(AJ_ICON[kd], 20, 2.4), nm, dt) for kd, nm, dt in jobs)))
+slide('22-agent-jobs', 'The AI Agent job map', SEC[2], 'light', 'data-sparks="none"', MIN_CSS + '''
+.slide { padding-top: 62px; padding-bottom: 92px; }
+.mt { font-size: 60px; white-space: nowrap; }
+.cam { position:absolute; top: 66px; right: 128px; display:flex; align-items:center; gap: 12px; padding: 10px 20px; border-radius: 999px; background: var(--neon); color: var(--ink); font-size: 23px; font-weight: 800; }
+.mm { flex:1; min-height: 0; margin-top: 20px; display:grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: 1fr 54px 1fr; column-gap: 20px; }
+.dk { display:flex; flex-direction:column; border-radius: 18px; background: #fff; border: 2.5px solid var(--ink); overflow: hidden; min-height: 0; }
+.dk h3 { display:flex; align-items:center; justify-content:space-between; padding: 7px 20px; background: var(--ink); color: var(--neon); font-family: var(--mono); font-size: 20px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.dk ul { list-style: none; flex:1; display:grid; grid-template-rows: repeat(5, 1fr); padding: 4px 18px; }
+.dk li { display:flex; align-items:center; gap: 14px; border-bottom: 1px solid var(--line); min-width: 0; }
+.dk li:last-child { border-bottom: 0; }
+.dk li > i, .lg i { flex:none; width: 36px; height: 36px; border-radius: 50%; display:grid; place-items:center; }
+.m > i { background: var(--mint); color: var(--green); }
+.s > i { background: #fff; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
+.l > i { background: var(--ink); color: var(--neon); }
+.dk b { display:block; font-size: 23px; font-weight: 800; letter-spacing: -.015em; line-height: 1.15; color: var(--ink); white-space: nowrap; }
+.dk span { display:block; font-size: 19.5px; line-height: 1.2; color: var(--ink-2); white-space: nowrap; }
+.hub { grid-column: 1 / -1; position:relative; display:grid; place-items:center; }
+.hub::before { content:""; position:absolute; left: 16.2%; right: 16.2%; top: 50%; height: 3px; margin-top: -1.5px; background: var(--ink); }
+.hub u { position:absolute; top: 0; bottom: 0; width: 3px; margin-left: -1.5px; background: var(--ink); }
+.hub b { position:relative; padding: 6px 30px; border-radius: 999px; background: var(--neon); color: var(--ink); font-size: 27px; font-weight: 800; letter-spacing: -.01em; box-shadow: 0 0 0 3px var(--ink); }
+.lg { display:flex; align-items:center; gap: 12px; margin-top: 14px; padding: 11px 14px 11px 24px; border-radius: 18px; background: var(--ink); color: var(--on-dark); }
+.lg > small { font-family: var(--mono); font-size: 17px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--on-dark-3); padding-right: 8px; white-space: nowrap; }
+.lg > span { display:flex; align-items:center; gap: 12px; font-size: 22px; font-weight: 650; padding-right: 18px; white-space: nowrap; }
+.lg .s > i { background: transparent; color: var(--on-dark); box-shadow: inset 0 0 0 2px var(--on-dark); }
+.lg .l > i { background: var(--neon); color: var(--ink); }
+.lg > p { margin-left: auto; padding: 8px 18px; border-radius: 12px; background: rgba(242,251,247,.08); font-size: 22px; color: var(--on-dark-2); white-space: nowrap; }
+.lg > p b { color: var(--neon); font-weight: 800; }
 ''', '''
-<div class="mk u" style="--d:.05s">The AI Agent map</div>
-<h1 class="mt u" style="--d:.15s">Which jobs in your company can an <em>AI Agent</em> take?</h1>
-<div class="plan"><div class="lgd">''' + ''.join('<span class="%s"><i></i>%s</span>' % x for x in AM_LEVELS) + '''</div>''' + _am_rooms() + '''</div>
-<div class="fx2">''' + ''.join('<div class="u" style="--d:%.2fs"><b>%s</b><p>%s<small>%s</small></p></div>' % (1.3 + k * .12, a, b_, c) for k, (a, b_, c) in enumerate(AM_FACTS)) + '''</div>
+<div class="cam u" style="--d:.5s">''' + ic('<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>', 28, 2.2) + '''<span>Take a photo</span></div>
+<div class="mk u" style="--d:.05s">The AI Agent job map</div>
+<h1 class="mt u" style="--d:.15s">30 jobs an <em>AI Agent</em> can take</h1>
+<div class="mm">''' + ''.join(_aj_card(k, d, j) for k, (d, j) in enumerate(AJ_DESKS[:3])) + '''
+  <div class="hub uf" style="--d:.3s"><u style="left:16.2%"></u><u style="left:50%"></u><u style="left:83.8%"></u><b>AI Agent</b></div>''' + ''.join(_aj_card(k + 3, d, j) for k, (d, j) in enumerate(AJ_DESKS[3:])) + '''
+</div>
+<div class="lg u" style="--d:1.1s"><small>How it starts</small>''' + ''.join('<span class="%s"><i>%s</i>%s</span>' % (kd, ic(AJ_ICON[kd], 20, 2.4), t) for kd, t in AJ_KINDS) + '''<p><b>You approve</b> money, prices and credit</p></div>
 ''',
-"\"This is the map of your company.\n\nEvery room is a department. In each room, the roles, and exactly what an AI Agent can take from them. 3 colours. Solid green: the AI does it, and you approve. Green outline: the AI helps, and the person still decides. Grey: the job stays human, and the AI only does the paperwork around it. At the bottom of each room: what you keep.\n\n[Top row] Sales: the order desk is solid green. A WhatsApp order becomes a Sales Order draft, and it answers ada stock. The sales coordinator too: the daily sales report and the monthly commission. The rep is outline: the AI drafts the quotations and chases the quiet ones, but prices and relationships stay with the rep. Purchasing: the purchase clerk is solid green, keying in goods received and supplier bills and chasing late goods; the buyer still chooses the supplier. Finance: collections and the accounts clerk are solid green: reminders, statements, matching bank-ins, checking each supplier bill against the PO and GRN, preparing payment vouchers. Releasing money stays with you.\n\n[Middle row] Warehouse and production are mostly outline and grey. The work is physical. The AI does the morning stock check, the routes, the production job from the Sales Order, and the daily output report. HR and admin: data entry and payroll are solid green.\n\n[Point at the bottom] And this is not only overseas. ISIS Malaysia found 4.2 million Malaysian workers, 28%, are in the highest AI-exposure group, clerical jobs most of all. TalentCorp expects 620,000 Malaysian jobs to be highly affected in 3 to 5 years.\n\nNotice the pattern. The AI takes the typing, the checking and the chasing. You keep the decisions, the money and the relationships. Look at your own company: which room has the most solid green? Start there.\"\n\nNote: these numbers measure exposure, not job loss. The role levels come from Microsoft Research's AI-applicability scores, Anthropic's usage data and SuDu's own use-case catalogue. There is no Malaysia figure by role.\nNext: \"Now, let me ask you to imagine something.\"")
+"\"Take out your phone. This page is worth a photo.\n\nThis is the job map: 30 jobs an AI Agent can take, across 6 desks in a company like yours. They come from real job lists, the daily work of real order clerks, purchasers and account staff.\n\n[Top row] The order desk: it takes orders from a voice note, a photo or a text. It answers ada stock, harga berapa, lori mana. Sales: it prepares quotations and follows up until the customer says yes or no. It spots the customer who is buying less. Purchasing: it drafts the reorder, asks suppliers and compares their quotes, and chases them until the goods arrive.\n\n[Bottom row] Getting paid: it chases overdue customers, reads the bank slip and matches the invoice. Paying and accounts: payment vouchers, recurring payments, supplier statements, and it answers bila nak bayar. Warehouse and factory: the morning stock check, the delivery plan, the month-end count.\n\n[Point at the bar] Now look at the 3 icons. They tell you how each job starts. The speech bubble: it starts when a message comes in. A customer asks, the agent answers. The clock: it runs on a schedule, every morning or every month, without anyone asking. And the arrows: it follows up for days until the job is done. It asks, it waits, it reminds, it comes back. That third kind is the one people are worst at, because we forget. The agent does not forget.\n\nAnd on every desk the same rule: you approve money, prices and credit.\n\nYou will not do all 30. Circle the ones that eat the most hours in your company.\"\n\nDo: give them 20 seconds to take the photo.\nNote: this is the full map of what agents can take, not a list of what every client switches on in the first month. If asked what is ready first, say: orders, quotations, chasing payment, chasing suppliers, the morning stock check.\nNext: \"30 is a lot. So where do you start? Here are 8, with the exact words to type.\"")
+
+AM_SHEET = [  # department, the job, what to type to the agent, what you approve ('' = report only)
+    ('Sales', 'Take a WhatsApp order', 'Make a Sales Order from this WhatsApp chat.', 'The Sales Order'),
+    ('Sales', 'Chase quiet quotations', 'List quotations with no reply for 7 days. Draft a follow-up.', 'The follow-up messages'),
+    ('Purchasing', 'Reorder stock', 'What is below minimum stock? Draft the PO.', 'The PO'),
+    ('Purchasing', 'Key in supplier bills', 'Read this supplier invoice. Check it against the PO.', 'The bill, before it posts'),
+    ('Finance', 'Chase overdue payments', 'Who is overdue more than 30 days? Draft the reminders.', 'The reminders'),
+    ('Finance', 'Match bank-ins', 'Match today&rsquo;s bank-ins to the open invoices.', 'The matches'),
+    ('Warehouse', 'Morning stock check', 'Every day 8am, send me the items below minimum stock.', ''),
+    ('Boss', 'Weekly report', 'Every Monday 9am, send me last week&rsquo;s sales and overdue.', ''),
+]
+AM_RULES = [('Start with 1 job', 'not all 8'), ('Check every result', 'for the first 2 weeks'), ('Money and prices', 'always wait for your OK')]
+slide('22-agent-map', 'AI Agent cheat sheet', SEC[2], 'light', 'data-sparks="none"', MIN_CSS + '''
+.slide { padding-top: 62px; padding-bottom: 92px; }
+.mt { font-size: 60px; white-space: nowrap; }
+.cam { position:absolute; top: 66px; right: 128px; display:flex; align-items:center; gap: 12px; padding: 10px 20px; border-radius: 999px; background: var(--neon); color: var(--ink); font-size: 23px; font-weight: 800; }
+.cs { margin-top: 22px; flex:1; min-height: 0; display:grid; grid-template-rows: 46px repeat(8, 1fr); border: 3px solid var(--ink); border-radius: 18px; background: #fff; overflow: hidden; }
+.cs > div { display:grid; grid-template-columns: 64px 420px 1fr 320px; align-items:center; border-bottom: 1px solid var(--line); }
+.cs > div:last-child { border-bottom: 0; }
+.cs .th { background: var(--ink); color: var(--on-dark); font-family: var(--mono); font-size: 18px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; border-bottom: 0; }
+.cs .th span:nth-child(3) { color: var(--neon); padding-left: 22px; }
+.cs .no { justify-self:center; width: 38px; height: 38px; border-radius: 50%; display:grid; place-items:center; font-size: 21px; font-weight: 800; background: var(--mint); color: var(--green); }
+.cs .jb small { display:block; font-family: var(--mono); font-size: 15px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--green); line-height: 1.1; }
+.cs .jb b { display:block; font-size: 28px; font-weight: 800; letter-spacing: -.02em; line-height: 1.12; color: var(--ink); white-space: nowrap; }
+.cs .say { justify-self:start; max-width: calc(100% - 24px); padding: 9px 22px; border-radius: 6px 20px 20px 20px; background: var(--mint); font-size: 25px; font-weight: 600; line-height: 1.2; color: var(--ink); white-space: nowrap; }
+.cs .ok { display:flex; align-items:center; gap: 10px; font-size: 24px; font-weight: 700; color: var(--ink); white-space: nowrap; }
+.cs .ok svg { flex:none; color: var(--green); }
+.cs .ok.rd { color: var(--ink-3); font-weight: 600; }
+.cs .ok.rd svg { color: var(--ink-3); }
+.rl { display:grid; grid-template-columns: auto 1fr 1fr 1fr; align-items:center; gap: 12px; margin-top: 14px; padding: 12px 12px 12px 24px; border-radius: 18px; background: var(--ink); color: var(--on-dark); }
+.rl > small { font-family: var(--mono); font-size: 17px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--on-dark-3); padding-right: 6px; white-space: nowrap; }
+.rl > div { display:flex; align-items:center; gap: 14px; padding: 8px 16px; border-radius: 12px; background: rgba(242,251,247,.07); }
+.rl > div i { flex:none; width: 38px; height: 38px; border-radius: 50%; display:grid; place-items:center; font-style: normal; font-size: 21px; font-weight: 800; background: var(--neon); color: var(--ink); }
+.rl p { font-size: 23px; line-height: 1.25; color: var(--on-dark-2); white-space: nowrap; }
+.rl p b { color: var(--neon); font-weight: 800; }
+''', '''
+<div class="cam u" style="--d:.5s">''' + ic('<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>', 28, 2.2) + '''<span>Take a photo</span></div>
+<div class="mk u" style="--d:.05s">AI Agent cheat sheet</div>
+<h1 class="mt u" style="--d:.15s">8 jobs to hand to an <em>AI Agent</em> first</h1>
+<div class="cs u" style="--d:.35s">
+  <div class="th"><span></span><span>The job</span><span>Type this to the agent</span><span>You approve</span></div>''' + ''.join(
+    '<div><span class="no">%d</span><div class="jb"><small>%s</small><b>%s</b></div><div class="say">%s</div>%s</div>'
+    % (k + 1, dp, jb, say,
+       ('<div class="ok">%s<span>%s</span></div>' % (ic('<circle cx="12" cy="12" r="9.5"/><path d="M8 12.3l2.7 2.7L16 9.6"/>', 26, 2.4), ok)) if ok
+       else '<div class="ok rd">%s<span>Report only</span></div>' % ic('<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>', 26, 2.2))
+    for k, (dp, jb, say, ok) in enumerate(AM_SHEET)) + '''
+</div>
+<div class="rl u" style="--d:1s"><small>3 rules</small>''' + ''.join('<div><i>%d</i><p><b>%s</b> %s</p></div>' % (k + 1, a, b_) for k, (a, b_) in enumerate(AM_RULES)) + '''</div>
+''',
+"\"30 is a lot. So where do you start? Here are 8, with the exact words to type. Take a photo of this one too: it is your cheat sheet for Monday morning.\n\n8 jobs that an AI Agent can take first. For each one: the job, the exact words you type to the agent, and what you approve before anything happens.\n\n[Rows 1 and 2] Sales. A customer orders on WhatsApp. You type: make a Sales Order from this WhatsApp chat. The agent drafts it, you approve the Sales Order. Quotations that went quiet: list the ones with no reply for 7 days and draft a follow-up. You approve the messages.\n\n[Rows 3 and 4] Purchasing. What is below minimum stock? Draft the PO. You approve the PO. A supplier bill comes in: read this supplier invoice and check it against the PO. You approve the bill before it posts.\n\n[Rows 5 and 6] Finance. Who is overdue more than 30 days? Draft the reminders. And: match today's bank-ins to the open invoices.\n\n[Rows 7 and 8] The last 2 run by themselves. Every day at 8am, the items below minimum stock. Every Monday at 9am, last week's sales and overdue. Nothing to approve. You just read the report.\n\nYou do not need special words. Type it the way you would tell a new staff member.\n\n[Point at the bar] 3 rules. One: start with 1 job, not all 8. Two: check every result for the first 2 weeks, like you would with a new staff member. Three: money and prices always wait for your OK.\"\n\nDo: give them 20 seconds to take the photo.\nNote: the sentences are examples. In the workshop they will type them for real.\nNext: \"Now, let me ask you to imagine something.\"")
 
 # ---------------- 5 · the honest part: when it goes wrong ----------------
 LS_CASES = [  # when, what happened, detail, the lesson, what to ask for
@@ -6801,7 +6852,7 @@ def main():
         ('Speaker intro', ['speaker', 'speaker-owen', 'today', 'takeaways', 'meme-img']),
         ('What is an AI Agent?', ['section-ai', 'ai-types', 'how-much-it-read',
                                   'why-agent', 'what-is-agent', 'brain-to-staff',
-                                  'harness-names', 'sudu-harness', 'always-on', 'agents-us', 'agent-map']),
+                                  'harness-names', 'sudu-harness', 'always-on', 'agents-us', 'agent-jobs', 'agent-map']),
         ('SuDu AI', ['imagine', 'video-figure', 'physical-ai', 'physical-ai-touch', 'physical-ai-ladder', 'physical-ai-work', 'physical-ai-you', 'vision', 'the-map', 'five-stages', 'layers-3d']),
         ('The problem', ['section-problem', 'tell-us', 'top-5-issues', 'guess-the-order', 'typed-three-times', 'problem-2', 'problem-3', 'problem-4', 'problem-5', 'count-your-number', 'ai-guru', 'new-way']),
         ('SuDu AI', ['section-wms-mes', 'warehouse-5', 'wms-intro', 'wms-supply', 'wms-stock', 'video-wms', 'factory-5']),
